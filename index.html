@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Canopy · Geometry</title>
+  <link rel="icon" href="data:," />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: radial-gradient(ellipse at 55% 30%, #f7f7ef, #d6dedb);
+      font: 14px system-ui;
+      color: #18312e;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    header,
+    nav,
+    footer,
+    #notice {
+      position: fixed;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header {
+      top: 24px;
+      left: 3vw;
+      flex-direction: column;
+      align-items: flex-start;
+      pointer-events: none;
+    }
+    strong {
+      font: 600 12px monospace;
+      letter-spacing: 2px;
+      color: #206650;
+    }
+    h1 {
+      font-size: clamp(18px, 2vw, 28px);
+      letter-spacing: -0.04em;
+      margin: 0;
+      font-weight: 600;
+    }
+    nav {
+      top: 24px;
+      right: 3vw;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      max-width: 64vw;
+    }
+    button,
+    select,
+    label,
+    #notice {
+      border: 1px solid #c6d2cd;
+      background: #ffffffed;
+      color: inherit;
+      border-radius: 9px;
+      padding: 11px 14px;
+      font: 500 13px system-ui;
+      cursor: pointer;
+    }
+    button:hover,
+    label:hover,
+    select:hover {
+      background: #effaf6;
+    }
+    select {
+      max-width: 230px;
+    }
+    #download {
+      background: #155c49;
+      color: white;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    footer {
+      left: 3vw;
+      right: 3vw;
+      bottom: 20px;
+      justify-content: space-between;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+    footer > * {
+      background: #f9fcfae6;
+      padding: 7px 10px;
+      border-radius: 6px;
+    }
+    #notice {
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      cursor: auto;
+      max-width: 90vw;
+    }
+    #notice.error {
+      top: auto;
+      bottom: 70px;
+      background: #842d26;
+      color: white;
+      transform: translateX(-50%);
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #stats {
+      font: 12px monospace;
+    }
+    dialog {
+      border: 1px solid #adbfbb;
+      border-radius: 14px;
+      width: min(870px, 94vw);
+      color: inherit;
+      padding: 22px;
+    }
+    dialog::backdrop {
+      background: #14282070;
+    }
+    textarea {
+      width: 100%;
+      height: 50vh;
+      resize: vertical;
+      background: #f2f6f5;
+      border: 1px solid #c3d0cd;
+      border-radius: 6px;
+      padding: 12px;
+      white-space: pre;
+      font: 13px/1.6 monospace;
+      tab-size: 2;
+    }
+    dialog div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    #problem {
+      color: #842d26;
+      overflow-wrap: anywhere;
+      flex: 1;
+    }
+    #apply {
+      background: #155c49;
+      color: white;
+    }
+    @media (max-width: 1000px) {
+      header {
+        top: 14px;
+        gap: 3px;
+      }
+      nav {
+        top: 79px;
+        left: 3vw;
+        right: 3vw;
+        justify-content: flex-start;
+        max-width: none;
+      }
+      button,
+      select,
+      label {
+        padding: 8px;
+        font-size: 12px;
+      }
+      select {
+        max-width: 45vw;
+      }
+      footer {
+        bottom: 8px;
+        font-size: 10px;
+      }
+      #stats {
+        font-size: 10px;
+      }
+    }
+  </style>
+  <header>
+    <strong>CANOPY / GEOMETRY</strong>
+    <h1 id="title">Scene preview</h1>
+    <div id="detail"></div>
+  </header>
+  <nav>
+    <button hidden id="compare"></button>
+    <label hidden id="extras"
+      ><input type="checkbox" /> Detached geometry</label
+    >
+    <select aria-label="Locate a feature">
+      <option value="">All features</option>
+    </select>
+    <label hidden id="solo"><input type="checkbox" checked /> Isolate</label>
+    <button id="reset">Reset</button>
+    <button id="edit" disabled>Edit code</button>
+    <button id="upload">Load code</button
+    ><input type="file" accept=".js" hidden />
+    <button id="download" disabled>Download code</button>
+    <label id="fitted" hidden
+      ><input type="checkbox" /> Recovered parts only</label
+    >
+  </nav>
+  <div role="status" id="notice">Reading scene source…</div>
+  <footer>
+    <span id="stats">Three.js</span
+    ><span id="credit">Drag to orbit · Scroll to zoom</span>
+  </footer>
+  <dialog>
+    <strong id="scope"></strong>
+    <p>
+      Change dimensions in the geometry calls. Annotations describe the result.
+    </p>
+    <textarea spellcheck="false" aria-label="Scene code"></textarea>
+    <div>
+      <span id="problem" role="alert"></span><button id="cancel">Cancel</button
+      ><button id="apply">Compile</button>
+    </div>
+  </dialog>
+  <script src="app.js"></script>
+</html>
