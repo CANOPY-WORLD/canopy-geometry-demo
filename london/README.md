@@ -4,6 +4,12 @@
 
 The model covers 64 one-kilometre cells of the Imperial Corridor. Search for a landmark, click an area label or choose a grid cell. Drag to orbit, right-drag to pan, and scroll to zoom. The layers button controls buildings, landmarks, street furniture, labels and shadows. **Open code** and **Tile code** open the existing scene editor. Changes made there are local to the browser until you save and publish a replacement module.
 
+## Inspect a facade
+
+Open [building 6 in tile 5,3](https://canopy-world.github.io/canopy-geometry-demo/london/?place=5_3&building=6) and use **Layers → 3D details** to compare the two views. **Open code** isolates the building in the editor. Try [building 1184 in tile 5,4](https://canopy-world.github.io/canopy-geometry-demo/?asset=b_5_4#building_1184) to inspect the fitted slope and eaves. In the editor, keep **Isolate** selected and toggle **3D details**. Use **Edit code** to change house parameters.
+
+The street view adds detail when the vertical view spans at most 115 metres. Each visible cell upgrades up to 16 nearby building groups, or eight on smaller screens and devices with limited memory. The browser replaces the corresponding wall and roof surfaces and frees the extra geometry on zoom-out. The same scene modules drive both views. No separate window or roof files are downloaded.
+
 ## Editing the scene
 
 All geometry sources are readable JavaScript. Cells use east and north indices from 0 to 7, increasing from southwest to northeast. World axes are east, north and up in metres. The centre of cell `x_y` is `(1000*x - 3500, 1000*y - 3500)`. The combined view uses level ground. Individual detailed landmark and building modules retain the recorded vertical offsets.
@@ -35,6 +41,8 @@ Each building group contains one or more `house(id, rings, parameters)` calls. C
 | `finish`, `cover`, `tint` | Procedural wall and roof material keys and a linear wall colour multiplier. |
 | `bay`, `storey`, `sill`, `bays` | Bay width, storey spacing and vertical pattern offset in metres. Optional bay counts override the width rule in ring order. |
 | `shop`, `shopHeight`, `shopBays` | A separate street-level material, height and bay counts per edge. A count of -1 leaves the edge without a shop. |
+| `frameDepth` | Optional inset in metres for complete sash windows. Default 0.14, range 0 to 0.5. Zero restores the surface pattern. |
+| `fascia`, `gutter` | Optional roof edge thickness and channel width in metres. Defaults 0.14 and 0.10, maxima 0.5 and 0.25. Zero fascia disables both. Zero gutter keeps the fascia alone. |
 | `chimneys`, `plant` | Lists of [east, north, yaw in radians, length, width, height, base offset from the local roof datum]. |
 
 ## Coverage and limits
@@ -43,6 +51,8 @@ The model contains 81,761 ordinary building groups with 88,126 footprint profile
 
 * Of the 269 additions, 29 have matching original facade and roof geometry. These carry `recovery: "original-fit"`. The remaining 240 use recorded plans and heights with estimated details. Entire plans are retained where buildings cross the boundary. A few peripheral profiles lie outside the square.
 * Across the full model, 87,791 profiles have source geometry matches. The other 335 use the `footprint` recovery label. The detailed modules include 17,883 eaves extensions, 43,603 chimneys and 2,740 rooftop equipment boxes.
-* The browser draws wall and roof patterns procedurally. Windows, blinds and signs are surface patterns. Overlapping outlines can give ambiguous material assignments. The overview simplifies rooflines and leaves out fixtures. The combined map levels the ground and does not replay traffic.
+* At close range, London stock brick, red brick and stucco use the existing procedural pattern to locate complete sash openings. Reveals, projecting sills, cross rails, eaves boards and gutters use estimated dimensions. These dimensions are editable. Signs, blinds and other window types retain their surface patterns. Chimney sides stop at the fitted roof planes.
+* A separate close-up compilation of every profile generated 2,971,331 openings on 79,129 profiles. These are procedural counts. Neighbours can obscure party walls, and the map only builds nearby geometry. The source does not provide an observed inventory of individual windows.
+* Overlapping outlines can give ambiguous material assignments. The overview simplifies rooflines and leaves out fixtures. The combined map levels the ground and does not replay traffic.
 
 Geometry and mapping credits include CANOPY, Overture Maps and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL. The viewer generates geometry in the browser without source meshes or original texture images.

@@ -205,11 +205,14 @@
   }
   for (const [style, variants] of Object.entries(walls)) {
     variants.forEach((base, i) => register('facade:' + style + ':' + i, 'facade', style, i, base));
+    if (['london_stock','red_brick','stucco'].includes(style))
+      variants.forEach((base, i) => register('bare:' + style + ':' + i, 'plain', style, i, base));
     register('plain:' + style, 'plain', style, 0, variants[0]);
   }
   for (const [style, variants] of Object.entries(roofs))
     variants.forEach((base, i) => register('roof:' + style + ':' + i, 'roof', style, i, base));
   signs.forEach((_, i) => register('shop:' + i, 'shop', 'shop', i, '#d8d0c0'));
+  register('trim:stack', 'plain', 'london_stock', 0, walls.london_stock[0]);
   register('plain:shop', 'plain', 'shop', 0, '#d8d0c0');
   for (const [style, colour] of Object.entries(solids))
     register('solid:' + style, 'solid', style, 0, colour);

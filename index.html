@@ -210,6 +210,7 @@
       <option value="">All features</option>
     </select>
     <label hidden id="solo"><input type="checkbox" checked /> Isolate</label>
+    <label hidden id="relief" title="Estimated window depth and roof trim"><input type="checkbox" checked /> 3D details</label>
     <button id="reset">Reset</button>
     <button id="edit" disabled>Edit code</button>
     <button id="upload">Load code</button
@@ -229,6 +230,7 @@
     <p>
       Change dimensions in the geometry calls. Annotations describe the result.
     </p>
+    <p id="dimensions" hidden>Optional estimates in metres for each house. Insert <code>"frameDepth":0.14,"fascia":0.14,"gutter":0.10,</code> before <code>"top"</code>. Use zero to disable a detail.</p>
     <textarea spellcheck="false" aria-label="Scene code"></textarea>
     <div>
       <span id="problem" role="alert"></span><button id="cancel">Cancel</button
@@ -264,7 +266,7 @@ const observer=new PerformanceObserver(list=>{
 });
 observer.observe({type:"resource",buffered:true});
 function script(file){const el=document.createElement("script");el.async=false;el.src=new URL(file,url);document.body.append(el)}
-if (selected==="south_kensington"||selected==="neighbours"||selected.startsWith("b_")) script("finishes.js")
+if (selected==="south_kensington"||selected==="neighbours"||selected.startsWith("b_")) script("finishes.js?v=relief1")
 if (selected==="south_kensington") {
  document.body.classList.add("district");
  script("district.js");script("district-view.js")
@@ -273,7 +275,7 @@ if (selected==="south_kensington") {
  document.querySelector("select").style.display="none";
  document.querySelector("#solo").style.display="none"
  }
- script("app.js")
+ script("app.js?v=relief1")
 }
 </script>
 </html>
