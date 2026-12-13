@@ -13874,7 +13874,7 @@ export default function build({group,box,cylinder,extrude,wall,dome,hip_roof,pos
         ]),
         box("part_2592", 0.0796, 0.0605, 3.8, "#3a3f44").at(1825.056, -1021.6875, 7.58, 97.2143)
       ], "group"),
-      
+
       group("section_7", [
         box("part_5084", 67.8004, 2.5004, 1.2, "#e6e0cf").at(1820.2907, -989.7825, 28.08, 97.1445),
         post("part_4652_tier0", [0.9498,0.9498], 0.3, 18, "#e6e0cf").at(1818.006, -969.5458, 13.98, 177.1747),
