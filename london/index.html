@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Greater London · CANOPY Geometry</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./map.css?v=extent1">
+<link rel="stylesheet" href="./map.css?v=whole2">
 <script>
   if (new URLSearchParams(location.search).has('place')) {
     location.replace('west.html' + location.search + location.hash);
@@ -22,6 +22,7 @@
 <main id="atlasFrame" aria-label="Greater London in 3D">
  <canvas id="cityCanvas" aria-label="Drag to pan, right-drag to orbit and scroll to zoom"></canvas>
  <div id="places">
+  <button id="whole" title="Fit all of Greater London">Whole London</button>
   <input type="search" id="findPlace" placeholder="Find a landmark or tile" aria-label="Find a landmark or tile" list="placesList" autocomplete="off">
   <datalist id="placesList"></datalist>
   <button data-spot="westminster_palace">Big Ben</button>
@@ -61,5 +62,5 @@
   <div class="mapKey"><span>West London</span><span>Outer tiles</span><span>Ground only</span><small>1 km squares · <a href="https://srst-by722.github.io/london-geometry-atlas/" target="_blank" rel="noopener noreferrer">BoHan Ye’s atlas ↗</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=extent1"></script>
+<script type="module" src="./map.js?v=whole2"></script>
 </body></html>

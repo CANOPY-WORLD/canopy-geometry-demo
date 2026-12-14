@@ -1,5 +1,5 @@
 import {verified} from './source.js';
-import {openCity} from './camera.js';
+import {openCity} from './camera.js?v=whole2';
 const $ = id => document.getElementById(id);
 let selectTile;
 const panel = $('chooser'), grid = $('cityGrid'), viewport = $('scrollMap');
@@ -74,10 +74,7 @@ function draw({cells: records, rivers, landmarks}) {
   river.append(path);
   const footprint = document.createElementNS(ns, 'polygon');
   footprint.id = 'footprint';
-  const halo = document.createElementNS(ns, 'use');
-  halo.setAttribute('href','#footprint');
-  halo.id = 'halo';
-  river.append(halo,footprint);
+  river.append(footprint);
   nodes.append(river);
   // Callouts point to the indexed pivot. Pointer events stay on the cells.
   const places = [
@@ -105,8 +102,7 @@ function draw({cells: records, rivers, landmarks}) {
 }
 
 function describe(button) {
-  if (!button) return;
-  const label = button.getAttribute('aria-label');
+  const label = button?.getAttribute('aria-label') || 'Whole London';
   $('tileText').textContent = label;
   $('mapStatus').textContent = label;
 }
@@ -215,9 +211,20 @@ window.addEventListener('keydown', e => {
   if (e.key === 'Escape' && panel.classList.contains('expanded')) toggleMap();
 });
 
+function showWhole() {
+  selected?.classList.remove('selected');
+  selected?.removeAttribute('aria-current');
+  selected = null;
+  $('tileID').value = '';
+  expand(false);
+  selectTile('whole');
+}
+
 function route() {
   const id = location.hash.slice(1);
-  choose(cells.has(id) ? id : 'b_9_3', false);
+  if (!id || id === 'whole') return showWhole();
+  if (cells.has(id)) choose(id,false);
+  else showWhole();
   if (id === 'map') expand(true);
 }
 
@@ -229,9 +236,13 @@ async function start() {
     selectTile = await openCity(meta, corners => {
       $('footprint').setAttribute('points',corners.map(([x,y]) =>
         [x+(4-west)*1000,(north-4)*1000-y].join(',')).join(' '));
-    });
+    }, choose);
     draw(meta);
     setupSearch(meta);
+    $('whole').onclick = () => {
+      setRoute('whole');
+      showWhole();
+    };
     route();
     window.addEventListener('hashchange', route);
   } catch (error) {
