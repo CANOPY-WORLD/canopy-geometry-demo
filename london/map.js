@@ -1,9 +1,8 @@
-// Keep the original 8 x 8 viewer and its editor in charge of the west district.
 const $ = id => document.getElementById(id);
 const atlas = 'https://srst-by722.github.io/london-geometry-atlas/';
-const dialog = $('region'), grid = $('cityGrid'), viewport = $('scrollMap');
+const panel = $('chooser'), grid = $('cityGrid'), viewport = $('scrollMap');
 const cells = new Map();
-let cols, rows, size, loading, selected, cursor, west, north;
+let cols, rows, size, selected, cursor;
 const idFor = (x, y) => 'b_' + x + '_' + y;
 
 function focusTile(cell) {
@@ -13,7 +12,7 @@ function focusTile(cell) {
   cursor.button.tabIndex = 0;
   cursor.button.focus({preventScroll:true});
   cursor.button.scrollIntoView({block:'nearest', inline:'nearest'});
-  $('mapStatus').textContent = cursor.button.getAttribute('aria-label');
+  describe(cursor.button);
 }
 
 grid.onkeydown = e => {
@@ -29,8 +28,8 @@ grid.onkeydown = e => {
 
 function resize(next = 0) {
   if (!cells.size || !viewport.clientWidth) return;
-  const x = size ? (viewport.scrollLeft + viewport.clientWidth / 2) / size : cols / 2;
-  const y = size ? (viewport.scrollTop + viewport.clientHeight / 2) / size : rows / 2;
+  const x = next && size ? (viewport.scrollLeft + viewport.clientWidth / 2) / size : cols / 2;
+  const y = next && size ? (viewport.scrollTop + viewport.clientHeight / 2) / size : rows / 2;
   const fit = Math.min(viewport.clientWidth / cols, viewport.clientHeight / rows);
   size = Math.min(64, Math.max(fit, next));
   grid.style.width = cols * size + 'px';
@@ -40,8 +39,7 @@ function resize(next = 0) {
 
 function draw({cells: records, rivers, landmarks}) {
   const xs = records.map(c => c.x), ys = records.map(c => c.y);
-  west = Math.min(...xs);
-  north = Math.max(...ys) + 1;
+  const west = Math.min(...xs), north = Math.max(...ys) + 1;
   cols = Math.max(...xs) - west + 1;
   rows = north - Math.min(...ys);
   grid.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
@@ -55,12 +53,13 @@ function draw({cells: records, rivers, landmarks}) {
     button.style.gridArea = (north - c.y) + ' / ' + (c.x - west + 1);
     const local = c.x >= 0 && c.x < 8 && c.y >= 0 && c.y < 8;
     button.style.setProperty('--tone', local ? '#185846' : c.groups ? '#88bd9e' : '#d1dad7');
-    const label = c.id + ' · ' + (c.groups ? c.groups.toLocaleString('en-GB') + ' building groups' : 'Ground only');
+    const label = c.id + ' · ' + (c.groups ? c.groups.toLocaleString('en-GB') + ' groups' : 'Ground only');
     button.setAttribute('aria-label', label);
     button.tabIndex = -1;
-    button.onfocus = button.onpointerenter = () => { $('mapStatus').textContent = label; };
+    button.onfocus = () => describe(button);
+    button.onpointerenter = e => { if (e.pointerType === 'mouse') describe(button); };
     button.onclick = () => choose(c.id);
-    cells.set(c.id, {button, local, x:c.x, y:c.y, groups:c.groups});
+    cells.set(c.id, {button, local, x:c.x, y:c.y});
     nodes.append(button);
   }
   const ns = 'http://www.w3.org/2000/svg';
@@ -91,10 +90,24 @@ function draw({cells: records, rivers, landmarks}) {
     pin.append(label);
     nodes.append(pin);
   }
-  cursor = cells.get('b_8_3') || cells.values().next().value;
+  cursor = cells.get('b_9_3') || cells.values().next().value;
   cursor.button.tabIndex = 0;
   grid.replaceChildren(nodes);
-  $('mapStatus').textContent = 'Select a square to explore in 3D';
+  $('total').textContent = cells.size.toLocaleString('en-GB') + ' tiles · ' + landmarks.length + ' landmarks';
+}
+
+// One continuous viewer for both the original corridor and all outer cells.
+// The cross-origin camera is independent of the tile chosen in this map.
+const frame = document.createElement('iframe');
+frame.title = 'Greater London 3D atlas';
+frame.referrerPolicy = 'no-referrer';
+frame.sandbox = 'allow-scripts allow-same-origin allow-popups';
+
+function describe(button) {
+  if (!button) return;
+  const label = button.getAttribute('aria-label');
+  $('tileText').textContent = label;
+  $('mapStatus').textContent = label;
 }
 
 function setRoute(value) {
@@ -103,149 +116,88 @@ function setRoute(value) {
   history.replaceState(history.state, '', url);
 }
 
-function choose(id) {
-  const c = cells.get(id);
-  if (!c) {
+function expand(open) {
+  panel.classList.remove('folded');
+  $('foldMap').textContent = '−';
+  $('foldMap').setAttribute('aria-label', 'Collapse map');
+  panel.classList.toggle('expanded', open);
+  $('foldMap').setAttribute('aria-expanded', 'true');
+  $('expandMap').setAttribute('aria-expanded', String(open));
+  $('expandMap').setAttribute('aria-label', open ? 'Return to 3D' : 'Expand London map');
+  $('expandMap').textContent = open ? 'Back to 3D ×' : 'Expand ⤢';
+  $('atlasFrame').inert = open;
+  $('editor').inert = open;
+  resize();
+  describe(selected);
+}
+
+function choose(id, update = true) {
+  const cell = cells.get(id);
+  if (!cell) {
     $('mapStatus').textContent = 'Tile unavailable. Try b_8_3.';
     return;
   }
-  if (!$('chooser').hidden) focusTile(c);
   selected?.classList.remove('selected');
-  selected = c.button;
+  selected?.removeAttribute('aria-current');
+  cursor.button.tabIndex = -1;
+  cursor = cell;
+  selected = cell.button;
+  selected.tabIndex = 0;
   selected.classList.add('selected');
+  selected.setAttribute('aria-current', 'location');
   $('tileID').value = id;
-  if (c.local) {
-    closeMap();
-    $('tiles').children[(7-c.y)*8+c.x].click();
-    return;
-  }
-  setRoute(id);
-  $('mapTitle').textContent = id;
-  $('direct').href = atlas + '#' + id;
-  $('chooser').hidden = true;
-  $('direct').hidden = $('backMap').hidden = $('outerView').hidden = false;
-  const frame = $('atlasFrame').firstElementChild || document.createElement('iframe');
-  frame.title = 'London Geometry Atlas · ' + id;
-  if (!frame.isConnected) {
-    frame.referrerPolicy = 'no-referrer';
-    frame.sandbox = 'allow-scripts allow-same-origin allow-popups';
-  }
-  frame.src = $('direct').href;
+  $('editor').href = cell.local ? './west.html?place=' + cell.x + '_' + cell.y : './west.html';
+  if (update) setRoute(id);
+  expand(false);
+  frame.src = atlas + '#' + id;
   if (!frame.isConnected) $('atlasFrame').append(frame);
-  drawInset(c);
 }
 
-// The remote viewer owns its camera. Centre this grid on the requested tile.
-function drawInset(center) {
-  const panel = $('localGrid');
-  const restoreFocus = panel.contains(document.activeElement);
-  const nodes = document.createDocumentFragment();
-  const radius = 3;
-  const describe = cell => {
-    $('localID').textContent = 'Tile ' + cell.x + ' · ' + cell.y;
-    $('localCount').textContent = cell === center ? '1 km per cell' :
-      cell.groups ? cell.groups.toLocaleString('en-GB') + ' groups' : 'Ground only';
-  };
-  for (let dy = radius; dy >= -radius; dy--) {
-    for (let dx = -radius; dx <= radius; dx++) {
-      const id = idFor(center.x + dx, center.y + dy);
-      const cell = cells.get(id);
-      if (!cell) continue;
-      const tile = document.createElement('button');
-      tile.dataset.tile = id;
-      tile.style.gridArea = (radius + 1 - dy) + ' / ' + (radius + 1 + dx);
-      tile.style.setProperty('--tone', cell.local ? '#5d9b80' : cell.groups ? '#c3d9cc' : '#e4e9e5');
-      tile.title = cell.button.getAttribute('aria-label');
-      tile.setAttribute('aria-label', tile.title);
-      tile.tabIndex = cell === center ? 0 : -1;
-      if (cell === center) tile.setAttribute('aria-current', 'location');
-      tile.onpointerenter = tile.onfocus = () => describe(cell);
-      tile.onclick = () => choose(id);
-      nodes.append(tile);
-    }
-  }
-  const water = grid.querySelector('svg').cloneNode(true);
-  water.setAttribute('viewBox', [
-    (center.x - west - radius) * 1000, (north - center.y - radius - 1) * 1000,
-    7000, 7000
-  ].join(' '));
-  nodes.append(water);
-  panel.replaceChildren(nodes);
-  panel.onpointerleave = panel.onfocusout = () => describe(center);
-  describe(center);
-  if (restoreFocus) panel.querySelector('[aria-current]').focus({preventScroll:true});
+function toggleMap() {
+  const open = !panel.classList.contains('expanded');
+  setRoute(open ? 'map' : selected?.dataset.id || '');
+  expand(open);
 }
 
-$('localGrid').onkeydown = e => {
-  const delta = {ArrowRight:[1,0], ArrowLeft:[-1,0], ArrowUp:[0,1], ArrowDown:[0,-1]}[e.key];
-  const cell = cells.get(e.target.dataset.tile);
-  if (!delta || !cell) return;
-  e.preventDefault();
-  const id = idFor(cell.x + delta[0], cell.y + delta[1]);
-  $('localGrid').querySelector('[data-tile="' + id + '"]')?.focus();
-};
-$('expandMap').onclick = () => showMap();
+$('expandMap').onclick = toggleMap;
 $('foldMap').onclick = () => {
-  const folded = $('localGrid').hidden = !$('localGrid').hidden;
+  const folded = panel.classList.toggle('folded');
+  $('foldMap').textContent = folded ? '+' : '−';
+  $('foldMap').setAttribute('aria-label', folded ? 'Show map' : 'Collapse map');
   $('foldMap').setAttribute('aria-expanded', String(!folded));
-  $('foldIcon').textContent = folded ? '+' : '−';
+  if (!folded) resize();
 };
-
-async function showMap(id) {
-  if (!dialog.open) dialog.showModal();
-  $('atlasFrame').replaceChildren();
-  $('direct').hidden = $('backMap').hidden = $('outerView').hidden = true;
-  $('chooser').hidden = false;
-  $('mapTitle').textContent = 'Greater London';
-  setRoute(id || 'map');
-  if (!loading) {
-    $('mapStatus').textContent = 'Loading coverage…';
-    loading = fetch(atlas + 'status.json', {credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)})
-      .then(r => { if (!r.ok) throw Error('Catalogue unavailable'); return r.json(); })
-      .then(draw);
-  }
-  try { await loading; }
-  catch {
-    loading = null;
-    $('mapStatus').textContent = 'Could not load coverage. Reopen the map to retry.';
-    return;
-  }
-  if (!dialog.open || location.hash !== '#' + (id || 'map')) return;
-  resize(size);
-  if (id) choose(id);
-  else if (selected) {
-    focusTile(cells.get(selected.dataset.id));
-    $('mapStatus').textContent = selected.getAttribute('aria-label');
-  }
-}
-
-$('allLondon').onclick = () => showMap();
-function closeMap() {
-  $('atlasFrame').replaceChildren();
-  setRoute('');
-  dialog.close();
-}
-$('exitMap').onclick = closeMap;
-dialog.oncancel = e => {
-  e.preventDefault();
-  closeMap();
-};
-$('backMap').onclick = () => showMap();
+grid.onpointerleave = () => describe(selected);
 $('mapIn').onclick = () => resize(size * 1.7);
 $('mapOut').onclick = () => resize(size / 1.7);
 $('mapFit').onclick = () => resize();
 $('goTile').onclick = () => choose($('tileID').value.trim().toLowerCase().replace(/^(?!b_)/, 'b_'));
 $('tileID').onkeydown = e => { if (e.key === 'Enter') $('goTile').click(); };
-for (const button of dialog.querySelectorAll('[data-cell]')) button.onclick = () => choose(button.dataset.cell);
-window.addEventListener('resize', () => { if (dialog.open && !$('chooser').hidden) resize(); });
+for (const button of panel.querySelectorAll('[data-cell]')) button.onclick = () => choose(button.dataset.cell);
+window.addEventListener('resize', () => resize());
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && panel.classList.contains('expanded')) toggleMap();
+});
+
 function route() {
   const id = location.hash.slice(1);
-  if (id === 'map') showMap();
-  else if (/^b_-?\d+_-?\d+$/.test(id)) showMap(id);
-  else if (dialog.open) {
-    $('atlasFrame').replaceChildren();
-    dialog.close();
+  choose(cells.has(id) ? id : 'b_9_3', false);
+  if (id === 'map') expand(true);
+}
+
+async function start() {
+  try {
+    const response = await fetch(atlas + 'status.json', {
+      credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(15000)
+    });
+    if (!response.ok) throw Error('Catalogue unavailable');
+    draw(await response.json());
+    route();
+    window.addEventListener('hashchange', route);
+  } catch {
+    panel.hidden = true;
+    $('atlasFrame').innerHTML = '<p>London coverage could not be loaded. <button type="button">Retry</button> or <a href="./west.html">open the West London editor</a>.</p>';
+    $('atlasFrame').querySelector('button').onclick = () => location.reload();
   }
 }
-window.addEventListener('hashchange', route);
-route();
+if (!new URLSearchParams(location.search).has('place')) start();
