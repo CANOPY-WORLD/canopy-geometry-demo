@@ -17,3 +17,13 @@ test('rotation skips the four corners outside a diamond', () => {
   assert.equal(cells.length,5);
   assert.ok(cells.every(c => c.x===5 || c.y===5));
 });
+
+import {sheetKeys} from '../london/sheets.js';
+import {readdirSync} from 'node:fs';
+
+test('intermediate sheets use floor division across zero and match the published files', () => {
+  const keys = sheetKeys([{x:-1,y:0},{x:-4,y:3},{x:0,y:-1},{x:17,y:2}]);
+  assert.deepEqual([...keys],['-1_0','0_-1','4_0']);
+  const files = readdirSync(new URL('../london/districts/',import.meta.url));
+  for (const key of keys) assert.ok(files.includes(key+'.webp'));
+});

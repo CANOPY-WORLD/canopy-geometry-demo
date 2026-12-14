@@ -1,5 +1,7 @@
 import {verified, loadModule} from './source.js';
-import {overview} from './overview.js';
+import {createBlend} from './blend.js';
+import {createSheets} from './sheets.js';
+import {overview} from './overview.js?v=smooth1';
 import {visibleCells} from './viewport.js';
 
 const $ = id => document.getElementById(id);
@@ -135,14 +137,21 @@ export async function openCity(meta, onView, choose) {
     }
   }
 
+  const blend = createBlend(T,renderer);
+  const overviewScene = new T.Scene();
+  overviewScene.add(sun.clone(),sky.clone());
+  const backdrop = new T.Group();
+  scene.add(backdrop);
+  const sheets = createSheets(T,backdrop,draw);
   let city, opening, fitting = false;
   function loadCity() {
     if (city || opening) return;
     opening = overview(T, width < 700 || renderer.capabilities.maxTextureSize < 6000)
       .then(group => {
-        scene.add(group);
         city = group;
-        city.visible = view.regional;
+        overviewScene.add(city);
+        backdrop.add(city.getObjectByName('ground'));
+        if (view.regional) for (const id of loaded.keys()) remove(id);
       }).catch(error => {
         console.warn(error);
         if (view.regional) failed.add('overview');
@@ -152,13 +161,15 @@ export async function openCity(meta, onView, choose) {
   function plan() {
     const queue = [];
     const visible = visibleCells(meta.cells,view.corners);
-    if (city) city.visible = view.regional;
+    sheets.update(view.span < view.far && view.span > view.limit*.48 ? visible : []);
+    if (view.span > view.limit*.48 && !failed.has('overview')) loadCity();
     if (view.regional) {
+      if (city) {
+        for (const id of loaded.keys()) remove(id);
+      }
       wanted.clear();
-      for (const id of loaded.keys()) remove(id);
-      failed.clear();
+      for (const id of failed) if (id !== 'overview') failed.delete(id);
       canvas.dataset.cells = visible.length;
-      loadCity();
       draw();
       return;
     }
@@ -212,12 +223,17 @@ export async function openCity(meta, onView, choose) {
         sun.shadow.camera.updateProjectionMatrix();
         renderer.shadowMap.needsUpdate = true;
       }
-      renderer.render(scene,camera);
+      const far = view.far;
+      const sharp = sheets.render(clamp((far-view.span)/(far*.23),0,1));
+      const t = city ? clamp((view.span/view.limit-.78)/.22,0,1) : 0;
+      const opacity = t*t*(3-2*t);
+      // The same ground fills gaps under district tiles while they stream.
+      blend(scene,overviewScene,camera,opacity,backdrop);
       const complete = [...wanted.values()].filter(j => loaded.get(j.key)?.userData.mode===j.mode).length;
-      const ready = !timer && (view.regional ? !!city : complete===wanted.size);
+      const ready = !timer && !motion && (view.regional ? !!city && sharp : complete===wanted.size);
       canvas.dataset.state = failed.size?'error':ready?'ready':'loading';
       $('progress').textContent = failed.size ? failed.size+' unavailable' :
-        view.regional ? (city ? canvas.dataset.cells+' tiles · Overview' : 'Opening overview…') :
+        view.regional ? (city ? (sharp ? canvas.dataset.cells+' tiles · Overview' : 'Refining map…') : 'Opening overview…') :
         ready ? canvas.dataset.cells+' tiles in view' : 'Loading '+complete+' / '+wanted.size;
       $('retry').hidden = !failed.size;
     });
@@ -230,8 +246,6 @@ export async function openCity(meta, onView, choose) {
   }
   function changed(immediate = false) {
     if (!initialized) return;
-    if (!fitting && camera.zoom <= controls.minZoom && view?.regional &&
-        Number(canvas.dataset.cells) < meta.cells.length) return fitCity();
     const shift = new T.Vector3(clamp(target.x,-22000,38000),clamp(target.y,-25000,21000),0).sub(target);
     target.add(shift);
     camera.position.add(shift);
@@ -239,16 +253,17 @@ export async function openCity(meta, onView, choose) {
     controls.maxZoom = height/46;
     camera.zoom = clamp(camera.zoom,controls.minZoom,controls.maxZoom);
     const w = width/camera.zoom, h = height/camera.zoom/Math.cos(controls.getPolarAngle());
-    const regional = Math.max(w,h) > (width < 700 ? 4800 : 6500);
+    const limit = width < 700 ? 4800 : 6500;
+    const regional = Math.max(w,h) > limit;
     // A tilted city can extend behind a district-scale camera.
-    const distance = regional ? Math.max(14000, h*.55+2000) : 14000;
+    const distance = Math.max(14000, h*.55+2000);
     camera.position.sub(target).setLength(distance).add(target);
     camera.far = distance*2+8000;
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     const corners = [[-1,1],[1,1],[1,-1],[-1,-1]].map(([x,y]) => point(x,y).toArray().slice(0,2));
     const switched = view?.regional !== regional;
-    view = {corners,span:Math.max(w,h),regional};
+    view = {corners,span:Math.max(w,h),regional,limit,far:width < 700 ? 9000 : 13500};
     canvas.dataset.mode = regional ? 'overview' : 'district';
     $('whole').setAttribute('aria-pressed',String(fitting));
     onView(corners,w,h);
@@ -263,18 +278,20 @@ export async function openCity(meta, onView, choose) {
     draw();
   }
   function resize() {
+    stopZoom();
     const scale = height ? height/camera.zoom : 0;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
     renderer.setSize(width,height,false);
     Object.assign(camera,{left:-width/2,right:width/2,top:height/2,bottom:-height/2});
-    if (fitting || (view?.regional && Number(canvas.dataset.cells) === meta.cells.length)) return fitCity();
+    if (fitting) return fitCity();
     if (scale) camera.zoom = height/scale;
     changed(true);
   }
   function select(id, mark, reset = false) {
+    stopZoom();
     if (id === 'whole') return fitCity();
     fitting = false;
     const c = cells.get(id);
@@ -313,11 +330,50 @@ export async function openCity(meta, onView, choose) {
     initialized = true;
     changed(true);
   }
-  function zoom(factor) {
-    fitting = false;
-    camera.zoom *= factor;
-    changed(true);
+  // Animate in log space for a constant relative scale per step. The ground
+  // point under the cursor stays fixed even with a rotated, tilted camera.
+  let motion, frame;
+  function stopZoom() {
+    cancelAnimationFrame(frame);
+    motion = null;
   }
+  function zoom(factor, x = 0, y = 0) {
+    if (!initialized) return;
+    fitting = false;
+    const goal = clamp((motion?.goal ?? camera.zoom)*factor,controls.minZoom,controls.maxZoom);
+    if (!motion && goal===camera.zoom) return;
+    const running = !!motion;
+    motion = {goal,x,y};
+    if (running) return;
+    const instant = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let then = performance.now();
+    function step(now) {
+      const {goal,x,y} = motion;
+      const initial = camera.zoom;
+      const anchor = point(x,y).sub(target);
+      const logDelta = Math.log(goal/initial);
+      const fraction = 1-Math.exp(-clamp(now-then,8,50)/48);
+      then = now;
+      const done = instant || Math.abs(logDelta)<.002;
+      camera.zoom = done ? goal : initial*Math.exp(logDelta*fraction);
+      anchor.multiplyScalar(1-initial/camera.zoom);
+      target.add(anchor);
+      camera.position.add(anchor);
+      changed(done);
+      if (done) motion = null;
+      else frame = requestAnimationFrame(step);
+    }
+    frame = requestAnimationFrame(step);
+  }
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const rect = canvas.getBoundingClientRect();
+    const unit = e.deltaMode===1 ? 16 : e.deltaMode===2 ? height : 1;
+    const amount = clamp(e.deltaY*unit*(e.ctrlKey ? .009 : .00165),-.28,.28);
+    zoom(Math.exp(-amount),2*(e.clientX-rect.left)/width-1,1-2*(e.clientY-rect.top)/height);
+  },{capture:true,passive:false});
+  controls.addEventListener('start',stopZoom);
   controls.addEventListener('change',() => {
     if (initialized) fitting = false;
     changed();
@@ -327,6 +383,10 @@ export async function openCity(meta, onView, choose) {
   let down;
   canvas.addEventListener('pointerdown',e => {
     down = e.isPrimary && e.button===0 && view?.regional ? [e.clientX,e.clientY] : null;
+  });
+  canvas.addEventListener('pointercancel',() => { down = null; });
+  canvas.addEventListener('pointermove',e => {
+    if (down && Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) down = null;
   });
   canvas.addEventListener('pointerup',e => {
     if (!down || !view.regional || Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return;
@@ -343,11 +403,12 @@ export async function openCity(meta, onView, choose) {
     target.copy(hit);
     zoom(1.75);
   });
-  $('closer').onclick = () => zoom(1.4);
-  $('wider').onclick = () => zoom(1/1.4);
+  $('closer').onclick = () => zoom(1.22);
+  $('wider').onclick = () => zoom(1/1.22);
   $('resetView').onclick = () => select(focus,landmark,true);
   $('retry').onclick = () => { failed.clear(); plan(); };
   $('north').onclick = () => {
+    stopZoom();
     const angle = controls.getPolarAngle();
     camera.position.set(0,-Math.sin(angle),Math.cos(angle)).multiplyScalar(14000).add(target);
     controls.update();
@@ -358,6 +419,7 @@ export async function openCity(meta, onView, choose) {
     const dir = {arrowup:[0,1],w:[0,1],arrowdown:[0,-1],s:[0,-1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]}[e.key.toLowerCase()];
     if (!dir) return;
     e.preventDefault();
+    stopZoom();
     const right = new T.Vector3().setFromMatrixColumn(camera.matrixWorld,0);
     const delta = new T.Vector3(-right.y,right.x,0).multiplyScalar(dir[1]).addScaledVector(right,dir[0]);
     delta.multiplyScalar(height/camera.zoom*.065);
