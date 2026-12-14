@@ -1,7 +1,7 @@
 import {verified, loadModule} from './source.js';
 import {createBlend} from './blend.js';
-import {createSheets} from './sheets.js';
-import {overview} from './overview.js?v=smooth1';
+import {createSheets} from './sheets.js?v=height1';
+import {overview} from './overview.js?v=height1';
 import {visibleCells} from './viewport.js';
 
 const $ = id => document.getElementById(id);

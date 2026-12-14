@@ -8,6 +8,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from london_heights import building_parts
+
 root = Path(sys.argv[1])
 output = Path(__file__).resolve().parents[1] / 'london' / 'districts'
 output.mkdir(exist_ok=True)
@@ -69,11 +71,8 @@ for (sx,sy), cells in sorted(sheets.items()):
             continue
         source = read(c['file'],c['sha'])
         x, y = (c['x']%4+.5)*1000,(3.5-c['y']%4)*1000
-        for match in re.finditer(r'house\("[^"]+",',source):
-            rings, end = decoder.raw_decode(source,match.end())
-            props, _ = decoder.raw_decode(source,end+1)
+        for rings, h in building_parts(source, c):
             polygons = [[(x+a,y-b) for a,b in ring] for ring in rings]
-            h = props['top']
             offset = min(6,h*.3)
             draw.polygon([(a+offset,b-offset) for a,b in polygons[0]],'#897e70')
             paint(polygons[0],polygons[1:],'#a3917c' if h>=20 else '#baab99')
