@@ -1,12 +1,18 @@
 # Greater London in Three.js
 
-[Open CANOPY Geometry](https://canopy-world.github.io/canopy-geometry-demo/london/). The first view opens at Westminster. The bottom-left map covers all of Greater London. Select any 1 km square to load that area in the same 3D viewer. The marker and URL track the last selection. The orange outline follows the ground visible in the camera. Drag to pan, right-drag to orbit, and scroll or pinch to zoom. Selecting a new square preserves a wider view. The longest visible ground edge is capped at 6.5 km on desktop and 4.8 km below 700 pixels wide.
+[Open CANOPY Geometry](https://canopy-world.github.io/canopy-geometry-demo/london/). The first view fits all 1,735 cells. Use [Whole London](https://canopy-world.github.io/canopy-geometry-demo/london/#whole) to return to the overview. Click the main overview or the bottom-left map to open a district. The bottom-left map covers all of Greater London. Select any 1 km square to load that area in the same 3D viewer. The marker and URL track the last selection. The orange outline follows the ground visible in the camera. Drag to pan, right-drag to orbit, and scroll or pinch to zoom. Selecting a new square preserves a wider view. Beyond 6.5 km on desktop or 4.8 km on narrow screens, the viewer switches to a citywide overview.
 
-The viewer streams intersecting cells and releases geometry outside the view. Zoom in for detailed roofs and street furniture. The tile count includes ground-only cells. At the city boundary, the camera can see beyond the available data.
+At district scale the viewer streams intersecting cells and releases geometry outside the view. Zoom in for detailed roofs and street furniture. The tile count includes ground-only cells. At the city boundary, the camera can see beyond the available data.
 
 Use **Expand** for the [large map](https://canopy-world.github.io/canopy-geometry-demo/london/#map), zoom controls, place shortcuts and tile search. Select a tile with the pointer or tab into the grid and use the arrow keys and Enter. Share a tile using its fragment, for example [b_-3_6](https://canopy-world.github.io/canopy-geometry-demo/london/#b_-3_6). Dark green marks the original 64 tiles, light green marks the other building tiles and grey marks ground-only tiles.
 
 The city view and catalogue use [BoHan Ye’s London Geometry Atlas](https://srst-by722.github.io/london-geometry-atlas/), including its simplified river outlines. The viewer verifies the engine, catalogue and remote assets against the release pinned in `source.js`. Review changes to the upstream code and update the revision and SHA-256 hashes together when adopting another release. The external service requires network access. The independent West London editor remains available if the atlas is unreachable. Existing asset and place links still open the original tools.
+
+## Rebuilding the overview
+
+Run `python tools/build_overview.py /path/to/london-geometry-atlas` with Python 3.12 and Pillow 13 from the demo root. Use the same public revision as `london/source.js`. The script checks the catalogue and source hashes before parsing the atlas. The two WebP files rasterize land cover, roads, water and ordinary building footprints at 10 and 20 metres per pixel. The skyline uses approximate axis-aligned envelopes for building parts with a top elevation of at least 30 metres. These envelopes are for navigation only. Detailed landmarks and street objects load at district scale.
+
+Source credits include BoHan Ye’s London Geometry Atlas, Overture Maps 2026-10-21.0, Microsoft ML Buildings and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0, Environment Agency LiDAR © 2017, 2018, 2020 and ONS and OS data under OGL v3.0. Heights include estimates.
 
 ## West London editor
 
