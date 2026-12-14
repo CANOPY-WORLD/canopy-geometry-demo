@@ -1,10 +1,12 @@
 # Greater London in Three.js
 
-[Open CANOPY Geometry](https://canopy-world.github.io/canopy-geometry-demo/london/). The first view opens at Westminster. The bottom-left map covers all of Greater London. Select any 1 km square to load that area in the same 3D viewer. Nearby geometry loads on demand. The outlined marker and URL track the last map selection, independently of camera moves inside the atlas.
+[Open CANOPY Geometry](https://canopy-world.github.io/canopy-geometry-demo/london/). The first view opens at Westminster. The bottom-left map covers all of Greater London. Select any 1 km square to load that area in the same 3D viewer. The marker and URL track the last selection. The orange outline follows the ground visible in the camera. Drag to pan, right-drag to orbit, and scroll or pinch to zoom. Selecting a new square preserves a wider view. The longest visible ground edge is capped at 6.5 km on desktop and 4.8 km below 700 pixels wide.
+
+The viewer streams intersecting cells and releases geometry outside the view. Zoom in for detailed roofs and street furniture. The tile count includes ground-only cells. At the city boundary, the camera can see beyond the available data.
 
 Use **Expand** for the [large map](https://canopy-world.github.io/canopy-geometry-demo/london/#map), zoom controls, place shortcuts and tile search. Select a tile with the pointer or tab into the grid and use the arrow keys and Enter. Share a tile using its fragment, for example [b_-3_6](https://canopy-world.github.io/canopy-geometry-demo/london/#b_-3_6). Dark green marks the original 64 tiles, light green marks the other building tiles and grey marks ground-only tiles.
 
-The city view and live catalogue use [BoHan Ye’s London Geometry Atlas](https://srst-by722.github.io/london-geometry-atlas/), including its simplified river outlines. The external service requires network access. The independent West London editor remains available if the atlas is unreachable. Existing asset and place links still open the original tools.
+The city view and catalogue use [BoHan Ye’s London Geometry Atlas](https://srst-by722.github.io/london-geometry-atlas/), including its simplified river outlines. The viewer verifies the engine, catalogue and remote assets against the release pinned in `source.js`. Review changes to the upstream code and update the revision and SHA-256 hashes together when adopting another release. The external service requires network access. The independent West London editor remains available if the atlas is unreachable. Existing asset and place links still open the original tools.
 
 ## West London editor
 
