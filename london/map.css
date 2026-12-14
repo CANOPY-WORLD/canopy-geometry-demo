@@ -13,7 +13,6 @@ h1{font:normal 26px Georgia,serif;letter-spacing:-.7px;padding-left:18px;margin:
 #total{font-size:12px;color:#526d63}
 #editor{margin-left:auto}
 #atlasFrame{flex:1;min-height:0;display:grid;place-items:center}
-#atlasFrame iframe{width:100%;height:100%;border:0;display:block;min-height:0}
 #atlasFrame p{padding:24px}
 #atlasFrame a{text-decoration:underline}
 #chooser{position:fixed;bottom:182px;left:21px;width:276px;display:flex;flex-direction:column;background:#fffffaf7;border-radius:14px;box-shadow:0 3px 15px #153f3420;border:1px solid var(--line);overflow:hidden}
@@ -100,4 +99,35 @@ h1{font:normal 26px Georgia,serif;letter-spacing:-.7px;padding-left:18px;margin:
 }
 @media(max-height:530px){
  #chooser{bottom:122px}
+}
+#atlasFrame{position:relative;display:block}
+#cityCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#cityCanvas:active{cursor:grabbing}
+#footprint{stroke:#074b39;stroke-width:2;fill:#ffdf8b88;vector-effect:non-scaling-stroke}
+#cityGrid svg{z-index:3}
+#cameraTools,#cameraStatus{position:absolute;right:18px;display:flex;align-items:center;background:#fffffaf5;border-radius:12px;box-shadow:0 3px 14px #14352724}
+#cameraTools{top:18px;flex-direction:column;padding:4px}
+#cameraTools button{border:0;font-size:21px;width:40px;height:40px;padding:0}
+#cameraTools #north{font-size:14px}
+#cameraTools button:disabled{opacity:.35}
+#cameraStatus{bottom:47px;padding:11px 14px;gap:10px;font-size:12px}
+#extent{font-variant-numeric:tabular-nums}
+#atlasFrame footer{position:absolute;bottom:0;background:#fffffaed;font-size:11px;width:100%;text-align:right;padding:8px 16px}
+#chooser{bottom:47px}
+@media(max-width:650px){
+ #chooser{bottom:92px}
+ #cameraTools{top:10px;right:10px}
+ #cameraStatus{bottom:46px;left:12px;right:auto;padding:8px 10px}
+ #atlasFrame footer{font-size:9px;padding:6px 10px;text-align:left}
+}
+#halo{stroke:white;stroke-width:5;vector-effect:non-scaling-stroke}
+#footprint{stroke:#a84714;fill:#ffd37c99;stroke-width:1.8}
+#places{position:absolute;top:18px;left:21px;display:flex;gap:7px;align-items:center}
+#places button,#findPlace{background:#fffffaf7;border:1px solid var(--line);border-radius:9px;box-shadow:0 2px 6px #153f3414;padding:10px 12px;font:500 13px system-ui;color:#153f34}
+#findPlace{width:235px}
+#places button:hover{background:#e4efe9}
+@media(max-width:800px),(max-height:530px){
+ #places{top:10px;left:12px}
+ #places button{display:none}
+ #findPlace{max-width:calc(100vw - 88px);font-size:16px}
 }

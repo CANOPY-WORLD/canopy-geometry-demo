@@ -1,5 +1,7 @@
+import {verified} from './source.js';
+import {openCity} from './camera.js';
 const $ = id => document.getElementById(id);
-const atlas = 'https://srst-by722.github.io/london-geometry-atlas/';
+let selectTile;
 const panel = $('chooser'), grid = $('cityGrid'), viewport = $('scrollMap');
 const cells = new Map();
 let cols, rows, size, selected, cursor;
@@ -70,6 +72,12 @@ function draw({cells: records, rivers, landmarks}) {
   path.setAttribute('d', rivers.map(poly => 'M' + poly.map(([e,n]) =>
     [e + (4-west)*1000, (north-4)*1000 - n].join(' ')).join('L') + 'Z').join(''));
   river.append(path);
+  const footprint = document.createElementNS(ns, 'polygon');
+  footprint.id = 'footprint';
+  const halo = document.createElementNS(ns, 'use');
+  halo.setAttribute('href','#footprint');
+  halo.id = 'halo';
+  river.append(halo,footprint);
   nodes.append(river);
   // Callouts point to the indexed pivot. Pointer events stay on the cells.
   const places = [
@@ -95,13 +103,6 @@ function draw({cells: records, rivers, landmarks}) {
   grid.replaceChildren(nodes);
   $('total').textContent = cells.size.toLocaleString('en-GB') + ' tiles · ' + landmarks.length + ' landmarks';
 }
-
-// One continuous viewer for both the original corridor and all outer cells.
-// The cross-origin camera is independent of the tile chosen in this map.
-const frame = document.createElement('iframe');
-frame.title = 'Greater London 3D atlas';
-frame.referrerPolicy = 'no-referrer';
-frame.sandbox = 'allow-scripts allow-same-origin allow-popups';
 
 function describe(button) {
   if (!button) return;
@@ -131,7 +132,7 @@ function expand(open) {
   describe(selected);
 }
 
-function choose(id, update = true) {
+function choose(id, update = true, landmark) {
   const cell = cells.get(id);
   if (!cell) {
     $('mapStatus').textContent = 'Tile unavailable. Try b_8_3.';
@@ -149,8 +150,43 @@ function choose(id, update = true) {
   $('editor').href = cell.local ? './west.html?place=' + cell.x + '_' + cell.y : './west.html';
   if (update) setRoute(id);
   expand(false);
-  frame.src = atlas + '#' + id;
-  if (!frame.isConnected) $('atlasFrame').append(frame);
+  selectTile(id, landmark);
+}
+
+function setupSearch(meta) {
+  const input = $('findPlace');
+  const marks = new Map(meta.landmarks.map(m => [m.id,m]));
+  const normalize = name => name.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const names = new Map(meta.landmarks.map(m => [normalize(m.name),m]));
+  names.set('bigben',marks.get('westminster_palace'));
+  for (const mark of meta.landmarks) $('placesList').append(new Option(mark.tile, mark.name));
+  function visit(mark) {
+    if (!mark) return;
+    input.value = '';
+    input.blur();
+    choose(mark.tile,true,mark);
+  }
+  for (const button of document.querySelectorAll('[data-spot]'))
+    button.onclick = () => visit(marks.get(button.dataset.spot));
+  input.oninput = () => input.setCustomValidity('');
+  input.onchange = () => visit(names.get(normalize(input.value)));
+  input.onkeydown = e => {
+    if (e.key !== 'Enter') return;
+    const id = input.value.trim().toLowerCase();
+    if (cells.has(id)) {
+      input.value = '';
+      input.blur();
+      choose(id);
+      return;
+    }
+    const key = normalize(id);
+    const mark = names.get(key) || (key && meta.landmarks.find(m => normalize(m.name).includes(key)));
+    if (mark) visit(mark);
+    else {
+      input.setCustomValidity('Choose a landmark or enter a tile such as b_5_5.');
+      input.reportValidity();
+    }
+  };
 }
 
 function toggleMap() {
@@ -187,14 +223,19 @@ function route() {
 
 async function start() {
   try {
-    const response = await fetch(atlas + 'status.json', {
-      credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(15000)
+    const meta = JSON.parse(await verified('status.json'));
+    const west = Math.min(...meta.cells.map(c=>c.x));
+    const north = Math.max(...meta.cells.map(c=>c.y))+1;
+    selectTile = await openCity(meta, corners => {
+      $('footprint').setAttribute('points',corners.map(([x,y]) =>
+        [x+(4-west)*1000,(north-4)*1000-y].join(',')).join(' '));
     });
-    if (!response.ok) throw Error('Catalogue unavailable');
-    draw(await response.json());
+    draw(meta);
+    setupSearch(meta);
     route();
     window.addEventListener('hashchange', route);
-  } catch {
+  } catch (error) {
+    console.error(error);
     panel.hidden = true;
     $('atlasFrame').innerHTML = '<p>London coverage could not be loaded. <button type="button">Retry</button> or <a href="./west.html">open the West London editor</a>.</p>';
     $('atlasFrame').querySelector('button').onclick = () => location.reload();

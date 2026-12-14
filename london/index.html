@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Greater London · CANOPY Geometry</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./map.css?v=city1">
+<link rel="stylesheet" href="./map.css?v=extent1">
 <script>
   if (new URLSearchParams(location.search).has('place')) {
     location.replace('west.html' + location.search + location.hash);
@@ -19,7 +19,25 @@
  <span id="total"></span>
  <a id="editor" href="./west.html">West London editor ↗</a>
 </header>
-<main id="atlasFrame" aria-label="Greater London in 3D"></main>
+<main id="atlasFrame" aria-label="Greater London in 3D">
+ <canvas id="cityCanvas" aria-label="Drag to pan, right-drag to orbit and scroll to zoom"></canvas>
+ <div id="places">
+  <input type="search" id="findPlace" placeholder="Find a landmark or tile" aria-label="Find a landmark or tile" list="placesList" autocomplete="off">
+  <datalist id="placesList"></datalist>
+  <button data-spot="westminster_palace">Big Ben</button>
+  <button data-spot="london_eye">London Eye</button>
+  <button data-spot="st_pauls">St Paul’s</button>
+  <button data-spot="tower_bridge">Tower Bridge</button>
+ </div>
+ <div id="cameraTools">
+  <button id="north" title="North up" aria-label="North up">N ↑</button>
+  <button id="closer" title="Zoom in" aria-label="Zoom in">+</button>
+  <button id="wider" title="Zoom out" aria-label="Zoom out">−</button>
+  <button id="resetView" title="Recenter on the selected tile" aria-label="Reset view">◎</button>
+ </div>
+ <div id="cameraStatus"><b id="extent"></b> <span id="progress" role="status">Opening Greater London…</span> <button id="retry" hidden>Retry</button></div>
+ <footer><a href="https://srst-by722.github.io/london-geometry-atlas/" target="_blank" rel="noopener noreferrer">BoHan Ye · Atlas &amp; sources ↗</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · EA LiDAR · OGL v3</footer>
+</main>
 <section id="chooser" aria-label="Greater London map">
   <div id="mapTools">
     <strong id="locationLabel">Greater London</strong>
@@ -43,5 +61,5 @@
   <div class="mapKey"><span>West London</span><span>Outer tiles</span><span>Ground only</span><small>1 km squares · <a href="https://srst-by722.github.io/london-geometry-atlas/" target="_blank" rel="noopener noreferrer">BoHan Ye’s atlas ↗</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=city1"></script>
+<script type="module" src="./map.js?v=extent1"></script>
 </body></html>
