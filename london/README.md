@@ -63,4 +63,6 @@ Open [London map](https://canopy-world.github.io/canopy-geometry-demo/london/#ma
 
 Dark green cells open in the original West London viewer with its editing controls. Other cells open [BoHan Ye’s London Geometry Atlas](https://srst-by722.github.io/london-geometry-atlas/) in the same page. Use Map to return to the selected square or × to close. The URL fragment records the entry tile. Moving inside the embedded atlas does not update the parent URL.
 
+In an [outer tile](https://canopy-world.github.io/canopy-geometry-demo/london/#b_-3_6), the bottom-left inset shows a seven-by-seven neighbourhood, north up. The outlined square is the selected tile. Choose another square to recenter, or use the arrow keys and Enter. The original district appears in deeper green. Use the minus button to collapse the inset or London map to choose a distant tile. Panning inside the external viewer leaves the inset on the last tile chosen through CANOPY.
+
 The map reads the live atlas catalogue and its simplified river outlines on demand. The external viewer serves its own geometry, estimates and source notices. A network connection to the atlas is required for wider coverage. The 64 original tiles remain accessible without it.
