@@ -27,6 +27,7 @@ header{top:var(--offset);left:var(--offset);padding:18px 20px 14px;width:275px}
 @media(max-width:760px){:root{--offset:12px}header{width:auto;padding:12px 14px;pointer-events:none}.brand{font-size:9px;gap:6px}.brand svg{width:18px;height:18px}h1{font-size:25px;letter-spacing:-1px;margin:6px 0}#scope{font-size:11px}#numbers,kbd,#hint{display:none}#search{width:calc(100% - 207px);min-width:119px;padding:0 10px}#search label{gap:7px}input{height:42px;font-size:13px}#search:focus-within{width:calc(100% - 24px)}#actions{top:68px}#actions button{width:34px;height:35px}#labels button{font-size:10px;padding:5px 7px}#nav{bottom:57px;gap:8px;padding:7px}#tiles{width:76px}#home{margin-top:6px}#nav small{font-size:10px}#foot{height:44px;gap:2px;justify-content:center;align-items:flex-start;flex-direction:column;font-size:10px}#selection{bottom:157px;left:var(--offset);right:var(--offset);max-width:none;gap:6px;padding:6px 7px 6px 10px}#scale{bottom:61px}#layers{top:80px;right:62px}}
 @media(max-height:600px){#nav,#scale,#numbers{display:none}#actions{top:60px}#selection{bottom:48px}}
 </style>
+<link rel="stylesheet" href="./map.css">
 </head>
 <body data-state="loading">
 <div id="labels"></div>
@@ -46,11 +47,38 @@ header{top:var(--offset);left:var(--offset);padding:18px 20px 14px;width:275px}
  <hr><button id="toggle" aria-pressed="false" aria-label="Layers" title="Layers"><svg viewBox="0 0 24 24"><path d="m1 7 11-5 11 5-11 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></button>
 </div>
 <div class="panel" id="layers" hidden><strong>MAP LAYERS</strong><label><input type="checkbox" checked id="names">Place names</label><label><input type="checkbox" checked id="showHomes">Buildings</label><label><input type="checkbox" checked id="showIcons">Landmarks</label><label><input type="checkbox" checked id="showProps">Trees &amp; streets</label><label><input type="checkbox" checked id="relief">3D details</label><label><input type="checkbox" checked id="cast">Shadows</label><p>Zoom in for recessed windows and roof trim. Depths are estimated. Ground is shown level.</p></div>
-<div id="nav" class="panel"><div id="tiles" aria-label="Choose a 1 km tile"></div><div><div id="tileText">8 × 8 KM</div><small>1 km per cell</small><button id="home"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>Overview</button></div></div>
+<div id="nav" class="panel"><div id="tiles" aria-label="Choose a 1 km tile"></div><div><div id="tileText">8 × 8 KM</div><small>1 km per cell</small><button id="allLondon" aria-haspopup="dialog" aria-controls="region">London map ⤢</button><button id="home"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>Overview</button></div></div>
 <div class="panel" hidden id="selection"><span id="target"></span><a id="edit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Open code</a><button id="clear" aria-label="Clear selection"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
 <div id="scale"><span id="metres"></span><div id="rule"></div></div>
 <div id="foot"><span id="state" role="status">Opening the city…</span><span id="hint">Drag to orbit · Right-drag to pan · Scroll to zoom</span><span>CANOPY · Overture Maps · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · ODbL</span></div>
 <div class="panel" id="splash" role="status">Compiling city blocks…</div>
 <script src="../finishes.js?v=relief1"></script>
 <script type="module" src="./viewer.js?v=relief1"></script>
+<dialog id="region" aria-label="Greater London">
+ <div class="mapBar">
+  <button id="backMap" hidden>← Map</button>
+  <strong id="mapTitle">Greater London</strong>
+  <a id="direct" hidden target="_blank" rel="noopener noreferrer">Open atlas ↗</a>
+  <button id="exitMap" aria-label="Close and return to West London" autofocus>×</button>
+ </div>
+ <section id="chooser">
+  <div class="mapBar shortcuts">
+   <label>Find a tile <input id="tileID" placeholder="b_8_3" autocapitalize="off" spellcheck="false"></label>
+   <button id="goTile">Go</button>
+   <button data-cell="b_2_5">White City</button>
+   <button data-cell="b_8_3">Buckingham Palace east</button>
+   <button data-cell="b_9_3">Westminster</button>
+   <button data-cell="b_11_4">St Paul’s</button>
+   <button data-cell="b_12_3">Tower Bridge</button>
+  </div>
+  <div id="mapArea">
+   <div id="scrollMap"><div id="cityGrid" aria-label="London one kilometre cells"></div></div>
+   <div id="mapZoom"><button aria-label="Zoom in on map" id="mapIn">+</button><button id="mapFit">Fit</button><button aria-label="Zoom out on map" id="mapOut">−</button></div>
+   <div id="mapStatus" role="status">Loading coverage…</div>
+  </div>
+  <div class="mapKey"><span>West London</span><span>Outer tiles</span><span>Ground only</span><small>1 km squares · <a href="https://srst-by722.github.io/london-geometry-atlas/" target="_blank" rel="noopener noreferrer">BoHan Ye’s atlas ↗</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></small></div>
+ </section>
+ <div id="outerView" hidden></div>
+</dialog>
+<script type="module" src="./map.js"></script>
 </body></html>

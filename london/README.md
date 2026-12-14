@@ -56,3 +56,11 @@ The model contains 81,761 ordinary building groups with 88,126 footprint profile
 * Overlapping outlines can give ambiguous material assignments. The overview simplifies rooflines and leaves out fixtures. The combined map levels the ground and does not replay traffic.
 
 Geometry and mapping credits include CANOPY, Overture Maps and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL. The viewer generates geometry in the browser without source meshes or original texture images.
+
+## Greater London map
+
+Open [London map](https://canopy-world.github.io/canopy-geometry-demo/london/#map) beside the original bottom-left grid. Pick a 1 km square, use the place shortcuts or enter a tile ID such as [b_8_3](https://canopy-world.github.io/canopy-geometry-demo/london/#b_8_3). Zoom with + and −, scroll to move, and use Fit to see the whole area. Tab to the grid, move with the arrow keys and press Enter to open a tile.
+
+Dark green cells open in the original West London viewer with its editing controls. Other cells open [BoHan Ye’s London Geometry Atlas](https://srst-by722.github.io/london-geometry-atlas/) in the same page. Use Map to return to the selected square or × to close. The URL fragment records the entry tile. Moving inside the embedded atlas does not update the parent URL.
+
+The map reads the live atlas catalogue and its simplified river outlines on demand. The external viewer serves its own geometry, estimates and source notices. A network connection to the atlas is required for wider coverage. The 64 original tiles remain accessible without it.
