@@ -10,14 +10,19 @@ export async function overview(T, small) {
   const land = new T.Mesh(new T.PlaneGeometry(60000,46000),
     new T.MeshBasicMaterial({map,alphaTest:.45}));
   land.position.set(8000,-2000,-1);
+  land.name = 'ground';
   city.add(land);
+  // Large irregular footprints such as arenas read better on the ground
+  // map than as solid rectangular envelopes.
+  const compact = towers.filter(([, , w,d]) => w*d <= 9000);
   const blocks = new T.InstancedMesh(new T.BoxGeometry(),
-    new T.MeshLambertMaterial({color:0xdac4a7}), towers.length);
+    new T.MeshLambertMaterial({color:0xb9aa97}), compact.length);
   const matrix = new T.Matrix4();
-  towers.forEach(([x,y,w,d,h],i) => {
+  compact.forEach(([x,y,w,d,h],i) => {
     matrix.makeScale(Math.max(1,w),Math.max(1,d),h).setPosition(x,y,h/2);
     blocks.setMatrixAt(i,matrix);
   });
+  blocks.name = 'skyline';
   city.add(blocks);
   return city;
 }
