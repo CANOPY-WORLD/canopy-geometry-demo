@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>West London · CANOPY Geometry</title>
+<meta name="theme-color" content="#e1e6df">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;height:100%;overscroll-behavior:none}body{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#153f34;background:radial-gradient(ellipse at center,#faf9f3 10%,#e5e9e1 76%,#d2dbd4)}:root{--paper:#fffffaf5;--line:#1e483827;--green:#105b47;--offset:24px}
+canvas{display:block;position:fixed;inset:0;touch-action:none;outline:none;cursor:grab}canvas:active{cursor:grabbing}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;transition:background-color .13s ease}button{background:none;border:0;padding:0}button:hover,a:hover{background-color:#e6f0e9}button:disabled{opacity:.46;cursor:wait}a{text-decoration:none}svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;display:block;flex:none}[hidden]{display:none!important}
+.panel{position:fixed;z-index:3;background:var(--paper);border:1px solid #183d3220;border-radius:14px;box-shadow:0 4px 16px #1e392a10,0 1px 3px #182e2210}
+header{top:var(--offset);left:var(--offset);padding:18px 20px 14px;width:275px}
+.brand{display:flex;align-items:center;gap:9px;font:600 11px ui-monospace,monospace;letter-spacing:1.5px;color:var(--green)}.brand svg{width:24px;height:24px;stroke-width:1.55}h1{font:normal 36px/1 Georgia,serif;letter-spacing:-1.6px;margin:13px 0 10px}#scope{font-weight:500;color:#4e685e;font-size:13px}
+#numbers{display:flex;gap:20px;margin:16px 0 0;padding:13px 0 0;border-top:1px solid var(--line)}#numbers small{display:block;margin-top:3px;font-size:11px;color:#5d7168}#numbers b{font:600 16px -apple-system,system-ui;font-variant-numeric:tabular-nums}
+#search{right:var(--offset);top:var(--offset);width:310px;padding:0 14px;z-index:6}#search label{display:flex;align-items:center;gap:10px}input{display:block;border:0;outline:none;background:transparent;min-width:0;width:100%;height:48px}input::placeholder{color:#53675e}#search:focus-within{border-color:#3b7667}kbd{margin-left:auto;border:1px solid var(--line);color:#567064;border-radius:4px;padding:2px 6px}#results{max-height:min(51vh,440px);overflow:auto;margin:0 -8px 7px;border-top:1px solid var(--line);padding-top:5px}#results button{padding:11px 8px;border-radius:7px;display:flex;gap:7px;align-items:center;text-align:left;width:100%}#results button span{flex:1}#results button small{color:#6d7f77;font-size:11px}#results .here{background:#e0eee5}#results p{padding:8px}
+#actions{top:calc(var(--offset) + 62px);right:var(--offset);display:flex;flex-direction:column;align-items:stretch;padding:4px}#actions button{height:39px;width:40px;border-radius:9px;display:grid;place-items:center}#actions button[aria-pressed=true]{background:#d6eadf;color:#105b47}#actions hr{border:0;height:1px;background:var(--line);width:30px;margin:4px auto}
+#compass{width:22px;height:28px;display:grid;justify-items:center;font:600 10px ui-monospace,monospace}#compass svg{height:17px;stroke:none;width:14px}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}#labels button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:flex;align-items:center;gap:6px;white-space:nowrap;padding:6px 10px;background:#fffffaed;border:1px solid #35564736;box-shadow:0 1px 4px #1d342723;border-radius:18px;font-size:12px;font-weight:550;color:#164535}#labels button:before{content:"";width:6px;height:6px;background:#237257;border-radius:50%}#labels button:hover{background:#174d3d;color:white}#labels button:hover:before{background:#bbe4b8}
+#nav{bottom:48px;left:var(--offset);display:flex;align-items:center;gap:13px;padding:12px}#tiles{width:104px;display:grid;grid-template-columns:repeat(8,1fr);gap:1px}#tiles button{aspect-ratio:1;background:#d5dfd5;border-radius:1px}#tiles button.loaded{background:#adc4b6}#tiles button.detail{background:#5d9b80}#tiles button.current,#tiles button:hover{background:#174d3d;outline:1px solid #fffcf0}#tileText{font:600 11px ui-monospace,monospace;letter-spacing:.6px}#nav small{display:block;color:#61766c;font-size:11px;margin-top:5px}#home{font-size:12px;border-radius:6px;display:flex;align-items:center;gap:5px;background:#e3eee6;color:#154f3e;margin-top:12px;padding:7px 9px;font-weight:600}#home:hover{background:#d1e5d8}#home svg{width:14px;height:14px}
+#selection{bottom:49px;left:50%;transform:translateX(-50%);padding:9px 10px 9px 17px;display:flex;align-items:center;gap:14px;max-width:calc(100% - 550px)}#target{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#edit{flex-shrink:0;display:flex;align-items:center;gap:7px;color:#fff;background:var(--green);border-radius:8px;padding:11px 14px;font-size:13px}#edit:hover{background:#23735b}#edit svg{width:16px;height:16px}#clear{padding:6px;border-radius:7px}
+#scale{position:fixed;right:var(--offset);bottom:54px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;font:600 11px ui-monospace,monospace;text-shadow:0 0 3px #fff,0 0 4px #fff}#rule{height:6px;border:solid #17372d;border-width:0 2px 2px;filter:drop-shadow(0 1px white)}
+#foot{position:fixed;bottom:0;left:0;right:0;height:32px;padding:0 var(--offset);background:#fafbf6ec;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#445e53;font-size:11px;z-index:2}#foot span{white-space:nowrap}#foot a{text-decoration:underline;text-underline-offset:2px}#state{display:flex;align-items:center;gap:7px}#state:before{content:"";width:7px;height:7px;border-radius:50%;background:#348963}body[data-state=loading] #state:before{background:#c48430;animation:busy 1s infinite alternate}body[data-state=error] #state:before{background:#ab502d}@keyframes busy{to{opacity:.2}}
+#splash{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);padding:16px 22px;pointer-events:none;max-width:90vw;text-align:center}
+#layers{right:calc(var(--offset) + 59px);top:calc(var(--offset) + 102px);padding:14px;width:195px}#layers label{display:flex;align-items:center;gap:10px;min-height:37px;cursor:pointer}#layers input{width:16px;height:16px;accent-color:var(--green);margin:0}#layers strong{font:600 11px ui-monospace,monospace;letter-spacing:1px}#layers p{font-size:12px;color:#61716a;line-height:1.4;border-top:1px solid var(--line);padding-top:9px;margin:6px 0 0}
+@media(max-width:1050px){#hint{display:none}#selection{left:auto;right:var(--offset);transform:none;max-width:calc(100% - 310px)}#scale{bottom:122px}}
+@media(max-width:760px){:root{--offset:12px}header{width:auto;padding:12px 14px;pointer-events:none}.brand{font-size:9px;gap:6px}.brand svg{width:18px;height:18px}h1{font-size:25px;letter-spacing:-1px;margin:6px 0}#scope{font-size:11px}#numbers,kbd,#hint{display:none}#search{width:calc(100% - 207px);min-width:119px;padding:0 10px}#search label{gap:7px}input{height:42px;font-size:13px}#search:focus-within{width:calc(100% - 24px)}#actions{top:68px}#actions button{width:34px;height:35px}#labels button{font-size:10px;padding:5px 7px}#nav{bottom:57px;gap:8px;padding:7px}#tiles{width:76px}#home{margin-top:6px}#nav small{font-size:10px}#foot{height:44px;gap:2px;justify-content:center;align-items:flex-start;flex-direction:column;font-size:10px}#selection{bottom:157px;left:var(--offset);right:var(--offset);max-width:none;gap:6px;padding:6px 7px 6px 10px}#scale{bottom:61px}#layers{top:80px;right:62px}}
+@media(max-height:600px){#nav,#scale,#numbers{display:none}#actions{top:60px}#selection{bottom:48px}}
+</style>
+<style>
+#allLondon{display:block;margin-top:6px;text-align:center;background:#105b47;color:white;padding:6px;border-radius:6px;font-size:12px}
+#home{margin-top:6px}
+@media(max-width:760px){#selection{bottom:173px}}
+</style>
+</head>
+<body data-state="loading">
+<div id="labels"></div>
+<header class="panel">
+ <div class="brand"><svg viewBox="0 0 24 24"><path d="M12 1 23 7 12 13 1 7Z" fill="#237257"/><path d="m1 12 11 6 11-6M1 17l11 6 11-6"/></svg>CANOPY / GEOMETRY</div>
+ <h1>West London</h1><div id="scope">Imperial Corridor · 8 × 8 km</div>
+ <div id="numbers"><div><b id="buildingCount">–</b><small>Building groups</small></div><div><b id="landCount">–</b><small>Landmarks</small></div><div><b>64</b><small>Tiles</small></div></div>
+</header>
+<div id="search" class="panel">
+ <label><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="find" placeholder="Find a place" aria-label="Find a district, landmark or tile" autocomplete="off" spellcheck="false"><kbd>/</kbd></label><div id="results" hidden></div>
+</div>
+<div id="actions" class="panel">
+ <button id="north" title="Face north" aria-label="Face north"><span id="compass">N<svg viewBox="0 0 16 22"><path d="M8 0 16 22 8 17 0 22Z" fill="#175741"/><path d="M8 0 8 17 16 22Z" fill="#80a696"/></svg></span></button>
+ <button id="plan" title="Toggle plan and 3D" aria-label="Toggle plan and 3D" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7Zm0 20V12M2 7l10 5 10-5"/></svg></button>
+ <hr><button id="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+ <button id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+ <hr><button id="toggle" aria-pressed="false" aria-label="Layers" title="Layers"><svg viewBox="0 0 24 24"><path d="m1 7 11-5 11 5-11 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></button>
+</div>
+<div class="panel" id="layers" hidden><strong>MAP LAYERS</strong><label><input type="checkbox" checked id="names">Place names</label><label><input type="checkbox" checked id="showHomes">Buildings</label><label><input type="checkbox" checked id="showIcons">Landmarks</label><label><input type="checkbox" checked id="showProps">Trees &amp; streets</label><label><input type="checkbox" checked id="relief">3D details</label><label><input type="checkbox" checked id="cast">Shadows</label><p>Zoom in for recessed windows and roof trim. Depths are estimated. Ground is shown level.</p></div>
+<div id="nav" class="panel"><div id="tiles" aria-label="Choose a 1 km tile"></div><div><div id="tileText">8 × 8 KM</div><small>1 km per cell</small><a id="allLondon" href="./">Greater London ↗</a><button id="home"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>Overview</button></div></div>
+<div class="panel" hidden id="selection"><span id="target"></span><a id="edit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Open code</a><button id="clear" aria-label="Clear selection"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<div id="scale"><span id="metres"></span><div id="rule"></div></div>
+<div id="foot"><span id="state" role="status">Opening the city…</span><span id="hint">Drag to orbit · Right-drag to pan · Scroll to zoom</span><span>CANOPY · Overture Maps · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · ODbL</span></div>
+<div class="panel" id="splash" role="status">Compiling city blocks…</div>
+<script src="../finishes.js?v=relief1"></script>
+<script type="module" src="./viewer.js?v=relief1"></script>
+</body></html>

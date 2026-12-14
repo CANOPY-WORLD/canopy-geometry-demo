@@ -1,6 +1,14 @@
-# West London in Three.js
+# Greater London in Three.js
 
-[Explore the 8 × 8 km model](https://canopy-world.github.io/canopy-geometry-demo/london/) or [start at Royal Albert Hall](https://canopy-world.github.io/canopy-geometry-demo/london/?place=royal_albert_hall).
+[Open CANOPY Geometry](https://canopy-world.github.io/canopy-geometry-demo/london/). The first view opens at Westminster. The bottom-left map covers all of Greater London. Select any 1 km square to load that area in the same 3D viewer. Nearby geometry loads on demand. The outlined marker and URL track the last map selection, independently of camera moves inside the atlas.
+
+Use **Expand** for the [large map](https://canopy-world.github.io/canopy-geometry-demo/london/#map), zoom controls, place shortcuts and tile search. Select a tile with the pointer or tab into the grid and use the arrow keys and Enter. Share a tile using its fragment, for example [b_-3_6](https://canopy-world.github.io/canopy-geometry-demo/london/#b_-3_6). Dark green marks the original 64 tiles, light green marks the other building tiles and grey marks ground-only tiles.
+
+The city view and live catalogue use [BoHan Ye’s London Geometry Atlas](https://srst-by722.github.io/london-geometry-atlas/), including its simplified river outlines. The external service requires network access. The independent West London editor remains available if the atlas is unreachable. Existing asset and place links still open the original tools.
+
+## West London editor
+
+[Explore the 8 × 8 km model](https://canopy-world.github.io/canopy-geometry-demo/london/west.html) or [start at Royal Albert Hall](https://canopy-world.github.io/canopy-geometry-demo/london/?place=royal_albert_hall).
 
 The model covers 64 one-kilometre cells of the Imperial Corridor. Search for a landmark, click an area label or choose a grid cell. Drag to orbit, right-drag to pan, and scroll to zoom. The layers button controls buildings, landmarks, street furniture, labels and shadows. **Open code** and **Tile code** open the existing scene editor. Changes made there are local to the browser until you save and publish a replacement module.
 
@@ -26,7 +34,7 @@ All geometry sources are readable JavaScript. Cells use east and north indices f
 
 The viewer loads overview modules first and substitutes detailed models near the camera. It releases unused detail geometry. When changing a building footprint, update the matching overview shape too. A landmark may span multiple cells and is assigned to one cell by its centre. All module imports are from this site. Only deploy trusted JavaScript.
 
-For local inspection, run `python3 -m http.server 8080 --bind 127.0.0.1` from the repository root. Open [the local viewer](http://127.0.0.1:8080/london/). The parent directory is required because detailed assets are shared with the editor.
+For local inspection, run `python3 -m http.server 8080 --bind 127.0.0.1` from the repository root. Open [the local viewer](http://127.0.0.1:8080/london/west.html). The parent directory is required because detailed assets are shared with the editor.
 
 ## Editing a building
 
@@ -56,13 +64,3 @@ The model contains 81,761 ordinary building groups with 88,126 footprint profile
 * Overlapping outlines can give ambiguous material assignments. The overview simplifies rooflines and leaves out fixtures. The combined map levels the ground and does not replay traffic.
 
 Geometry and mapping credits include CANOPY, Overture Maps and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL. The viewer generates geometry in the browser without source meshes or original texture images.
-
-## Greater London map
-
-Open [London map](https://canopy-world.github.io/canopy-geometry-demo/london/#map) beside the original bottom-left grid. Pick a 1 km square, use the place shortcuts or enter a tile ID such as [b_8_3](https://canopy-world.github.io/canopy-geometry-demo/london/#b_8_3). Zoom with + and −, scroll to move, and use Fit to see the whole area. Tab to the grid, move with the arrow keys and press Enter to open a tile.
-
-Dark green cells open in the original West London viewer with its editing controls. Other cells open [BoHan Ye’s London Geometry Atlas](https://srst-by722.github.io/london-geometry-atlas/) in the same page. Use Map to return to the selected square or × to close. The URL fragment records the entry tile. Moving inside the embedded atlas does not update the parent URL.
-
-In an [outer tile](https://canopy-world.github.io/canopy-geometry-demo/london/#b_-3_6), the bottom-left inset shows a seven-by-seven neighbourhood, north up. The outlined square is the selected tile. Choose another square to recenter, or use the arrow keys and Enter. The original district appears in deeper green. Use the minus button to collapse the inset or London map to choose a distant tile. Panning inside the external viewer leaves the inset on the last tile chosen through CANOPY.
-
-The map reads the live atlas catalogue and its simplified river outlines on demand. The external viewer serves its own geometry, estimates and source notices. A network connection to the atlas is required for wider coverage. The 64 original tiles remain accessible without it.
