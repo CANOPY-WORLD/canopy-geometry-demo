@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const atlas = 'https://srst-by722.github.io/london-geometry-atlas/';
 const dialog = $('region'), grid = $('cityGrid'), viewport = $('scrollMap');
 const cells = new Map();
-let cols, rows, size, loading, selected, cursor;
+let cols, rows, size, loading, selected, cursor, west, north;
 const idFor = (x, y) => 'b_' + x + '_' + y;
 
 function focusTile(cell) {
@@ -40,7 +40,8 @@ function resize(next = 0) {
 
 function draw({cells: records, rivers, landmarks}) {
   const xs = records.map(c => c.x), ys = records.map(c => c.y);
-  const west = Math.min(...xs), north = Math.max(...ys) + 1;
+  west = Math.min(...xs);
+  north = Math.max(...ys) + 1;
   cols = Math.max(...xs) - west + 1;
   rows = north - Math.min(...ys);
   grid.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
@@ -59,7 +60,7 @@ function draw({cells: records, rivers, landmarks}) {
     button.tabIndex = -1;
     button.onfocus = button.onpointerenter = () => { $('mapStatus').textContent = label; };
     button.onclick = () => choose(c.id);
-    cells.set(c.id, {button, local, x:c.x, y:c.y});
+    cells.set(c.id, {button, local, x:c.x, y:c.y, groups:c.groups});
     nodes.append(button);
   }
   const ns = 'http://www.w3.org/2000/svg';
@@ -108,7 +109,7 @@ function choose(id) {
     $('mapStatus').textContent = 'Tile unavailable. Try b_8_3.';
     return;
   }
-  focusTile(c);
+  if (!$('chooser').hidden) focusTile(c);
   selected?.classList.remove('selected');
   selected = c.button;
   selected.classList.add('selected');
@@ -123,18 +124,76 @@ function choose(id) {
   $('direct').href = atlas + '#' + id;
   $('chooser').hidden = true;
   $('direct').hidden = $('backMap').hidden = $('outerView').hidden = false;
-  const frame = document.createElement('iframe');
+  const frame = $('atlasFrame').firstElementChild || document.createElement('iframe');
   frame.title = 'London Geometry Atlas · ' + id;
-  frame.referrerPolicy = 'no-referrer';
-  frame.sandbox = 'allow-scripts allow-same-origin allow-popups';
+  if (!frame.isConnected) {
+    frame.referrerPolicy = 'no-referrer';
+    frame.sandbox = 'allow-scripts allow-same-origin allow-popups';
+  }
   frame.src = $('direct').href;
-  $('outerView').replaceChildren(frame);
-  $('backMap').focus();
+  if (!frame.isConnected) $('atlasFrame').append(frame);
+  drawInset(c);
 }
+
+// The remote viewer owns its camera. Centre this grid on the requested tile.
+function drawInset(center) {
+  const panel = $('localGrid');
+  const restoreFocus = panel.contains(document.activeElement);
+  const nodes = document.createDocumentFragment();
+  const radius = 3;
+  const describe = cell => {
+    $('localID').textContent = 'Tile ' + cell.x + ' · ' + cell.y;
+    $('localCount').textContent = cell === center ? '1 km per cell' :
+      cell.groups ? cell.groups.toLocaleString('en-GB') + ' groups' : 'Ground only';
+  };
+  for (let dy = radius; dy >= -radius; dy--) {
+    for (let dx = -radius; dx <= radius; dx++) {
+      const id = idFor(center.x + dx, center.y + dy);
+      const cell = cells.get(id);
+      if (!cell) continue;
+      const tile = document.createElement('button');
+      tile.dataset.tile = id;
+      tile.style.gridArea = (radius + 1 - dy) + ' / ' + (radius + 1 + dx);
+      tile.style.setProperty('--tone', cell.local ? '#5d9b80' : cell.groups ? '#c3d9cc' : '#e4e9e5');
+      tile.title = cell.button.getAttribute('aria-label');
+      tile.setAttribute('aria-label', tile.title);
+      tile.tabIndex = cell === center ? 0 : -1;
+      if (cell === center) tile.setAttribute('aria-current', 'location');
+      tile.onpointerenter = tile.onfocus = () => describe(cell);
+      tile.onclick = () => choose(id);
+      nodes.append(tile);
+    }
+  }
+  const water = grid.querySelector('svg').cloneNode(true);
+  water.setAttribute('viewBox', [
+    (center.x - west - radius) * 1000, (north - center.y - radius - 1) * 1000,
+    7000, 7000
+  ].join(' '));
+  nodes.append(water);
+  panel.replaceChildren(nodes);
+  panel.onpointerleave = panel.onfocusout = () => describe(center);
+  describe(center);
+  if (restoreFocus) panel.querySelector('[aria-current]').focus({preventScroll:true});
+}
+
+$('localGrid').onkeydown = e => {
+  const delta = {ArrowRight:[1,0], ArrowLeft:[-1,0], ArrowUp:[0,1], ArrowDown:[0,-1]}[e.key];
+  const cell = cells.get(e.target.dataset.tile);
+  if (!delta || !cell) return;
+  e.preventDefault();
+  const id = idFor(cell.x + delta[0], cell.y + delta[1]);
+  $('localGrid').querySelector('[data-tile="' + id + '"]')?.focus();
+};
+$('expandMap').onclick = () => showMap();
+$('foldMap').onclick = () => {
+  const folded = $('localGrid').hidden = !$('localGrid').hidden;
+  $('foldMap').setAttribute('aria-expanded', String(!folded));
+  $('foldIcon').textContent = folded ? '+' : '−';
+};
 
 async function showMap(id) {
   if (!dialog.open) dialog.showModal();
-  $('outerView').replaceChildren();
+  $('atlasFrame').replaceChildren();
   $('direct').hidden = $('backMap').hidden = $('outerView').hidden = true;
   $('chooser').hidden = false;
   $('mapTitle').textContent = 'Greater London';
@@ -162,7 +221,7 @@ async function showMap(id) {
 
 $('allLondon').onclick = () => showMap();
 function closeMap() {
-  $('outerView').replaceChildren();
+  $('atlasFrame').replaceChildren();
   setRoute('');
   dialog.close();
 }
@@ -184,7 +243,7 @@ function route() {
   if (id === 'map') showMap();
   else if (/^b_-?\d+_-?\d+$/.test(id)) showMap(id);
   else if (dialog.open) {
-    $('outerView').replaceChildren();
+    $('atlasFrame').replaceChildren();
     dialog.close();
   }
 }
