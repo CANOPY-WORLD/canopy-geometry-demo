@@ -2,8 +2,8 @@
 // individual kilometre cells at regional scales. See tools/build_overview.py.
 export async function overview(T, small) {
   const [map, towers] = await Promise.all([
-    new T.TextureLoader().loadAsync(small ? './overview-small.webp' : './overview.webp'),
-    fetch('./skyline.json').then(r => r.json())
+    new T.TextureLoader().loadAsync(small ? './overview-small.webp?v=height1' : './overview.webp?v=height1'),
+    fetch('./skyline.json?v=height1').then(r => r.json())
   ]);
   map.colorSpace = T.SRGBColorSpace;
   const city = new T.Group();

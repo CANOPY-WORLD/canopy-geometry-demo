@@ -1,5 +1,5 @@
 import {verified} from './source.js';
-import {openCity} from './camera.js?v=smooth1';
+import {openCity} from './camera.js?v=height1';
 const $ = id => document.getElementById(id);
 let selectTile;
 const panel = $('chooser'), grid = $('cityGrid'), viewport = $('scrollMap');

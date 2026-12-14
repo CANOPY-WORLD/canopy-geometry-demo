@@ -7,6 +7,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from london_heights import building_parts
+
 root = Path(sys.argv[1])
 output = Path(__file__).resolve().parents[1] / 'london'
 decoder = json.JSONDecoder()
@@ -58,10 +60,7 @@ for cell in cells:
         continue
     source = read(cell['file'],cell['sha'])
     x, y = (cell['x']-3.5)*1000,(cell['y']-3.5)*1000
-    for m in re.finditer(r'house\("[^"]+",',source):
-        rings, end = decoder.raw_decode(source,m.end())
-        props, _ = decoder.raw_decode(source,end+1)
-        height = props['top']
+    for rings, height in building_parts(source, cell):
         points = [(x+a,y+b) for a,b in rings[0]]
         poly = [((a+22000)/5,(21000-b)/5) for a,b in points]
         draw.polygon(poly,'#887967' if height>=20 else '#b2a495')
