@@ -72,3 +72,28 @@ The model contains 81,761 ordinary building groups with 88,126 footprint profile
 * Overlapping outlines can give ambiguous material assignments. The overview simplifies rooflines and leaves out fixtures. The combined map levels the ground and does not replay traffic.
 
 Geometry and mapping credits include CANOPY, Overture Maps and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL. The viewer generates geometry in the browser without source meshes or original texture images.
+
+## Compressed outer buildings and district landmarks
+
+BoHan Ye's [landmark collection](https://github.com/CANOPY-WORLD/canopy-geometry-demo/pull/8) at `530b6510baa98c4cf029f40e262bb4db170ff7ac` covers 473 landmarks, including 13 reused Atlas models. The 460 local scenes include a Tower Bridge upgrade. The viewer retains the separate West London collection. Check the conditions in `landmarks.json` before interpreting any geometry as measured. Details, roofs and finishes may be illustrative.
+
+The [editable outer building sources](https://github.com/SRST-by722/canopy-geometry-demo/tree/3a6f3db628bd8bfbd10663e175cc43186e2119d1/london/buildings) come from [PR 9](https://github.com/CANOPY-WORLD/canopy-geometry-demo/pull/9). Pages serves only gzip files for these 1,619 cells. Each file is a lossless encoding of the original UTF-8 module. To extract one editable copy outside the published tree, run `gzip -dc london/buildings/b_14_4/scene.js.gz > /tmp/b_14_4.js` from the repository root.
+
+Use Python 3.12 and Node 24. Verify an existing checkout without downloading sources:
+
+```sh
+python3 tools/pack_buildings.py --check
+node --test tests/*.mjs
+python3 -B -m unittest discover -s tests
+```
+
+To regenerate from the pinned source revision in a clean checkout, fetch the PR objects and run the packer. Keep uncompressed scenes off the Pages branch.
+
+```sh
+git fetch origin refs/pull/9/head
+python3 tools/pack_buildings.py
+```
+
+For a new release review the source changes, update the pinned commit, index and browser index checksum together, then regenerate before publishing. Update module cache keys when changing the loader. Verify all decoded sizes and hashes and check the full published tree stays below 1 GB. Gzip output can vary between zlib versions.
+
+The overview loads neither detail catalogue by default. A district or search opens the landmark catalogue. District workers match building IDs to the pinned Atlas tile hash, decompress each requested tile and verify the original byte count and SHA-256 before module import. Servers may also return decoded bytes. Missing browser decompression support, corrupt files or failed assembly fall back to the Atlas building tile. Failure of both sources is visible in the viewer. The viewer still requires network access to the pinned Atlas for the engine and ground layers.
