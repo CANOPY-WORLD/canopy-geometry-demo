@@ -1,4 +1,6 @@
-import {verified, moduleURL, loadModule} from './source.js';
+import {verified, moduleURL, loadModule} from './source.js?v=tiles1';
+import {buildingJob} from './buildings.js?v=tiles1';
+import {readLocal} from './landmarks.js';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
@@ -23,12 +25,55 @@ async function silhouettes(job, massing) {
   })};
 }
 
+async function build(job, assemble) {
+  if (job.local) {
+    try {
+      const code = await readLocal(job.file,job.sha,job.bytes);
+      const model = assemble((await loadModule(code)).default,job);
+      if (!model.parts.length || !model.instances) throw Error('Empty landmark '+job.id);
+      return model;
+    } catch (error) {
+      if (!job.fallback) throw error;
+      console.warn('Using Atlas scene for '+job.id,error);
+      job = {...job,...job.fallback};
+    }
+  }
+  const scene = (await loadModule(await verified(job.file,job.sha))).default;
+  if (!job.split?.length) return assemble(scene,job);
+
+  // The atlas normally uses massing for claimed buildings. Keep their original
+  // roof and facade geometry at close range, even if a replacement fails.
+  let root;
+  const result = assemble(api => (root = scene(api)),job);
+  const split = new Set(job.split.map(([,id])=>id));
+  result.parts = result.parts.filter(part => !split.has(part.replacement));
+  for (const [group, replacement] of job.split) {
+    const original = root.children.find(g => g.id === group);
+    const one = assemble(() => ({...root,children:[original]}),
+      {...job,groups:1,profiles:original.children.length,hide:[]});
+    for (const part of one.parts) result.parts.push({...part,replacement});
+  }
+  return result;
+}
+
 const ready = init();
-async function run({data:job}) {
+async function run({data:original}) {
   try {
     const {assemble, massing} = await ready;
-    const result = job.proxy ? await silhouettes(job, massing) :
-      assemble((await loadModule(await verified(job.file, job.sha))).default, job);
+    let result;
+    if (original.proxy) result = await silhouettes(original, massing);
+    else {
+      let job;
+      try {
+        job = await buildingJob(original);
+        result = await build(job, assemble);
+      } catch (error) {
+        // A failed upgrade must not invalidate neighbouring tiles or their claims.
+        if (job === original) throw error;
+        console.warn('Using Atlas buildings for '+original.id, error);
+        result = await build(original, assemble);
+      }
+    }
     const buffers = new Set();
     for (const part of result.parts)
       for (const value of Object.values(part)) if (ArrayBuffer.isView(value)) buffers.add(value.buffer);
