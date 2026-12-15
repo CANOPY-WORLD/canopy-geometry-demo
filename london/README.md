@@ -4,7 +4,7 @@
 
 At district scale the viewer streams intersecting cells and releases geometry outside the view. Zoom in for detailed roofs and street furniture. The tile count includes ground-only cells. At the city boundary, the camera can see beyond the available data.
 
-Black dots on the lower-left map show landmarks. Hover or focus a dot for its name. Click a shared dot to choose a nearby landmark, filter a long list or open the grid square. Zoom in on the expanded map to separate nearby points. Escape closes the list.
+Black dots on the lower-left map show landmarks. Hover or focus a dot for its name. Click a shared dot to choose a nearby landmark, filter a long list or open the grid square. The expanded map draws every landmark at its own pivot at all zoom levels. Click overlapping targets to choose from the points under the pointer, or zoom in to separate them. Escape closes the list.
 
 Use **Expand** for the [large map](https://canopy-world.github.io/canopy-geometry-demo/london/#map), zoom controls, place shortcuts and tile search. Select a tile with the pointer or tab into the grid and use the arrow keys and Enter. Share a tile using its fragment, for example [b_-3_6](https://canopy-world.github.io/canopy-geometry-demo/london/#b_-3_6). Dark green marks the original 64 tiles, light green marks the other building tiles and grey marks ground-only tiles.
 

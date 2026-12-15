@@ -24,3 +24,11 @@ test('all local landmarks occur exactly once at every marker scale',async()=>{
     assert.deepEqual(dots.flatMap(d=>d.marks.map(m=>m.id)).sort(),marks.map(m=>m.id).sort());
   }
 });
+
+test('expanded maps draw each pivot separately, including identical coordinates',()=>{
+  const marks = ['first','second','third'].map((id,i)=>({id,x:i===2?1:0,y:0}));
+  const points = groupDots(marks,0,8,0);
+  assert.deepEqual(points.map(p=>p.marks),marks.map(mark=>[mark]));
+  assert.deepEqual(points.map(p=>p.x),[4,4,4.001]);
+  assert.equal(groupDots(marks,0,8,.5).length,1);
+});
