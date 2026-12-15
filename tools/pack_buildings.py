@@ -10,7 +10,7 @@ import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LONDON = ROOT / 'london'
-SOURCE = '3a6f3db628bd8bfbd10663e175cc43186e2119d1'
+SOURCE = 'c6f4e4ff250b6a228c197f96de52fc37b45b0a06'
 
 
 def check(data, row, tile):
