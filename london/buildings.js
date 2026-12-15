@@ -2,8 +2,8 @@ import {verified} from './source.js?v=tiles1';
 
 // The remote atlas remains the fallback. A row binds one complete local tile
 // to the precise atlas tile whose group IDs and order it preserves.
-const index = {path:'buildings.json',bytes:331056};
-const digest = '778cf087f7e13524a6e2679c9a3ba6896918a4b73fab9aa1f25c5618ffb08d2f';
+const index = {path:'buildings.json',bytes:331189};
+const digest = '037b818d5ec1b5b98d4174af1b1d0b2bc634e5850a199cc890c710801c825adc';
 let catalogue;
 
 export async function buildingJob(original) {
