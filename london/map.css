@@ -22,7 +22,7 @@ h1{font:normal 26px Georgia,serif;letter-spacing:-.7px;padding-left:18px;margin:
 #miniInfo{justify-content:space-between;font-size:11px;color:#476458;font-variant-numeric:tabular-nums}
 #mapTools #expandMap{background:var(--green);color:white;border:0;padding:6px 9px;font-size:12px}
 #mapTools #foldMap{border:none;padding:3px 5px;font-size:17px}
-#chooser:not(.expanded) :is(.shortcuts,.mapKey,.mapPin,#mapZoom,#mapStatus),
+#chooser:not(.expanded) :is(.shortcuts,.mapKey,#mapZoom,#mapStatus),
 #chooser.expanded :is(#miniInfo,#foldMap),
 #chooser.folded :is(#mapArea,#miniInfo,#expandMap){display:none}
 #chooser.folded{width:auto}
@@ -62,16 +62,6 @@ h1{font:normal 26px Georgia,serif;letter-spacing:-.7px;padding-left:18px;margin:
  .mapKey small{margin:0;font-size:10px}
  #tileID{font-size:16px}
 }
-.mapPin{position:absolute;width:7px;height:7px;border-radius:50%;background:#143f34;border:1px solid white;transform:translate(-50%,-50%);pointer-events:none}
-.mapPin span{position:absolute;white-space:nowrap;background:#fffffaf2;color:#143f34;padding:4px 7px;border-radius:5px;font-size:11px;font-weight:600;box-shadow:0 1px 5px #1234}
-.mapPin.north span,.mapPin.south span{left:50%;transform:translateX(-50%)}
-.mapPin.north span{bottom:15px}
-.mapPin.south span{top:15px}
-.mapPin.east span,.mapPin.west span{top:50%;transform:translateY(-50%)}
-.mapPin.east span{left:12px}
-.mapPin.west span{right:12px}
-@media(max-width:540px){.mapPin span{font-size:10px;padding:3px 4px}}
-
 @media(max-width:850px),(max-height:680px){
  #chooser:not(.expanded):not(.folded){width:212px}
  #chooser{left:12px;bottom:180px}
@@ -137,3 +127,25 @@ h1{font:normal 26px Georgia,serif;letter-spacing:-.7px;padding-left:18px;margin:
  #findPlace{width:min(210px,calc(100vw - 214px));min-width:0}
  #places #whole{font-size:12px;padding:11px 9px}
 }
+.mapDots{position:absolute;inset:0;pointer-events:none;z-index:4}
+#region .landmarkDot{position:absolute;transform:translate(-50%,-50%);width:6px;height:6px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;pointer-events:auto}
+#region .expanded .landmarkDot{width:10px;height:10px}
+#region .landmarkDot:before,.mapKey .dotKey:before{content:"";display:block;background:#080b0a;border-radius:50%;width:4px;height:4px;box-shadow:0 0 0 .6px #fff}
+#region .expanded .landmarkDot:before,.mapKey .dotKey:before{width:6px;height:6px}
+.mapKey .dotKey:before{display:inline-block}
+#region .landmarkDot:is(:hover,:focus-visible,[aria-expanded]){background:none;z-index:1}
+#region .landmarkDot:is(:hover,:focus-visible,[aria-expanded]):before{box-shadow:0 0 0 1.5px white,0 0 0 3px #db671b}
+#dotPopup{position:fixed;z-index:10;max-width:min(275px,calc(100vw - 12px));border-radius:8px;font-size:13px;box-shadow:0 3px 14px #142e2540;overflow-wrap:anywhere}
+.dotHint{pointer-events:none;background:#102920;color:white;padding:6px 9px}
+.dotList{width:260px;max-height:min(34vh,260px);overflow:auto;overscroll-behavior:contain;background:#fffffa;padding:5px}
+.dotList strong{display:block;font-size:11px;color:#587567;padding:5px 9px}
+#region .dotList button{display:block;text-align:left;width:100%;white-space:normal;border:0;padding:9px}
+#region .dotList button:focus-visible{background:#e4efe9;outline:1px solid #105b47}
+@media(pointer:coarse){#region #chooser.expanded .landmarkDot{width:15px;height:15px}}
+
+.dotList{display:flex;flex-direction:column;overflow:hidden}
+.dotList>div{display:flex;align-items:center;justify-content:space-between}
+#region .dotList>div button{width:auto;font-size:12px;text-decoration:underline}
+.dotList input{margin:2px 5px 5px;min-width:0;padding:7px;border:1px solid var(--line);border-radius:6px;color:inherit;font-size:14px}
+.dotList section{min-height:0;overflow:auto;overscroll-behavior:contain}
+@media(pointer:coarse){.dotList input{font-size:16px}}

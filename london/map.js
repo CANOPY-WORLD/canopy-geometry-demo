@@ -1,7 +1,8 @@
+import {mapDots} from './map-dots.js';
 import {verified} from './source.js';
 import {openCity} from './camera.js?v=tiles1';
 const $ = id => document.getElementById(id);
-let selectTile;
+let selectTile, renderDots;
 const panel = $('chooser'), grid = $('cityGrid'), viewport = $('scrollMap');
 const cells = new Map();
 let cols, rows, size, selected, cursor;
@@ -33,13 +34,14 @@ function resize(next = 0) {
   const x = next && size ? (viewport.scrollLeft + viewport.clientWidth / 2) / size : cols / 2;
   const y = next && size ? (viewport.scrollTop + viewport.clientHeight / 2) / size : rows / 2;
   const fit = Math.min(viewport.clientWidth / cols, viewport.clientHeight / rows);
-  size = Math.min(64, Math.max(fit, next));
+  size = Math.min(256, Math.max(fit, next));
   grid.style.width = cols * size + 'px';
   grid.style.height = rows * size + 'px';
+  renderDots?.(size);
   viewport.scrollTo(x * size - viewport.clientWidth / 2, y * size - viewport.clientHeight / 2);
 }
 
-function draw({cells: records, rivers, landmarks}) {
+function draw({cells: records, rivers}) {
   const xs = records.map(c => c.x), ys = records.map(c => c.y);
   const west = Math.min(...xs), north = Math.max(...ys) + 1;
   cols = Math.max(...xs) - west + 1;
@@ -76,25 +78,6 @@ function draw({cells: records, rivers, landmarks}) {
   footprint.id = 'footprint';
   river.append(footprint);
   nodes.append(river);
-  // Callouts point to the indexed pivot. Pointer events stay on the cells.
-  const places = [
-    ['royal_albert_hall', 'Kensington', 'west'],
-    ['westminster_palace', 'Westminster', 'south'],
-    ['st_pauls', 'St Paul’s', 'north'],
-    ['tower_bridge', 'Tower Bridge', 'east'],
-  ];
-  for (const [id, name, side] of places) {
-    const loc = landmarks.find(item => item.id === id);
-    if (!loc) continue;
-    const pin = document.createElement('span');
-    pin.className = 'mapPin ' + side;
-    pin.style.left = (loc.x/1000 + 4 - west) / cols * 100 + '%';
-    pin.style.top = (north - 4 - loc.y/1000) / rows * 100 + '%';
-    const label = document.createElement('span');
-    label.textContent = name;
-    pin.append(label);
-    nodes.append(pin);
-  }
   cursor = cells.get('b_9_3') || cells.values().next().value;
   cursor.button.tabIndex = 0;
   grid.replaceChildren(nodes);
@@ -168,7 +151,14 @@ function setupSearch(meta,loadLandmarks) {
     });
     return expanded;
   }
-  input.onfocus = expandSearch;
+  // Populate the map and search from the same checked catalogue. Meshes
+  // remain lazy. The initial city render does not wait for this request.
+  expandSearch().then(() => {
+    const xs = meta.cells.map(c=>c.x), ys = meta.cells.map(c=>c.y);
+    const bounds = {west:Math.min(...xs),north:Math.max(...ys)+1,cols,rows};
+    renderDots = mapDots(grid,viewport,meta.landmarks,bounds,visit,choose);
+    if (size) renderDots(size);
+  });
   function visit(mark) {
     if (!mark) return;
     input.value = '';
