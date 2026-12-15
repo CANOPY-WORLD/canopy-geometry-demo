@@ -1,5 +1,7 @@
 import {verified, moduleURL, loadModule} from './source.js';
 
+import {buildingJob} from './buildings.js';
+
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
   const url = moduleURL(engine);
@@ -24,8 +26,9 @@ async function silhouettes(job, massing) {
 }
 
 const ready = init();
-async function run({data:job}) {
+async function run({data:original}, useDetail = true) {
   try {
+    const job = useDetail ? await buildingJob(original) : original;
     const {assemble, massing} = await ready;
     const result = job.proxy ? await silhouettes(job, massing) :
       assemble((await loadModule(await verified(job.file, job.sha))).default, job);
@@ -33,7 +36,13 @@ async function run({data:job}) {
     for (const part of result.parts)
       for (const value of Object.values(part)) if (ArrayBuffer.isView(value)) buffers.add(value.buffer);
     self.postMessage(result, [...buffers]);
-  } catch (error) { self.postMessage({error:String(error)}); }
+  } catch (error) {
+    if (useDetail && original.status==='base' && original.kind==='buildings') {
+      console.warn('Using Atlas buildings for '+original.id,error);
+      return run({data:original},false);
+    }
+    self.postMessage({error:String(error)});
+  }
 }
 // The dependency also exports a standalone worker entry; use only its assembler.
 self.onmessage = run;
