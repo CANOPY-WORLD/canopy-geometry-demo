@@ -1,4 +1,4 @@
-// The overview needs neither the catalogue nor any of the local scene files.
+// The map and search share catalogue metadata. Scene files load only in district views.
 const catalogueSha = 'e939154c5ffb70842ea07d5530bb21bfb6cc7251e0dfb1b7b4a52e05803048b4';
 
 export async function readLocal(file, sha, size) {
