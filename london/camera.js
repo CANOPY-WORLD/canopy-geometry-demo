@@ -3,6 +3,7 @@ import {createBlend} from './blend.js';
 import {createSheets} from './sheets.js?v=height1';
 import {overview} from './overview.js?v=height1';
 import {visibleCells} from './viewport.js';
+import {tile, tileSha, landmarks} from './landmarks.js';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -53,6 +54,16 @@ export async function openCity(meta, onView, choose) {
     for (const [id, ids] of Object.entries(mapping)) {
       if (!claims.has(id)) claims.set(id,[]);
       for (const group of ids) claims.get(id).push([group,name]);
+    }
+  }
+
+  // Only split the exact atlas tile reviewed for these replacements. The draw
+  // loop keeps each original visible until its own mesh is installed.
+  if (cells.get(tile)?.sha === tileSha && !claims.has(tile)) {
+    claims.set(tile, landmarks.map(m => [m.group,m.key]));
+    for (const {key, name, worldPose:[x,y], bytes, sha} of landmarks) {
+      meta.landmarks.push({id:key, name, tile, geometryTiles:[tile], x, y,
+        local:true, file:'landmarks/'+key+'/scene.js', bytes, sha});
     }
   }
 

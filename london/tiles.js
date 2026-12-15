@@ -1,4 +1,5 @@
 import {verified, moduleURL, loadModule} from './source.js';
+import {tileSha} from './landmarks.js';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
@@ -23,12 +24,41 @@ async function silhouettes(job, massing) {
   })};
 }
 
+async function localScene(job) {
+  const url = new URL(job.file, import.meta.url);
+  const res = await fetch(url, {mode:'same-origin', signal:AbortSignal.timeout(20000)});
+  if (!res.ok) throw Error(job.file+' HTTP '+res.status);
+  const bytes = await res.arrayBuffer();
+  const digest = await crypto.subtle.digest('SHA-256',bytes);
+  const sha = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('');
+  if (bytes.byteLength !== job.bytes || sha !== job.sha) throw Error('Checksum mismatch for '+job.file);
+  return new TextDecoder().decode(bytes);
+}
+
+async function build(job, assemble) {
+  const code = job.local ? await localScene(job) : await verified(job.file,job.sha);
+  const scene = (await loadModule(code)).default;
+  if (!job.detail || job.sha !== tileSha || !job.hide.length) return assemble(scene,job);
+
+  // The atlas normally uses massing for claimed buildings. Keep their original
+  // roof and facade geometry at close range, even if a replacement fails.
+  let root;
+  const result = assemble(api => (root = scene(api)),job);
+  result.parts = result.parts.filter(part => !part.replacement);
+  for (const [group, replacement] of job.hide) {
+    const original = root.children.find(g => g.id === group);
+    const one = assemble(() => ({...root,children:[original]}),
+      {...job,groups:1,profiles:original.children.length,hide:[]});
+    for (const part of one.parts) result.parts.push({...part,replacement});
+  }
+  return result;
+}
+
 const ready = init();
 async function run({data:job}) {
   try {
     const {assemble, massing} = await ready;
-    const result = job.proxy ? await silhouettes(job, massing) :
-      assemble((await loadModule(await verified(job.file, job.sha))).default, job);
+    const result = job.proxy ? await silhouettes(job, massing) : await build(job,assemble);
     const buffers = new Set();
     for (const part of result.parts)
       for (const value of Object.values(part)) if (ArrayBuffer.isView(value)) buffers.add(value.buffer);
