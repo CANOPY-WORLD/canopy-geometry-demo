@@ -3,7 +3,7 @@ import {createBlend} from './blend.js';
 import {createSheets} from './sheets.js?v=height1';
 import {overview} from './overview.js?v=height1';
 import {visibleCells} from './viewport.js';
-import {tile, tileSha, landmarks} from './landmarks.js';
+import {loadCatalogue} from './landmarks.js';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -57,14 +57,19 @@ export async function openCity(meta, onView, choose) {
     }
   }
 
-  // Only split the exact atlas tile reviewed for these replacements. The draw
-  // loop keeps each original visible until its own mesh is installed.
-  if (cells.get(tile)?.sha === tileSha && !claims.has(tile)) {
-    claims.set(tile, landmarks.map(m => [m.group,m.key]));
-    for (const {key, name, worldPose:[x,y], bytes, sha} of landmarks) {
-      meta.landmarks.push({id:key, name, tile, geometryTiles:[tile], x, y,
-        local:true, file:'landmarks/'+key+'/scene.js', bytes, sha});
+  let localIDs, catalogue;
+  function loadLandmarks() {
+    if (!catalogue) {
+      catalogue = loadCatalogue(meta,claims).catch(error => {
+        console.warn('Using Atlas landmarks only',error);
+        return new Set();
+      }).then(ids => {
+        localIDs = ids;
+        $('total').textContent = cells.size.toLocaleString('en-GB')+' tiles · '+meta.landmarks.length+' landmarks';
+        if (view && !view.regional) plan();
+      });
     }
+    return catalogue;
   }
 
   let wanted = new Map();
@@ -184,6 +189,12 @@ export async function openCity(meta, onView, choose) {
       draw();
       return;
     }
+    if (!localIDs) {
+      canvas.dataset.state = 'loading';
+      $('progress').textContent = 'Opening district…';
+      loadLandmarks();
+      return;
+    }
     const ids = new Set(visible.map(c => c.id));
     const distance = (x,y) => Math.hypot(target.x-x,target.y-y);
     const close = view.span < 1750;
@@ -194,7 +205,9 @@ export async function openCity(meta, onView, choose) {
         queue.push({key,mode,priority,x:c.x,y:c.y,...options});
       add('land:'+c.id,'land',d,{surface:true,file:c.realm,sha:c.realmSha});
       if (c.status !== 'empty') {
-        add(c.id,detail?'detail':'base',d+180,{...c,detail,hide:claims.get(c.id)||[]});
+        const hide = claims.get(c.id)||[];
+        const split = detail ? hide.filter(([,id])=>localIDs.has(id)) : [];
+        add(c.id,detail?'detail':'base',d+180,{...c,detail,hide,split});
       }
       if (c.status==='core') add('proxy:'+c.id,'proxy',d+340,{proxy:true});
       if (close || (view.span < 4200 && d < 1200)) {
@@ -207,6 +220,8 @@ export async function openCity(meta, onView, choose) {
       const intersects = mark.core ? ids.has(mark.tile) : mark.geometryTiles.some(t => ids.has(t));
       const near = d < (close ? 1500 : 800);
       if (!intersects && !(mark.core && near && b)) continue;
+      // Keep base buildings at broad scales and outside the camera neighbourhood.
+      if (mark.local && !mark.fallback && (view.span > 4200 || d > 850)) continue;
       if (mark.core && !near && view.span > 2100) continue;
       queue.push({...mark, key:mark.id, mode:'icon', icon:true, priority:d+450});
     }
@@ -443,5 +458,5 @@ export async function openCity(meta, onView, choose) {
   window.addEventListener('pagehide', e => {
     if (!e.persisted) for (const slot of workers) slot.worker?.terminate();
   });
-  return select;
+  return {select,loadLandmarks};
 }

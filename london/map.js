@@ -98,7 +98,7 @@ function draw({cells: records, rivers, landmarks}) {
   cursor = cells.get('b_9_3') || cells.values().next().value;
   cursor.button.tabIndex = 0;
   grid.replaceChildren(nodes);
-  $('total').textContent = cells.size.toLocaleString('en-GB') + ' tiles · ' + landmarks.length + ' landmarks';
+  $('total').textContent = cells.size.toLocaleString('en-GB') + ' tiles';
 }
 
 function describe(button) {
@@ -149,13 +149,26 @@ function choose(id, update = true, landmark) {
   selectTile(id, landmark);
 }
 
-function setupSearch(meta) {
+function setupSearch(meta,loadLandmarks) {
   const input = $('findPlace');
   const marks = new Map(meta.landmarks.map(m => [m.id,m]));
   const normalize = name => name.toLowerCase().replace(/[^a-z0-9]/g,'');
   const names = new Map(meta.landmarks.map(m => [normalize(m.name),m]));
   names.set('bigben',marks.get('westminster_palace'));
   for (const mark of meta.landmarks) $('placesList').append(new Option(mark.tile, mark.name));
+  let expanded;
+  function expandSearch() {
+    if (!expanded) expanded = loadLandmarks().then(() => {
+      for (const mark of meta.landmarks) {
+        if (marks.has(mark.id)) continue;
+        marks.set(mark.id,mark);
+        names.set(normalize(mark.name),mark);
+        $('placesList').append(new Option(mark.tile,mark.name));
+      }
+    });
+    return expanded;
+  }
+  input.onfocus = expandSearch;
   function visit(mark) {
     if (!mark) return;
     input.value = '';
@@ -165,8 +178,11 @@ function setupSearch(meta) {
   for (const button of document.querySelectorAll('[data-spot]'))
     button.onclick = () => visit(marks.get(button.dataset.spot));
   input.oninput = () => input.setCustomValidity('');
-  input.onchange = () => visit(names.get(normalize(input.value)));
-  input.onkeydown = e => {
+  input.onchange = async () => {
+    await expandSearch();
+    visit(names.get(normalize(input.value)));
+  };
+  input.onkeydown = async e => {
     if (e.key !== 'Enter') return;
     const id = input.value.trim().toLowerCase();
     if (cells.has(id)) {
@@ -175,6 +191,9 @@ function setupSearch(meta) {
       choose(id);
       return;
     }
+    e.preventDefault();
+    await expandSearch();
+    if (id !== input.value.trim().toLowerCase()) return;
     const key = normalize(id);
     const mark = names.get(key) || (key && meta.landmarks.find(m => normalize(m.name).includes(key)));
     if (mark) visit(mark);
@@ -233,12 +252,13 @@ async function start() {
     const meta = JSON.parse(await verified('status.json'));
     const west = Math.min(...meta.cells.map(c=>c.x));
     const north = Math.max(...meta.cells.map(c=>c.y))+1;
-    selectTile = await openCity(meta, corners => {
+    const city = await openCity(meta, corners => {
       $('footprint').setAttribute('points',corners.map(([x,y]) =>
         [x+(4-west)*1000,(north-4)*1000-y].join(',')).join(' '));
     }, choose);
+    selectTile = city.select;
     draw(meta);
-    setupSearch(meta);
+    setupSearch(meta,city.loadLandmarks);
     $('whole').onclick = () => {
       setRoute('whole');
       showWhole();

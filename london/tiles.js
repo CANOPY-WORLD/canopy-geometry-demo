@@ -1,5 +1,5 @@
 import {verified, moduleURL, loadModule} from './source.js';
-import {tileSha} from './landmarks.js';
+import {readLocal} from './landmarks.js';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
@@ -24,28 +24,29 @@ async function silhouettes(job, massing) {
   })};
 }
 
-async function localScene(job) {
-  const url = new URL(job.file, import.meta.url);
-  const res = await fetch(url, {mode:'same-origin', signal:AbortSignal.timeout(20000)});
-  if (!res.ok) throw Error(job.file+' HTTP '+res.status);
-  const bytes = await res.arrayBuffer();
-  const digest = await crypto.subtle.digest('SHA-256',bytes);
-  const sha = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('');
-  if (bytes.byteLength !== job.bytes || sha !== job.sha) throw Error('Checksum mismatch for '+job.file);
-  return new TextDecoder().decode(bytes);
-}
-
 async function build(job, assemble) {
-  const code = job.local ? await localScene(job) : await verified(job.file,job.sha);
-  const scene = (await loadModule(code)).default;
-  if (!job.detail || job.sha !== tileSha || !job.hide.length) return assemble(scene,job);
+  if (job.local) {
+    try {
+      const code = await readLocal(job.file,job.sha,job.bytes);
+      const model = assemble((await loadModule(code)).default,job);
+      if (!model.parts.length || !model.instances) throw Error('Empty landmark '+job.id);
+      return model;
+    } catch (error) {
+      if (!job.fallback) throw error;
+      console.warn('Using Atlas scene for '+job.id,error);
+      job = {...job,...job.fallback};
+    }
+  }
+  const scene = (await loadModule(await verified(job.file,job.sha))).default;
+  if (!job.split?.length) return assemble(scene,job);
 
   // The atlas normally uses massing for claimed buildings. Keep their original
   // roof and facade geometry at close range, even if a replacement fails.
   let root;
   const result = assemble(api => (root = scene(api)),job);
-  result.parts = result.parts.filter(part => !part.replacement);
-  for (const [group, replacement] of job.hide) {
+  const split = new Set(job.split.map(([,id])=>id));
+  result.parts = result.parts.filter(part => !split.has(part.replacement));
+  for (const [group, replacement] of job.split) {
     const original = root.children.find(g => g.id === group);
     const one = assemble(() => ({...root,children:[original]}),
       {...job,groups:1,profiles:original.children.length,hide:[]});
