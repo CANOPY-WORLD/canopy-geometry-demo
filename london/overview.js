@@ -1,3 +1,4 @@
+import {terrain,place} from './relief.js';
 // A single ground texture and instanced high-rise envelopes replace the
 // individual kilometre cells at regional scales. See tools/build_overview.py.
 export async function overview(T, small) {
@@ -7,9 +8,8 @@ export async function overview(T, small) {
   ]);
   map.colorSpace = T.SRGBColorSpace;
   const city = new T.Group();
-  const land = new T.Mesh(new T.PlaneGeometry(60000,46000),
-    new T.MeshBasicMaterial({map,alphaTest:.45}));
-  land.position.set(8000,-2000,-1);
+  const land=terrain(T,60000,46000,8000,-2000,small?100:50,new T.MeshBasicMaterial({map,alphaTest:.45,depthWrite:false}),-1);
+  land.renderOrder=-20;
   land.name = 'ground';
   city.add(land);
   // Large irregular footprints such as arenas read better on the ground
@@ -23,6 +23,7 @@ export async function overview(T, small) {
     blocks.setMatrixAt(i,matrix);
   });
   blocks.name = 'skyline';
+  place(blocks,city,false);
   city.add(blocks);
   return city;
 }

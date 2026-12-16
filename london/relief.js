@@ -1,0 +1,219 @@
+// Local east / north in metres. Page rows run from north to south.
+const $=id=>document.getElementById(id);
+const indexSha='aee29fcc62e54600caba19835973bddeb770f7c2fcb9d0a8e250c26344eb1368';
+const pages=new Map(),pending=new Map();
+let manifest,coverage={},overview;
+async function verifiedBytes(name,sha,size){
+  const r=await fetch('./terrain/'+name+'?v='+sha.slice(0,12),{signal:AbortSignal.timeout(30000)});
+  if(!r.ok)throw Error(name+' HTTP '+r.status);
+  let bytes=await r.arrayBuffer();
+  const tag=new Uint8Array(bytes,0,2);
+  if(tag[0]===31&&tag[1]===139){
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    bytes=await new Response(stream).arrayBuffer();
+  }
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  if((size&&bytes.byteLength!==size)||Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==sha)
+    throw Error('Invalid terrain data for '+name);
+  return bytes;
+}
+async function load(name){
+  const {sha,width,height}=manifest.pages[name];
+  const bytes=await verifiedBytes(name+'.gz',sha,width*height*2);
+  return {width,values:new Int16Array(bytes)};
+}
+export async function initialize(){
+  try{
+    manifest=JSON.parse(new TextDecoder().decode(await verifiedBytes('index.json',indexSha)));
+    overview=await load('overview');
+    coverage=manifest.tiles;
+    $('survey').textContent='EA LiDAR · 50 m';
+  }catch(error){
+    console.warn('Showing flat London',error);
+    $('terrainPanel').textContent='Flat map · Terrain unavailable';
+    config.scale=0;
+    manifest=null;
+  }
+}
+// Resolve pages before assembling any district meshes. Requests are shared
+// across rapid pans. Missing pages stay retryable.
+export function prepare(cells){
+  if(!overview)return;
+  const keys=new Set();
+  for(const {x,y} of cells){
+    const col=x+18,row=24-y;
+    for(const i of [col-.2,col+1.2])for(const j of [row-.2,row+1.2]){
+      const key=Math.floor(i/5)+'_'+Math.floor(j/5);
+      if(manifest.pages[key]&&!pages.has(key))keys.add(key);
+    }
+  }
+  if(!keys.size)return;
+  return Promise.allSettled([...keys].map(key=>{
+    if(!pending.has(key)){
+      pending.set(key,load(key).then(page=>pages.set(key,page)).finally(()=>pending.delete(key)));
+    }
+    return pending.get(key);
+  })).then(results=>{
+    const failure=results.find(r=>r.status==="rejected");
+    if(failure)throw failure.reason;
+  });
+}
+function sample(page,u,v){
+  const {width:w,values:a}=page;
+  const i=u|0,j=v|0,k=j*w+i,s=u-i,t=v-j;
+  return ((a[k]*(1-s)+a[k+1]*s)*(1-t)+(a[k+w]*(1-s)+a[k+w+1]*s)*t)*.02;
+}
+export function height(x,y,coarse=false){
+  if(!overview)return 0;
+  const u=Math.min(5999.999,Math.max(0,(x+22000)*.1));
+  const v=Math.min(4599.999,Math.max(0,(21000-y)*.1));
+  const col=Math.floor(u/500),row=Math.floor(v/500);
+  const page=!coarse&&pages.get(col+'_'+row);
+  return page?sample(page,u-col*500,v-row*500):sample(overview,u/5,v/5);
+}
+export const config={scale:1,tint:false};
+export function probe(x,y){
+  if(!overview)return;
+  const id='b_'+(Math.floor(x/1000)+4)+'_'+(Math.floor(y/1000)+4);
+  const range=coverage[id];
+  const key=Math.floor((x+22000)/5000)+'_'+Math.floor((21000-y)/5000);
+  $('survey').textContent='EA LiDAR · '+(pages.has(key)?'10':'50')+' m';
+  $('measure').textContent=range?height(x,y).toFixed(1)+' m ODN':'Outside coverage';
+  $('sample').textContent=range?id+'  ·  '+range[0].toFixed(0)+'–'+range[1].toFixed(0)+' m':'Move over London';
+}
+const ramp=[[0,0x297578],[15,0x69aba1],[35,0xa3c58e],[65,0xe0d693],[110,0xd3a169],[165,0xa46549],[245,0x724543],[280,0xfff8eb]];
+const tint={value:0},shade={value:1};
+export function terrain(T,w,h,cx,cy,step,mat,z){
+  const geometry=new T.PlaneGeometry(w,h,Math.round(w/step),Math.round(h/step));
+  const mesh=new T.Mesh(geometry,mat);
+  mesh.position.set(cx,cy,z);
+  const pos=geometry.attributes.position;
+  const colors=new Float32Array(pos.count*4);
+  const palette=ramp.map(([v,c])=>[v,new T.Color(c)]);
+  const rgb=new T.Color();
+  const field=new Float32Array(pos.count);
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i)+cx,y=pos.getY(i)+cy;
+    const t=height(x,y,step>10);
+    field[i]=t;
+    const d=Math.max(20,step);
+    const slope=(height(x+d,y,step>10)-height(x-d,y,step>10)+height(x,y-d,step>10)-height(x,y+d,step>10))/(2*d);
+    const v=Math.min(1.36,Math.max(.56,1+2.9*slope));
+    let n=1;
+    while(n<palette.length-1 && palette[n][0]<t)n++;
+    const [lo,a]=palette[n-1],[hi,b]=palette[n];
+    rgb.copy(a).lerp(b,Math.max(0,Math.min(1,(t-lo)/(hi-lo))));
+    rgb.toArray(colors,4*i);colors[4*i+3]=v;
+  }
+  geometry.setAttribute('reliefData',new T.BufferAttribute(colors,4));
+  mat.onBeforeCompile=s=>{
+    s.uniforms.tint=tint;s.uniforms.shade=shade;
+    s.vertexShader='attribute vec4 reliefData; varying vec4 relief;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrelief=reliefData;');
+    s.fragmentShader='uniform float tint; uniform float shade; varying vec4 relief;\n'+s.fragmentShader.replace('#include <map_fragment>',
+      '#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,relief.rgb,tint)*mix(1.0,relief.a,shade);');
+  };
+  mesh.userData.refresh=()=>{
+    for(let i=0;i<field.length;i++)pos.setZ(i,field[i]*config.scale);
+    pos.needsUpdate=true; geometry.boundingSphere=null;
+    tint.value=config.tint ? .81 : 0;
+    shade.value=config.scale?1:0;
+  };
+  mesh.userData.refresh();
+  return mesh;
+}
+// Project the original thin vector layers into one texture, then use one shared
+// terrain surface. This avoids disconnected roads on long flat source triangles.
+export function surface(T,renderer,job,original){
+  const x=job.x*1000-3500,y=job.y*1000-3500;
+  const size=job.textureSize;
+  const rt=new T.WebGLRenderTarget(size,size,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
+  rt.texture.colorSpace=T.SRGBColorSpace;
+  const cam=new T.OrthographicCamera(-500,500,500,-500,.1,10);
+  cam.position.set(x,y,5);
+  const scene=new T.Scene();
+  const flat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
+  scene.add(new T.Mesh(original,flat));
+  const previous=renderer.getRenderTarget();
+  renderer.setRenderTarget(rt);
+  renderer.render(scene,cam);
+  renderer.setRenderTarget(previous);
+  original.dispose();flat.dispose();
+  const mat=new T.MeshLambertMaterial({map:rt.texture});
+  const mesh=terrain(T,1000,1000,x,y,10,mat,0);
+  mesh.userData.release=()=>{rt.dispose();mat.dispose()};
+  return mesh;
+}
+export function place(mesh,node,icon,foundations){
+  const {x,y,z}=node.position;
+  if(icon){
+    const dz=height(x,y);
+    node.userData.refresh=()=>{node.position.z=z+dz*config.scale};
+    return;
+  }
+  // Keep upper floors rigid and extend the bottom of each wall to the hillside.
+  const attribute=mesh.isInstancedMesh?mesh.instanceMatrix:mesh.geometry.attributes.position;
+  const a=attribute.array,step=mesh.isInstancedMesh?16:3,start=mesh.isInstancedMesh?12:0;
+  let last=0;
+  if(foundations){
+    let start=0;
+    const offsets=new Float32Array(a.length/3);
+    for(let k=0;k<foundations.length;k+=3){
+      const end=foundations[k];
+      const dz=height(x+foundations[k+1],y+foundations[k+2]);
+      for(let i=start;i<end;i+=3){
+        offsets[i/3]=a[i+2]<.04 ? Math.min(dz,height(x+a[i],y+a[i+1])-.08) : dz;
+      }
+      start=end;
+    }
+    mesh.userData.refresh=()=>{
+      if(last===config.scale)return;
+      for(let i=0;i<offsets.length;i++)a[3*i+2]+=offsets[i]*(config.scale-last);
+      attribute.needsUpdate=true;mesh.geometry.boundingSphere=null;
+      last=config.scale;
+    };
+    mesh.userData.refresh();
+    return;
+  }
+  mesh.userData.refresh=()=>{
+    const delta=config.scale-last;
+    if(!delta)return;
+    for(let j=start;j<a.length;j+=step)a[j+2]+=delta*height(x+a[j],y+a[j+1]);
+    attribute.needsUpdate=true;mesh.geometry.boundingSphere=null;
+    if(mesh.isInstancedMesh)mesh.boundingSphere=null;
+    last=config.scale;
+  };
+  mesh.userData.refresh();
+}
+
+// A cross-section along the ground line through the camera target.
+// Skip uncovered squares and always label the unexaggerated survey heights.
+export function profile(start,end){
+  if(!overview)return;
+  const points=[],valid=[];
+  for(let i=0;i<=228;i++){
+    const x=start.x+(end.x-start.x)*i/228,y=start.y+(end.y-start.y)*i/228;
+    const id='b_'+(Math.floor(x/1000)+4)+'_'+(Math.floor(y/1000)+4);
+    const z=coverage[id]?height(x,y):null;
+    points.push(z);
+    if(z!==null)valid.push(z);
+  }
+  const lo=Math.floor(Math.min(...valid)),hi=Math.ceil(Math.max(...valid));
+  const ctx=$('transect').getContext('2d');
+  ctx.setTransform(2,0,0,2,0,0);
+  ctx.clearRect(0,0,232,48);
+  $('range').textContent=valid.length?lo+' to '+hi+' m':'Outside map';
+  if(!valid.length)return;
+  const path=new Path2D();
+  let pen=false;
+  for(let i=0;i<points.length;i++){
+    if(points[i]===null){pen=false;continue}
+    const x=i+2,y=44-40*(points[i]-lo)/Math.max(1,hi-lo);
+    if(!pen)path.moveTo(x,y);
+    else path.lineTo(x,y);
+    pen=true;
+    ctx.fillStyle='#c6dfcf';ctx.fillRect(x,y,1,46-y);
+  }
+  ctx.lineWidth=1.4;ctx.strokeStyle='#126154';ctx.stroke(path);
+  ctx.strokeStyle='#20443980';ctx.lineWidth=1;ctx.setLineDash([2,2]);
+  ctx.beginPath();ctx.moveTo(116,0);ctx.lineTo(116,47);ctx.stroke();ctx.setLineDash([]);
+}

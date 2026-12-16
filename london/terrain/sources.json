@@ -1,0 +1,839 @@
+{
+  "TL2500": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TL2500",
+    "sha256": "44e5a778ce3d80bbccf2c1482e23a4d47ed349289152844804de38cc86931f80",
+    "bytes": 72983117,
+    "file": "TL20se_DTM_1m.tif",
+    "west": 525000,
+    "north": 205000,
+    "missing": 0
+  },
+  "TL3000": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TL3000",
+    "sha256": "fb5cc9c843d85ca07b0aa980dd2afd132793ab94fee49c611470000d22b9a4bd",
+    "bytes": 72530091,
+    "file": "TL30sw_DTM_1m.tif",
+    "west": 530000,
+    "north": 205000,
+    "missing": 0
+  },
+  "TL3500": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TL3500",
+    "sha256": "c18a4315467aae33512a2a4065aae5e4a27c4ad2dcfc752893678b804022d780",
+    "bytes": 62158963,
+    "file": "TL30se_DTM_1m.tif",
+    "west": 535000,
+    "north": 205000,
+    "missing": 0
+  },
+  "TQ0070": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ0070",
+    "sha256": "ab3578a626a0339ccddff33832d2b4d5ec944dc55cf74df8355bfb7bb3e8d622",
+    "bytes": 55202366,
+    "file": "TQ07sw_DTM_1m.tif",
+    "west": 500000,
+    "north": 175000,
+    "missing": 0
+  },
+  "TQ0075": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ0075",
+    "sha256": "e5ed3c5f4dc5121ff3048cbecdc0b64ada9d17a386a3afd0c78dccf89a9045bd",
+    "bytes": 53710859,
+    "file": "TQ07nw_DTM_1m.tif",
+    "west": 500000,
+    "north": 180000,
+    "missing": 0
+  },
+  "TQ0080": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ0080",
+    "sha256": "0d2650ae633cc2c2b17589e888d7d806f3c6877a62824a104ee3d0481dbeeabb",
+    "bytes": 62581383,
+    "file": "TQ08sw_DTM_1m.tif",
+    "west": 500000,
+    "north": 185000,
+    "missing": 0
+  },
+  "TQ0085": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ0085",
+    "sha256": "f51032226b9152047c75b7856bd33984a56d844eee3df60384c878e6064b69df",
+    "bytes": 65626407,
+    "file": "TQ08nw_DTM_1m.tif",
+    "west": 500000,
+    "north": 190000,
+    "missing": 0
+  },
+  "TQ0090": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ0090",
+    "sha256": "ddecf81631030319260d82f686a197e868fa8d2300a40a9befdf1b400b0e4636",
+    "bytes": 67721016,
+    "file": "TQ09sw_DTM_1m.tif",
+    "west": 500000,
+    "north": 195000,
+    "missing": 0
+  },
+  "TQ0570": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ0570",
+    "sha256": "119ed7a49d6bdb1657f831d1759c9809b43525357aafe85196d68862f6cea8c8",
+    "bytes": 56988368,
+    "file": "TQ07se_DTM_1m.tif",
+    "west": 505000,
+    "north": 175000,
+    "missing": 0
+  },
+  "TQ0575": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ0575",
+    "sha256": "90ea7260ff1f385d6938dabc1b351778efa83eebb62eda39d786626c73e91faa",
+    "bytes": 56763676,
+    "file": "TQ07ne_DTM_1m.tif",
+    "west": 505000,
+    "north": 180000,
+    "missing": 0
+  },
+  "TQ0580": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ0580",
+    "sha256": "cab98bf466958792868e338d007e63971525b3731e65bf8934086b5df283374c",
+    "bytes": 63683208,
+    "file": "TQ08se_DTM_1m.tif",
+    "west": 505000,
+    "north": 185000,
+    "missing": 0
+  },
+  "TQ0585": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ0585",
+    "sha256": "9fa6a279db4cf7a9e8c934d1cb0029a522653a61e09284a89d4b3420707123b0",
+    "bytes": 66294212,
+    "file": "TQ08ne_DTM_1m.tif",
+    "west": 505000,
+    "north": 190000,
+    "missing": 0
+  },
+  "TQ0590": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ0590",
+    "sha256": "592c4f13ee9eb18744bf21c479bc4e655444ad6bf4ad9c00dbb04393caf073b9",
+    "bytes": 69186419,
+    "file": "TQ09se_DTM_1m.tif",
+    "west": 505000,
+    "north": 195000,
+    "missing": 0
+  },
+  "TQ1065": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1065",
+    "sha256": "eae0009436e4eb9e4fb7880daef54400dfaa4301adb02421e32ea37238ed7a1e",
+    "bytes": 57169772,
+    "file": "TQ16nw_DTM_1m.tif",
+    "west": 510000,
+    "north": 170000,
+    "missing": 0
+  },
+  "TQ1070": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1070",
+    "sha256": "e5b8e95760dc370d45d96cfcc893d39ff95b7fddb8d0e510889a9ce70113016a",
+    "bytes": 60057105,
+    "file": "TQ17sw_DTM_1m.tif",
+    "west": 510000,
+    "north": 175000,
+    "missing": 0
+  },
+  "TQ1075": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1075",
+    "sha256": "ac9b1715a196e01c711e04bcd83bf0d3bd0ad54b61c7286a0aeb6e5dd79581f0",
+    "bytes": 58306883,
+    "file": "TQ17nw_DTM_1m.tif",
+    "west": 510000,
+    "north": 180000,
+    "missing": 0
+  },
+  "TQ1080": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1080",
+    "sha256": "852b2ecef95efbb576bf094310c54ab436f523b0802236d3d6419fb030a4178f",
+    "bytes": 63280410,
+    "file": "TQ18sw_DTM_1m.tif",
+    "west": 510000,
+    "north": 185000,
+    "missing": 0
+  },
+  "TQ1085": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1085",
+    "sha256": "d285657cdeb369c85b96be044905906e74a727364cd29af3ad8db93cec0e21c7",
+    "bytes": 66043130,
+    "file": "TQ18nw_DTM_1m.tif",
+    "west": 510000,
+    "north": 190000,
+    "missing": 0
+  },
+  "TQ1090": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1090",
+    "sha256": "3abccb57135934e58ae37dffe8cb88bca6b650cc705938cc2e9ab2b6f20852ca",
+    "bytes": 72047208,
+    "file": "TQ19sw_DTM_1m.tif",
+    "west": 510000,
+    "north": 195000,
+    "missing": 0
+  },
+  "TQ1555": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1555",
+    "sha256": "64fdd625a205710c815643526797f0a92deecb2c65ee9e114f4752d090e4dab8",
+    "bytes": 70755422,
+    "file": "TQ15ne_DTM_1m.tif",
+    "west": 515000,
+    "north": 160000,
+    "missing": 0
+  },
+  "TQ1560": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1560",
+    "sha256": "f07ffd25a1bc0ce2f538616ef6aa8b0052f7665ab17debd5c6051e8354419447",
+    "bytes": 68761672,
+    "file": "TQ16se_DTM_1m.tif",
+    "west": 515000,
+    "north": 165000,
+    "missing": 0
+  },
+  "TQ1565": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1565",
+    "sha256": "bf7f104036928b26d6a2ef05e0b675527d583bc8e3d758a9366d685575d9e927",
+    "bytes": 62724391,
+    "file": "TQ16ne_DTM_1m.tif",
+    "west": 515000,
+    "north": 170000,
+    "missing": 0
+  },
+  "TQ1570": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1570",
+    "sha256": "73b467ab65dfe8d1a754f2c790aad7133c8060ce36171701144e9050e2c4e617",
+    "bytes": 64401789,
+    "file": "TQ17se_DTM_1m.tif",
+    "west": 515000,
+    "north": 175000,
+    "missing": 0
+  },
+  "TQ1575": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1575",
+    "sha256": "83e8c1c5f8486e2c815c338c8e7eeb3382d8cbf91c2e1a5dac72a6af887171c7",
+    "bytes": 61878884,
+    "file": "TQ17ne_DTM_1m.tif",
+    "west": 515000,
+    "north": 180000,
+    "missing": 0
+  },
+  "TQ1580": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1580",
+    "sha256": "3709ef14e42e3a0b05868c6e7b4fa1e37cff58b985f9d6b68f383cd9b6c00cd6",
+    "bytes": 64503811,
+    "file": "TQ18se_DTM_1m.tif",
+    "west": 515000,
+    "north": 185000,
+    "missing": 0
+  },
+  "TQ1585": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1585",
+    "sha256": "d679fec4021e42dbd7adb952dcfa9efadf7af8d7030672020f9650e1adb5a872",
+    "bytes": 67897114,
+    "file": "TQ18ne_DTM_1m.tif",
+    "west": 515000,
+    "north": 190000,
+    "missing": 0
+  },
+  "TQ1590": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1590",
+    "sha256": "67e35512f5e8539fb86d16ce54a2603cfb315d487fec636db0a475f47d27f92c",
+    "bytes": 70530235,
+    "file": "TQ19se_DTM_1m.tif",
+    "west": 515000,
+    "north": 195000,
+    "missing": 0
+  },
+  "TQ1595": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ1595",
+    "sha256": "34be60306b7423895f77da6810d96d95744b1e723dec0208cc8df8fb592b8ef5",
+    "bytes": 69380650,
+    "file": "TQ19ne_DTM_1m.tif",
+    "west": 515000,
+    "north": 200000,
+    "missing": 0
+  },
+  "TQ2060": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2060",
+    "sha256": "6ee567083fb36c922b47abfe5c43a6efef03a96aafc35e6fc17e696814db135e",
+    "bytes": 68113750,
+    "file": "TQ26sw_DTM_1m.tif",
+    "west": 520000,
+    "north": 165000,
+    "missing": 0
+  },
+  "TQ2065": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2065",
+    "sha256": "0ec6ba709b96475c70a676bd71c8506d0c53e3e07925eec8780e94efa633e3c9",
+    "bytes": 63592162,
+    "file": "TQ26nw_DTM_1m.tif",
+    "west": 520000,
+    "north": 170000,
+    "missing": 0
+  },
+  "TQ2070": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2070",
+    "sha256": "a817fb9cb4ce58835416d88efaf0c14859cbe3ad258c3cfcd7a4479f207972f6",
+    "bytes": 68449089,
+    "file": "TQ27sw_DTM_1m.tif",
+    "west": 520000,
+    "north": 175000,
+    "missing": 0
+  },
+  "TQ2075": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2075",
+    "sha256": "093ee21c821fa72dde3de34653798a8b11798f295895aa83ede1f71e9821917e",
+    "bytes": 61490655,
+    "file": "TQ27nw_DTM_1m.tif",
+    "west": 520000,
+    "north": 180000,
+    "missing": 0
+  },
+  "TQ2080": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2080",
+    "sha256": "29171c3ec1f3a6466317a35f1442e697676f2523b32210deb74cb4220b76b002",
+    "bytes": 66760718,
+    "file": "TQ28sw_DTM_1m.tif",
+    "west": 520000,
+    "north": 185000,
+    "missing": 0
+  },
+  "TQ2085": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2085",
+    "sha256": "96cde01649cdd3b4d22631120dda1a9a63b5c417dbb06bf866fba5131fc67830",
+    "bytes": 69767347,
+    "file": "TQ28nw_DTM_1m.tif",
+    "west": 520000,
+    "north": 190000,
+    "missing": 0
+  },
+  "TQ2090": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2090",
+    "sha256": "fcd56c14d112e1c4b9cf12fbbcb631846f2133222cb33ba87b9d51fc2c6f33be",
+    "bytes": 73082077,
+    "file": "TQ29sw_DTM_1m.tif",
+    "west": 520000,
+    "north": 195000,
+    "missing": 0
+  },
+  "TQ2095": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2095",
+    "sha256": "c8bee1872d8fca0ead2d79774af2ffe992e0c2c08c91dbf0525822ba54edc2e5",
+    "bytes": 71676499,
+    "file": "TQ29nw_DTM_1m.tif",
+    "west": 520000,
+    "north": 200000,
+    "missing": 0
+  },
+  "TQ2555": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2555",
+    "sha256": "47a3b76de7c4c1e2618756dc49c2e2124575400501f033c6243456df8d93e8d3",
+    "bytes": 48899075,
+    "file": "TQ25ne_DTM_1m.tif",
+    "west": 525000,
+    "north": 160000,
+    "missing": 0
+  },
+  "TQ2560": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2560",
+    "sha256": "da48f3f66ce77229d920922d9fde38b81b8a835128a6ea8374643f594ac60261",
+    "bytes": 44678249,
+    "file": "TQ26se_DTM_1m.tif",
+    "west": 525000,
+    "north": 165000,
+    "missing": 0
+  },
+  "TQ2565": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2565",
+    "sha256": "903f05ab94bb30001c5deff7ad22b367521210495e1cbd9ca8f846ad17e956fc",
+    "bytes": 39572186,
+    "file": "TQ26ne_DTM_1m.tif",
+    "west": 525000,
+    "north": 170000,
+    "missing": 0
+  },
+  "TQ2570": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2570",
+    "sha256": "588a4115c9dbe79c2cf140c945fa5188a5752e87929775f9678a55df7bdc420d",
+    "bytes": 42874912,
+    "file": "TQ27se_DTM_1m.tif",
+    "west": 525000,
+    "north": 175000,
+    "missing": 0
+  },
+  "TQ2575": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2575",
+    "sha256": "629cb38ea2abf7fbd126b6cc9a5b8fff34b68b8cd59e54a8e47333ac7c71bf1a",
+    "bytes": 61715385,
+    "file": "TQ27ne_DTM_1m.tif",
+    "west": 525000,
+    "north": 180000,
+    "missing": 0
+  },
+  "TQ2580": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2580",
+    "sha256": "84051d11193fa9e8e2ea702cea8c9a7e1610ba35bf40e4f294b365ee98e98dbb",
+    "bytes": 66438547,
+    "file": "TQ28se_DTM_1m.tif",
+    "west": 525000,
+    "north": 185000,
+    "missing": 0
+  },
+  "TQ2585": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2585",
+    "sha256": "3177a2e13d98b3205e529b9cb675bb3d99431aa7415ec8abd8974c88f37b4638",
+    "bytes": 72290785,
+    "file": "TQ28ne_DTM_1m.tif",
+    "west": 525000,
+    "north": 190000,
+    "missing": 0
+  },
+  "TQ2590": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2590",
+    "sha256": "5bd64da014aa3809b15540a10663f82c5f10974c024daa4de10bcc86b3c6a9ae",
+    "bytes": 71734247,
+    "file": "TQ29se_DTM_1m.tif",
+    "west": 525000,
+    "north": 195000,
+    "missing": 0
+  },
+  "TQ2595": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ2595",
+    "sha256": "2137bf722715e0cb73441c08028135e1a1c35b0373f0048e89b2815953e00fc7",
+    "bytes": 72767932,
+    "file": "TQ29ne_DTM_1m.tif",
+    "west": 525000,
+    "north": 200000,
+    "missing": 0
+  },
+  "TQ3055": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3055",
+    "sha256": "4a11334c579c0188de9da0da6b53b65aeedccad95a644c8fa045188c80df3fd1",
+    "bytes": 48392417,
+    "file": "TQ35nw_DTM_1m.tif",
+    "west": 530000,
+    "north": 160000,
+    "missing": 0
+  },
+  "TQ3060": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3060",
+    "sha256": "dcbb4aeecc15c3360d111d26fe0363e3c31f13446e1bb441c09b47eb3172fbb0",
+    "bytes": 45762829,
+    "file": "TQ36sw_DTM_1m.tif",
+    "west": 530000,
+    "north": 165000,
+    "missing": 0
+  },
+  "TQ3065": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3065",
+    "sha256": "c6bb4bc62e71922647a597a2a10921b31a31a6e5339ae63bcd0bdede1f92c9bf",
+    "bytes": 39830783,
+    "file": "TQ36nw_DTM_1m.tif",
+    "west": 530000,
+    "north": 170000,
+    "missing": 0
+  },
+  "TQ3070": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3070",
+    "sha256": "ee86b365aaefe76d594261e5e17359bd75724090a0fc31d4ccf30785b2c08973",
+    "bytes": 46339672,
+    "file": "TQ37sw_DTM_1m.tif",
+    "west": 530000,
+    "north": 175000,
+    "missing": 0
+  },
+  "TQ3075": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3075",
+    "sha256": "ddca0bd9456e702eb640043fd056896cd224fbd00dde6eb2b1e5e90f3fca6984",
+    "bytes": 61512032,
+    "file": "TQ37nw_DTM_1m.tif",
+    "west": 530000,
+    "north": 180000,
+    "missing": 0
+  },
+  "TQ3080": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3080",
+    "sha256": "79b0d3cd377fb9c3e8d3d52ff4829fe7b8fa8762d6254150ab7026738757c374",
+    "bytes": 63013968,
+    "file": "TQ38sw_DTM_1m.tif",
+    "west": 530000,
+    "north": 185000,
+    "missing": 0
+  },
+  "TQ3085": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3085",
+    "sha256": "0f68e876c5d2ab0f73d30536f1e5fb2895189f2654ec8d587f7ff3438f6ce77f",
+    "bytes": 64080894,
+    "file": "TQ38nw_DTM_1m.tif",
+    "west": 530000,
+    "north": 190000,
+    "missing": 0
+  },
+  "TQ3090": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3090",
+    "sha256": "46b536d107406c2bd83e3ee4ee0a6e9e17a878d79a25a835e4809926b209aed3",
+    "bytes": 64036953,
+    "file": "TQ39sw_DTM_1m.tif",
+    "west": 530000,
+    "north": 195000,
+    "missing": 0
+  },
+  "TQ3095": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3095",
+    "sha256": "f7415ac1fca9616147bb8d6c51c9113deee6215161a4975a66ac1985f39f3865",
+    "bytes": 67598700,
+    "file": "TQ39nw_DTM_1m.tif",
+    "west": 530000,
+    "north": 200000,
+    "missing": 0
+  },
+  "TQ3555": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3555",
+    "sha256": "41b430f33d12247c19ae8828b6010b1327521e014671e3b1654161dc275cf273",
+    "bytes": 49168533,
+    "file": "TQ35ne_DTM_1m.tif",
+    "west": 535000,
+    "north": 160000,
+    "missing": 0
+  },
+  "TQ3560": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3560",
+    "sha256": "30370deb8acb98de4b82091afc6ff27484166888418e4a65e2109d307f050c2b",
+    "bytes": 46412173,
+    "file": "TQ36se_DTM_1m.tif",
+    "west": 535000,
+    "north": 165000,
+    "missing": 0
+  },
+  "TQ3565": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3565",
+    "sha256": "370fa1231073f11198a73adddf877778fa8893d7444cbd4635baa1886fae5522",
+    "bytes": 40915286,
+    "file": "TQ36ne_DTM_1m.tif",
+    "west": 535000,
+    "north": 170000,
+    "missing": 0
+  },
+  "TQ3570": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3570",
+    "sha256": "1826bed0c4e86aa207253d45cc1f82024e8f11d1206422216a1b30d3e9421194",
+    "bytes": 43956438,
+    "file": "TQ37se_DTM_1m.tif",
+    "west": 535000,
+    "north": 175000,
+    "missing": 0
+  },
+  "TQ3575": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3575",
+    "sha256": "5b02072171d8348122cdb029b8dfd197978283e34105994beedd66b8e5bdd427",
+    "bytes": 61096170,
+    "file": "TQ37ne_DTM_1m.tif",
+    "west": 535000,
+    "north": 180000,
+    "missing": 0
+  },
+  "TQ3580": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3580",
+    "sha256": "760b193c09dcd662f60391adb0363ebc702d28f63e7e110ede3cfd977c942e19",
+    "bytes": 60517885,
+    "file": "TQ38se_DTM_1m.tif",
+    "west": 535000,
+    "north": 185000,
+    "missing": 0
+  },
+  "TQ3585": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3585",
+    "sha256": "ef5eb9ca8979e8cc2ec530b5097bd422e0afc56c393e3ae1b9811973660ba8f8",
+    "bytes": 61729524,
+    "file": "TQ38ne_DTM_1m.tif",
+    "west": 535000,
+    "north": 190000,
+    "missing": 0
+  },
+  "TQ3590": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3590",
+    "sha256": "c0c0347866236abbc9e2d7b2c45c98d320326d7645ae8d29003f6fb9cdf0cd74",
+    "bytes": 62724912,
+    "file": "TQ39se_DTM_1m.tif",
+    "west": 535000,
+    "north": 195000,
+    "missing": 0
+  },
+  "TQ3595": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ3595",
+    "sha256": "ee22ee0a36d1ffe75a125381f88eae0d7d1f4fc5f470dc13af1edf061092155f",
+    "bytes": 61532812,
+    "file": "TQ39ne_DTM_1m.tif",
+    "west": 535000,
+    "north": 200000,
+    "missing": 0
+  },
+  "TQ4055": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4055",
+    "sha256": "950c91f101ab5c9b45b92e94afcdff0aec84e76d84b032e428ca0338b0d28f32",
+    "bytes": 48065164,
+    "file": "TQ45nw_DTM_1m.tif",
+    "west": 540000,
+    "north": 160000,
+    "missing": 0
+  },
+  "TQ4060": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4060",
+    "sha256": "f39126909b9f6244ad35cef95bac9ba90547dc4ec12ff75b1ecf68ea5e66da9e",
+    "bytes": 47512698,
+    "file": "TQ46sw_DTM_1m.tif",
+    "west": 540000,
+    "north": 165000,
+    "missing": 0
+  },
+  "TQ4065": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4065",
+    "sha256": "c50106ae68e5d1f5d858b05a04d9094c022ed8e1a7f3c5e7fb3f4c776612f7e2",
+    "bytes": 40465107,
+    "file": "TQ46nw_DTM_1m.tif",
+    "west": 540000,
+    "north": 170000,
+    "missing": 0
+  },
+  "TQ4070": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4070",
+    "sha256": "bf3d16bafaa917743daafe689003b97299506c4fd55da78b865d2d704254889c",
+    "bytes": 43711279,
+    "file": "TQ47sw_DTM_1m.tif",
+    "west": 540000,
+    "north": 175000,
+    "missing": 0
+  },
+  "TQ4075": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4075",
+    "sha256": "999a40ad84de665fc0fbf5f4fc23006a0cd24b0a2d036ea8dc6746f7efa1a486",
+    "bytes": 63059995,
+    "file": "TQ47nw_DTM_1m.tif",
+    "west": 540000,
+    "north": 180000,
+    "missing": 0
+  },
+  "TQ4080": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4080",
+    "sha256": "3a907c23556b01adfbe175f8868a4a0288377a6a3bbf222df4d1d4442a7bd6af",
+    "bytes": 58802954,
+    "file": "TQ48sw_DTM_1m.tif",
+    "west": 540000,
+    "north": 185000,
+    "missing": 0
+  },
+  "TQ4085": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4085",
+    "sha256": "368ffca79a161228da2f3ecbda620e6f5d47df969f02e6c715c7a2a4a40ff20e",
+    "bytes": 62222458,
+    "file": "TQ48nw_DTM_1m.tif",
+    "west": 540000,
+    "north": 190000,
+    "missing": 0
+  },
+  "TQ4090": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4090",
+    "sha256": "b71fc775003905a2f9b71d94a3e795229ea89547096842ff4b5a0592ae5ecca5",
+    "bytes": 69110781,
+    "file": "TQ49sw_DTM_1m.tif",
+    "west": 540000,
+    "north": 195000,
+    "missing": 0
+  },
+  "TQ4095": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4095",
+    "sha256": "d8b4bab05b1a220dc7acb051d15b2c829bf562ef750c25eed8625222194691dc",
+    "bytes": 71510785,
+    "file": "TQ49nw_DTM_1m.tif",
+    "west": 540000,
+    "north": 200000,
+    "missing": 0
+  },
+  "TQ4555": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4555",
+    "sha256": "8b74d4aeb4ea67c3a31476855062129a028173fa647d45c452e9f40ffcc7e368",
+    "bytes": 44766224,
+    "file": "TQ45ne_DTM_1m.tif",
+    "west": 545000,
+    "north": 160000,
+    "missing": 0
+  },
+  "TQ4560": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4560",
+    "sha256": "2e2b79cc0fc05a3e502a949d6e1babd61caa4ca81e81af1c31fa693597d7273b",
+    "bytes": 45827840,
+    "file": "TQ46se_DTM_1m.tif",
+    "west": 545000,
+    "north": 165000,
+    "missing": 0
+  },
+  "TQ4565": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4565",
+    "sha256": "4a9dc882dc0d62f9f1e6b9936c02b5267679dbaaa3b281e06340672ea4ad811e",
+    "bytes": 44656174,
+    "file": "TQ46ne_DTM_1m.tif",
+    "west": 545000,
+    "north": 170000,
+    "missing": 0
+  },
+  "TQ4570": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4570",
+    "sha256": "82187a5372c0fd18a2667ceaf630a38faeeae897bf9a66b6b0157d60b159168e",
+    "bytes": 44129801,
+    "file": "TQ47se_DTM_1m.tif",
+    "west": 545000,
+    "north": 175000,
+    "missing": 0
+  },
+  "TQ4575": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4575",
+    "sha256": "78c527a9327cbcb6ad7d5ee89e3ccbf19a437df21f882990a1049ac89e9047ee",
+    "bytes": 66135910,
+    "file": "TQ47ne_DTM_1m.tif",
+    "west": 545000,
+    "north": 180000,
+    "missing": 0
+  },
+  "TQ4580": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4580",
+    "sha256": "3f716a92b2e5cd31f7145603b71cb303b5c7ca07220318272fc218aa919726f4",
+    "bytes": 57671868,
+    "file": "TQ48se_DTM_1m.tif",
+    "west": 545000,
+    "north": 185000,
+    "missing": 0
+  },
+  "TQ4585": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4585",
+    "sha256": "d50e669da99930dcfaade3150062d2f14203d8dabf3f24ec5d25fcbfd2e6a0ca",
+    "bytes": 60433817,
+    "file": "TQ48ne_DTM_1m.tif",
+    "west": 545000,
+    "north": 190000,
+    "missing": 0
+  },
+  "TQ4590": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ4590",
+    "sha256": "09d4ee2d0d1b060efa4e139cec5d8b5a32a658cfa16dacb21d984eb694076943",
+    "bytes": 68276325,
+    "file": "TQ49se_DTM_1m.tif",
+    "west": 545000,
+    "north": 195000,
+    "missing": 0
+  },
+  "TQ5060": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ5060",
+    "sha256": "809af60ae5b3ee6e566f1c2f50e54e00f25233c36db5f2ef4729f6851e379eac",
+    "bytes": 53332789,
+    "file": "TQ56sw_DTM_1m.tif",
+    "west": 550000,
+    "north": 165000,
+    "missing": 0
+  },
+  "TQ5065": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ5065",
+    "sha256": "5c5e164b6a9c4f7c3c012b137e8831de2b743334302bf7d044127d8178193738",
+    "bytes": 48166734,
+    "file": "TQ56nw_DTM_1m.tif",
+    "west": 550000,
+    "north": 170000,
+    "missing": 0
+  },
+  "TQ5070": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ5070",
+    "sha256": "f880d67d6c36571abaf79b518eab47c4d27077a36228b9cb0ad3580bf73fffc0",
+    "bytes": 46502703,
+    "file": "TQ57sw_DTM_1m.tif",
+    "west": 550000,
+    "north": 175000,
+    "missing": 0
+  },
+  "TQ5075": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ5075",
+    "sha256": "4d674f334a0c78fad97293b3fd6e78273d62fd298504cc5145cbbfb87e69849b",
+    "bytes": 57594500,
+    "file": "TQ57nw_DTM_1m.tif",
+    "west": 550000,
+    "north": 180000,
+    "missing": 0
+  },
+  "TQ5080": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ5080",
+    "sha256": "c743f022deda868faf5f2aff761a9058aa553c184164a49decbb6d26f9a8b4af",
+    "bytes": 62321412,
+    "file": "TQ58sw_DTM_1m.tif",
+    "west": 550000,
+    "north": 185000,
+    "missing": 0
+  },
+  "TQ5085": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ5085",
+    "sha256": "ab8863fd00e589f675b3d64082dc6f7933004115c9cb6bc146cc0533e9f9bfe7",
+    "bytes": 63380638,
+    "file": "TQ58nw_DTM_1m.tif",
+    "west": 550000,
+    "north": 190000,
+    "missing": 0
+  },
+  "TQ5090": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ5090",
+    "sha256": "d74328616f29adc9dfde1439213d88e5a6a0a986d3d6963ac8230a78878049b5",
+    "bytes": 70353627,
+    "file": "TQ59sw_DTM_1m.tif",
+    "west": 550000,
+    "north": 195000,
+    "missing": 0
+  },
+  "TQ5575": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ5575",
+    "sha256": "713caefbc0acfdf4fb15330cfa67805bd74bdd0ae4dd8e81f2a852a75696c1a0",
+    "bytes": 56754879,
+    "file": "TQ57ne_DTM_1m.tif",
+    "west": 555000,
+    "north": 180000,
+    "missing": 0
+  },
+  "TQ5580": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ5580",
+    "sha256": "80815722f8bb36d52bf153d44eea904bedbc65024137607aabb009a5d187a7bf",
+    "bytes": 62595122,
+    "file": "TQ58se_DTM_1m.tif",
+    "west": 555000,
+    "north": 185000,
+    "missing": 0
+  },
+  "TQ5585": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ5585",
+    "sha256": "3b13f7eac735dbf5f796ec61306443d5b5c9240e4ce5ce54e8a9b1b6ef76e258",
+    "bytes": 66354694,
+    "file": "TQ58ne_DTM_1m.tif",
+    "west": 555000,
+    "north": 190000,
+    "missing": 0
+  },
+  "TQ5590": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ5590",
+    "sha256": "06497ca8ccb4abd116dc2dd3c13e86d6cc9ef2920c5d73ead7d8ca164e1db1b2",
+    "bytes": 72182039,
+    "file": "TQ59se_DTM_1m.tif",
+    "west": 555000,
+    "north": 195000,
+    "missing": 0
+  },
+  "TQ6080": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ6080",
+    "sha256": "db5c04ac6dbc27282d2e801ababe3016e72203b96e5d8e168be3b8bbe0cdd7ff",
+    "bytes": 61260054,
+    "file": "TQ68sw_DTM_1m.tif",
+    "west": 560000,
+    "north": 185000,
+    "missing": 0
+  },
+  "TQ6085": {
+    "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_dtm/2022/1/TQ6085",
+    "sha256": "37e6fbdd78e60dbeb6682b695fa840fdc0442f30ba011f01bfe4d1cb86f33aa4",
+    "bytes": 61000441,
+    "file": "TQ68nw_DTM_1m.tif",
+    "west": 560000,
+    "north": 190000,
+    "missing": 0
+  }
+}

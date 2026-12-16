@@ -1,3 +1,4 @@
+import {anchored} from './anchors.js';
 import {verified, moduleURL, loadModule} from './source.js?v=tiles1';
 import {buildingJob} from './buildings.js?v=tiles1';
 import {readLocal} from './landmarks.js';
@@ -8,8 +9,8 @@ async function init() {
   try {
     // Resolve the assembler's one relative import from its verified blob.
     const {assemble} = await loadModule(assembly.replace("'./viewer/engine.js'", JSON.stringify(url)));
-    const {massing} = await import(url);
-    return {assemble, massing};
+    const {massing,commands} = await import(url);
+    return {assemble:(scene,job)=>anchored(scene,job,assemble,commands), massing};
   } finally { URL.revokeObjectURL(url); }
 }
 
@@ -39,21 +40,8 @@ async function build(job, assemble) {
     }
   }
   const scene = (await loadModule(await verified(job.file,job.sha))).default;
-  if (!job.split?.length) return assemble(scene,job);
+  return assemble(scene,job);
 
-  // The atlas normally uses massing for claimed buildings. Keep their original
-  // roof and facade geometry at close range, even if a replacement fails.
-  let root;
-  const result = assemble(api => (root = scene(api)),job);
-  const split = new Set(job.split.map(([,id])=>id));
-  result.parts = result.parts.filter(part => !split.has(part.replacement));
-  for (const [group, replacement] of job.split) {
-    const original = root.children.find(g => g.id === group);
-    const one = assemble(() => ({...root,children:[original]}),
-      {...job,groups:1,profiles:original.children.length,hide:[]});
-    for (const part of one.parts) result.parts.push({...part,replacement});
-  }
-  return result;
 }
 
 const ready = init();
