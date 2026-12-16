@@ -58,7 +58,7 @@ test('catalogue and every local landmark match pinned hashes',async t=>{
   const sha=createHash('sha256').update(file).digest('hex');
   assert.ok((await read('landmarks.js')).toString().includes(sha));
   const {landmarks}=JSON.parse(file);
-  assert.equal(landmarks.length,1057);
+  assert.equal(landmarks.length,1094);
   for(const m of landmarks)
     await readLocal('landmarks/'+m.key+'/scene.js',m.sha,m.bytes);
 });
