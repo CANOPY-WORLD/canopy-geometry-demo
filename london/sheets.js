@@ -1,10 +1,11 @@
+import {terrain} from './relief.js';
 // Map a 4 x 4 group of kilometre cells to its intermediate ground texture.
 export function sheetKeys(cells) {
   return new Set(cells.map(c => Math.floor(c.x/4)+'_'+Math.floor(c.y/4)));
 }
 
 export function createSheets(T, scene, draw) {
-  const plane = new T.PlaneGeometry(4000,4000);
+
   const loader = new T.TextureLoader();
   const cache = new Map();
   let needed = new Set();
@@ -21,11 +22,10 @@ export function createSheets(T, scene, draw) {
         if (needed.has(key)) {
           map.colorSpace = T.SRGBColorSpace;
           map.anisotropy = 4;
-          const mesh = new T.Mesh(plane,new T.MeshBasicMaterial({
-            map,transparent:true,depthWrite:false,opacity:0
-          }));
           const [x,y] = key.split('_').map(Number);
-          mesh.position.set(x*4000-2000,y*4000-2000,-.5);
+          const mesh=terrain(T,4000,4000,x*4000-2000,y*4000-2000,40,new T.MeshBasicMaterial({
+            map,transparent:true,depthWrite:false,opacity:0
+          }),-.5);
           mesh.userData.started = performance.now();
           scene.add(mesh);
           cache.set(key,mesh);
@@ -52,6 +52,7 @@ export function createSheets(T, scene, draw) {
         if (needed.has(key) || mesh === null) continue;
         if (mesh) {
           scene.remove(mesh);
+          mesh.geometry.dispose();
           mesh.material.map.dispose();
           mesh.material.dispose();
         }

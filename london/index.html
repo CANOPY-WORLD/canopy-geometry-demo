@@ -11,6 +11,7 @@
     location.replace('west.html' + location.search + location.hash);
   }
 </script>
+<link rel="stylesheet" href="relief.css">
 </head>
 <body id="region">
 <header class="mapBar">
@@ -30,6 +31,20 @@
   <button data-spot="st_pauls">St Paul’s</button>
   <button data-spot="tower_bridge">Tower Bridge</button>
  </div>
+ <aside id="terrainPanel" aria-label="Terrain comparison">
+   <div class="topline">Terrain <span id="survey">Loading EA LiDAR…</span></div>
+   <div class="switch" aria-label="Vertical scale">
+     <button data-scale="0" aria-pressed="false">Flat</button>
+     <button data-scale="1" aria-pressed="true" title="Real elevation">True 1×</button>
+     <button data-scale="3" aria-pressed="false" title="Vertically exaggerated terrain">Relief 3×</button>
+   </div>
+   <div class="reading"><strong id="measure">—</strong><small id="sample">Move over London</small></div>
+   <div id="sectionView"><div>Across view <span id="range"></span></div>
+    <canvas id="transect" width="464" height="96" title="Left to right through the view centre. Actual elevations in metres ODN. Vertical range fits the current view."></canvas></div>
+   <button id="tint" aria-pressed="false"><i></i>Elevation colours</button>
+   <div id="heightKey" hidden><div></div><small>0<span>35</span><span>110</span>245+ m</small></div>
+   <div class="jumps"><a href="#b_5_9">Hampstead</a><a href="#b_5_3">Kensington</a></div>
+ </aside>
  <div id="cameraTools">
   <button id="north" title="North up" aria-label="North up">N ↑</button>
   <button id="closer" title="Zoom in" aria-label="Zoom in">+</button>
@@ -37,7 +52,7 @@
   <button id="resetView" title="Recenter on the selected tile" aria-label="Reset view">◎</button>
  </div>
  <div id="cameraStatus"><b id="extent"></b> <span id="progress" role="status">Opening Greater London…</span> <button id="retry" hidden>Retry</button></div>
- <footer><a href="https://srst-by722.github.io/london-geometry-atlas/" target="_blank" rel="noopener noreferrer">BoHan Ye · Atlas &amp; sources ↗</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · EA LiDAR · OGL v3</footer>
+ <footer><a href="https://srst-by722.github.io/london-geometry-atlas/" target="_blank" rel="noopener noreferrer">BoHan Ye · Atlas &amp; sources ↗</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.data.gov.uk/dataset/01b3ee39-da3f-47b6-83da-dc98e73a461f/lidar-composite-dtm-2022-1m">© Environment Agency 2022 · LiDAR DTM · OGL v3</a></footer>
 </main>
 <section id="chooser" aria-label="Greater London map">
   <div id="mapTools">
@@ -62,5 +77,5 @@
   <div class="mapKey"><span>West London</span><span>Outer tiles</span><span>Ground only</span><span class="dotKey">Landmarks</span><small>1 km squares · <a href="https://srst-by722.github.io/london-geometry-atlas/" target="_blank" rel="noopener noreferrer">BoHan Ye’s atlas ↗</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=dots2"></script>
+<script type="module" src="./map.js?v=dtm1"></script>
 </body></html>

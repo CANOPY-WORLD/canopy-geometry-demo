@@ -1,7 +1,8 @@
+import {prepare,profile,initialize,height as elevation,surface,place,probe,config} from './relief.js';
 import {verified, loadModule} from './source.js';
 import {createBlend} from './blend.js';
-import {createSheets} from './sheets.js?v=height1';
-import {overview} from './overview.js?v=height1';
+import {createSheets} from './sheets.js?v=dtm1';
+import {overview} from './overview.js?v=dtm1';
 import {visibleCells} from './viewport.js';
 import {loadCatalogue} from './landmarks.js';
 
@@ -12,7 +13,7 @@ export async function openCity(meta, onView, choose) {
   const [engine, finishes, exclusions] = await Promise.all([
     verified('viewer/engine.js'), verified('viewer/finishes.js'), verified('visibility.json')
   ]);
-  await loadModule(finishes);
+  await Promise.all([initialize(),loadModule(finishes)]);
   const {THREE:T, OrbitControls, finish, locations} = await loadModule(engine);
   const canvas = $('cityCanvas');
   const renderer = new T.WebGLRenderer({canvas,antialias:true});
@@ -80,6 +81,7 @@ export async function openCity(meta, onView, choose) {
     if (!old) return;
     scene.remove(old);
     for (const mesh of old.children) {
+      mesh.userData.release?.();
       mesh.geometry.dispose();
       if (mesh.isInstancedMesh) mesh.dispose();
     }
@@ -98,7 +100,8 @@ export async function openCity(meta, onView, choose) {
       if (part.index) geometry.setIndex(new T.BufferAttribute(part.index,1));
       const material = part.type==='finish' ? finish(part.style) : materials[part.type];
       let mesh;
-      if (part.matrix) {
+      if(job.surface) mesh=surface(T,renderer,job,geometry);
+      else if (part.matrix) {
         mesh = new T.InstancedMesh(geometry,material,part.matrix.length/16);
         mesh.instanceMatrix.array.set(part.matrix);
         mesh.instanceColor = new T.InstancedBufferAttribute(part.tints,3);
@@ -107,6 +110,11 @@ export async function openCity(meta, onView, choose) {
       mesh.receiveShadow = true;
       mesh.castShadow = !job.surface && (!job.street || part.type==='foliage');
       node.add(mesh);
+      if(!job.surface && !job.icon) place(mesh,node,false,part.foundations);
+    }
+    if(job.icon){
+      place(null,node,true);
+      node.userData.refresh();
     }
     remove(job.key);
     loaded.set(job.key,node);
@@ -137,7 +145,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across London.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=tiles1',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=dtm1',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {
@@ -174,9 +182,13 @@ export async function openCity(meta, onView, choose) {
       }).finally(() => { opening = null; draw(); });
   }
 
+  let terrainRequest;
   function plan() {
+    terrainRequest=null;
     const queue = [];
-    const visible = visibleCells(meta.cells,view.corners);
+    const centre=view.corners.reduce(([x,y],p)=>[x+p[0]/4,y+p[1]/4],[0,0]);
+    const margin=1+Math.min(.3,config.scale*.046);
+    const visible=visibleCells(meta.cells,view.corners.map(p=>p.map((u,i)=>centre[i]+(u-centre[i])*margin)));
     sheets.update(view.span < view.far && view.span > view.limit*.48 ? visible : []);
     if (view.span > view.limit*.48 && !failed.has('overview')) loadCity();
     if (view.regional) {
@@ -195,6 +207,21 @@ export async function openCity(meta, onView, choose) {
       loadLandmarks();
       return;
     }
+    const request=prepare(visible);
+    if(request){
+      terrainRequest=request;
+      canvas.dataset.state='loading';
+      request.then(()=>{
+        if(terrainRequest===request)changed(true);
+      }).catch(error=>{
+        if(terrainRequest!==request)return;
+        console.warn(error);
+        terrainRequest=null;
+        failed.add('terrain');
+        draw();
+      });
+      return;
+    }
     const ids = new Set(visible.map(c => c.id));
     const distance = (x,y) => Math.hypot(target.x-x,target.y-y);
     const close = view.span < 1750;
@@ -203,7 +230,8 @@ export async function openCity(meta, onView, choose) {
       const detail = close && d < 860;
       const add = (key,mode,priority,options) =>
         queue.push({key,mode,priority,x:c.x,y:c.y,...options});
-      add('land:'+c.id,'land',d,{surface:true,file:c.realm,sha:c.realmSha});
+      const textureSize=close ? 1024 : view.span < 3600 ? 768 : 384;
+      add('land:'+c.id,'land'+textureSize,d,{surface:true,textureSize,file:c.realm,sha:c.realmSha});
       if (c.status !== 'empty') {
         const hide = claims.get(c.id)||[];
         const split = detail ? hide.filter(([,id])=>localIDs.has(id)) : [];
@@ -256,23 +284,29 @@ export async function openCity(meta, onView, choose) {
       // The same ground fills gaps under district tiles while they stream.
       blend(scene,overviewScene,camera,opacity,backdrop);
       const complete = [...wanted.values()].filter(j => loaded.get(j.key)?.userData.mode===j.mode).length;
-      const ready = !timer && !motion && (view.regional ? !!city && sharp : !!localIDs && complete===wanted.size);
+      const ready = !terrainRequest && !timer && !motion && (view.regional ? !!city && sharp : !!localIDs && complete===wanted.size);
       canvas.dataset.state = failed.size?'error':ready?'ready':'loading';
       $('progress').textContent = failed.size ? failed.size+' unavailable' :
-        view.regional ? (city ? (sharp ? canvas.dataset.cells+' tiles · Overview' : 'Refining map…') : 'Opening overview…') :
+        terrainRequest ? 'Loading terrain…' : view.regional ? (city ? (sharp ? canvas.dataset.cells+' tiles · Overview' : 'Refining map…') : 'Opening overview…') :
         ready ? canvas.dataset.cells+' tiles in view' : 'Loading '+complete+' / '+wanted.size;
       $('retry').hidden = !failed.size;
     });
   }
 
   const ray = new T.Raycaster(), ground = new T.Plane(new T.Vector3(0,0,1),0);
-  function point(x,y) {
+  function point(x,y,follow=true) {
     ray.setFromCamera({x,y},camera);
-    return ray.ray.intersectPlane(ground,new T.Vector3());
+    const hit=new T.Vector3();
+    ground.constant=-target.z;
+    for(let j=0;j<(follow?5:1);j++){
+      ray.ray.intersectPlane(ground,hit);
+      ground.constant=-config.scale*elevation(hit.x,hit.y);
+    }
+    return hit;
   }
   function changed(immediate = false) {
     if (!initialized) return;
-    const shift = new T.Vector3(clamp(target.x,-22000,38000),clamp(target.y,-25000,21000),0).sub(target);
+    const shift = new T.Vector3(clamp(target.x,-22000,38000),clamp(target.y,-25000,21000),elevation(target.x,target.y)*config.scale).sub(target);
     target.add(shift);
     camera.position.add(shift);
     controls.minZoom = Math.min(width/76000,height/60000);
@@ -287,16 +321,19 @@ export async function openCity(meta, onView, choose) {
     camera.far = distance*2+8000;
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
-    const corners = [[-1,1],[1,1],[1,-1],[-1,-1]].map(([x,y]) => point(x,y).toArray().slice(0,2));
+    const corners = [[-1,1],[1,1],[1,-1],[-1,-1]].map(([x,y]) => point(x,y,false).toArray().slice(0,2));
     const switched = view?.regional !== regional;
     view = {corners,span:Math.max(w,h),regional,limit,far:width < 700 ? 9000 : 13500};
     canvas.dataset.mode = regional ? 'overview' : 'district';
     $('whole').setAttribute('aria-pressed',String(fitting));
+    probe(target.x,target.y);
+    profile(point(-1,0,false),point(1,0,false));
     onView(corners,w,h);
     $('extent').textContent = (w/1000).toFixed(2)+' × '+(h/1000).toFixed(2)+' km';
     $('wider').disabled = camera.zoom <= controls.minZoom;
     $('closer').disabled = camera.zoom >= controls.maxZoom;
     if (immediate || switched) {
+      canvas.dataset.state="loading";
       clearTimeout(timer);
       timer = 0;
       plan();
@@ -326,10 +363,10 @@ export async function openCity(meta, onView, choose) {
     landmark = mark;
     const delta = new T.Vector3(mark?.x ?? c.x*1000-3500,mark?.y ?? c.y*1000-3500,0).sub(target);
     target.add(delta);
-    const districtZoom = Math.max(Math.min(height/2200,width/2250),
-      Math.max(width,height/Math.cos(.55))/(width < 700 ? 4600 : 6300));
+    const districtZoom = Math.max(Math.min(height/1510,width/2170),
+      Math.max(width,height/Math.cos(.96))/(width < 700 ? 4600 : 6300));
     if (reset || mark || !initialized || view?.regional) {
-      camera.position.set(0,-Math.sin(.55),Math.cos(.55)).multiplyScalar(14000).add(target);
+      camera.position.set(0,-Math.sin(.96),Math.cos(.96)).multiplyScalar(14000).add(target);
       if (mark) {
         const b = locations[mark.id]?.bounds;
         const scale = b ? Math.max(b[3]-b[0],b[4]-b[1],b[5]-b[2]) : 260;
@@ -453,6 +490,28 @@ export async function openCity(meta, onView, choose) {
     target.add(delta);
     controls.update();
   });
+  function refresh(){
+    for(const root of [scene,overviewScene])root.traverse(obj=>obj.userData.refresh?.());
+    changed(true);
+    probe(target.x,target.y);
+  }
+  for(const btn of document.querySelectorAll('[data-scale]'))btn.onclick=()=>{
+    config.scale=Number(btn.dataset.scale);
+    for(const el of document.querySelectorAll('[data-scale]'))el.setAttribute('aria-pressed',String(el===btn));
+    refresh();
+  };
+  if($('tint'))$('tint').onclick=()=>{
+    config.tint=!config.tint;
+    $('tint').setAttribute('aria-pressed',String(config.tint));
+    $('heightKey').hidden=!config.tint;
+    refresh();
+  };
+  canvas.addEventListener('pointermove',e=>{
+    const r=canvas.getBoundingClientRect();
+    const p=point((e.clientX-r.left)/width*2-1,1-(e.clientY-r.top)/height*2);
+    probe(p.x,p.y);
+  });
+  canvas.addEventListener('pointerleave',()=>probe(target.x,target.y));
   resize();
   new ResizeObserver(resize).observe(canvas);
   window.addEventListener('pagehide', e => {
