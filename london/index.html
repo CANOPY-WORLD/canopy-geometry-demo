@@ -12,6 +12,7 @@
   }
 </script>
 <link rel="stylesheet" href="relief.css">
+<link rel="stylesheet" href="./context.css">
 </head>
 <body id="region">
 <header class="mapBar">
@@ -22,6 +23,13 @@
 </header>
 <main id="atlasFrame" aria-label="Greater London in 3D">
  <canvas id="cityCanvas" aria-label="Drag to pan, right-drag to orbit and scroll to zoom"></canvas>
+ <canvas id="streetOverlay" hidden aria-hidden="true"></canvas>
+ <section id="mapContext" aria-label="Neighbourhood layers">
+   <div><button id="streetNames" aria-pressed="false">Street names</button>
+   <button id="buildingTypes" aria-pressed="false">Building types</button></div>
+   <div id="contextKey" hidden><span>Listed</span><span>Flats</span><span>Office</span><span>House</span></div>
+   <small id="contextNote" role="status" hidden></small>
+ </section>
  <div id="places">
   <button id="whole" title="Fit all of Greater London">Whole London</button>
   <input type="search" id="findPlace" placeholder="Find a landmark or tile" aria-label="Find a landmark or tile" list="placesList" autocomplete="off">
@@ -46,7 +54,7 @@
    <div class="jumps"><a href="#b_5_9">Hampstead</a><a href="#b_5_3">Kensington</a></div>
  </aside>
  <div id="cameraTools">
-  <button id="north" title="North up" aria-label="North up">N ↑</button>
+  <button id="north" title="North up" aria-label="North up"><span id="needle">▲</span>N</button>
   <button id="closer" title="Zoom in" aria-label="Zoom in">+</button>
   <button id="wider" title="Zoom out" aria-label="Zoom out">−</button>
   <button id="resetView" title="Recenter on the selected tile" aria-label="Reset view">◎</button>
@@ -77,5 +85,5 @@
   <div class="mapKey"><span>West London</span><span>Outer tiles</span><span>Ground only</span><span class="dotKey">Landmarks</span><small>1 km squares · <a href="https://srst-by722.github.io/london-geometry-atlas/" target="_blank" rel="noopener noreferrer">BoHan Ye’s atlas ↗</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=dtm1"></script>
+<script type="module" src="./map.js?v=context1"></script>
 </body></html>

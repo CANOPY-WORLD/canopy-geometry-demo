@@ -1,3 +1,4 @@
+import {mapContext} from './context.mjs';
 import {prepare,profile,initialize,height as elevation,surface,place,probe,config} from './relief.js';
 import {verified, loadModule} from './source.js';
 import {createBlend} from './blend.js';
@@ -33,6 +34,7 @@ export async function openCity(meta, onView, choose) {
   controls.touches.ONE = T.TOUCH.PAN;
   controls.touches.TWO = T.TOUCH.DOLLY_ROTATE;
   const target = controls.target;
+  const context = mapContext(T,camera,target,draw,(x,y)=>elevation(x,y)*config.scale,'sitePoint.xy');
   const sun = new T.DirectionalLight(0xfff6e7,2.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1536,1536);
@@ -106,6 +108,8 @@ export async function openCity(meta, onView, choose) {
         mesh.instanceMatrix.array.set(part.matrix);
         mesh.instanceColor = new T.InstancedBufferAttribute(part.tints,3);
       } else mesh = new T.Mesh(geometry,material);
+      if(job.key.startsWith('b_') && !part.apron && !part.street && !part.matrix)
+        mesh.material = context.material(material);
       mesh.userData.replacement = part.replacement;
       mesh.receiveShadow = true;
       mesh.castShadow = !job.surface && (!job.street || part.type==='foliage');
@@ -282,6 +286,7 @@ export async function openCity(meta, onView, choose) {
       const t = city ? clamp((view.span/view.limit-.78)/.22,0,1) : 0;
       const opacity = t*t*(3-2*t);
       // The same ground fills gaps under district tiles while they stream.
+      context.update(view);
       blend(scene,overviewScene,camera,opacity,backdrop);
       const complete = [...wanted.values()].filter(j => loaded.get(j.key)?.userData.mode===j.mode).length;
       const ready = !terrainRequest && !timer && !motion && (view.regional ? !!city && sharp : !!localIDs && complete===wanted.size);
