@@ -1,13 +1,19 @@
 // Coordinates are in grid cells from the north-west corner. Keep each dot
 // on a real pivot and regroup at the current screen scale, including on resize.
 export function groupDots(marks, west, north, spacing) {
+  const points = marks.map(mark => ({
+    x: mark.x/1000 + 4 - west,
+    y: north - 4 - mark.y/1000,
+    marks: [mark]
+  }));
+  // Expanded maps retain even coincident landmarks as independent points.
+  if (!spacing) return points;
   const groups = [];
   // Keep familiar shortcuts visible when a district collapses to a few pixels.
   const priority = ['tower_bridge','westminster_palace','st_pauls','royal_albert_hall','london_eye'];
   const rank = m => priority.includes(m.id) ? priority.indexOf(m.id) : priority.length;
-  for (const mark of [...marks].sort((a,b)=>rank(a)-rank(b))) {
-    const x = mark.x/1000 + 4 - west;
-    const y = north - 4 - mark.y/1000;
+  for (const point of points.sort((a,b)=>rank(a.marks[0])-rank(b.marks[0]))) {
+    const {x,y} = point;
     let nearest, best = spacing*spacing;
     for (const group of groups) {
       const distance = (group.x-x)**2 + (group.y-y)**2;
@@ -16,8 +22,8 @@ export function groupDots(marks, west, north, spacing) {
         best = distance;
       }
     }
-    if (nearest) nearest.marks.push(mark);
-    else groups.push({x,y,marks:[mark]});
+    if (nearest) nearest.marks.push(point.marks[0]);
+    else groups.push(point);
   }
   return groups;
 }
@@ -30,8 +36,9 @@ export function mapDots(grid, viewport, marks, bounds, visit, choose) {
   popup.id = 'dotPopup';
   popup.hidden = true;
   document.body.append(popup);
-  let anchor, open = false, scale = 0;
+  let anchor, open = false, scale = 0, wasExpanded;
   function hide() {
+    anchor?.classList.remove('pointed');
     anchor?.removeAttribute('aria-expanded');
     anchor = null;
     open = false;
@@ -46,8 +53,10 @@ export function mapDots(grid, viewport, marks, bounds, visit, choose) {
     popup.style.top = (top>=6 ? top : Math.min(innerHeight-popup.offsetHeight-6,r.bottom+7))+'px';
   }
   function preview(button) {
-    if (open) return;
+    if (open || anchor===button) return;
+    anchor?.classList.remove('pointed');
     anchor = button;
+    button.classList.add('pointed');
     popup.removeAttribute('aria-label');
     popup.setAttribute('role','tooltip');
     popup.className = 'dotHint';
@@ -124,12 +133,23 @@ export function mapDots(grid, viewport, marks, bounds, visit, choose) {
   viewport.addEventListener('scroll',hide);
   return function render(size) {
     hide();
-    if (size===scale) return;
+    const expanded = !!grid.closest('.expanded');
+    if (size===scale && expanded===wasExpanded) return;
+    wasExpanded = expanded;
     scale = size;
     const {west,north,cols,rows} = bounds;
-    const expanded = grid.closest('.expanded');
-    const gap = expanded ? (matchMedia('(pointer: coarse)').matches ? 15 : 10) : 6;
-    const groups = groupDots(marks,west,north,gap/size);
+    const groups = groupDots(marks,west,north,expanded ? 0 : 6/size);
+    const targets = new Map();
+    layer.style.setProperty('--dot-size', Math.min(6, Math.max(3, size/9))+'px');
+    // DOM paint order need not match the nearest visible centre.
+    function hitsAt(e) {
+      const distance = el => {
+        const r = el.getBoundingClientRect();
+        return (r.left+r.width/2-e.clientX)**2 + (r.top+r.height/2-e.clientY)**2;
+      };
+      return document.elementsFromPoint(e.clientX,e.clientY)
+        .filter(el=>targets.has(el)).sort((a,b)=>distance(a)-distance(b));
+    }
     const fragment = document.createDocumentFragment();
     for (const {x,y,marks:group} of groups) {
       const button = document.createElement('button');
@@ -140,13 +160,22 @@ export function mapDots(grid, viewport, marks, bounds, visit, choose) {
       button.dataset.count = group.length;
       button.dataset.landmark = group[0].id;
       button.setAttribute('aria-label',group[0].name+(extra ? ' · +'+extra+' nearby' : ''));
-      button.onpointerenter = e=>{ if(e.pointerType!=='touch') preview(button); };
+      button.onpointerenter = button.onpointermove = e=>{
+        if (!open && e.pointerType!=='touch') preview(expanded ? hitsAt(e)[0] || button : button);
+      };
       button.onfocus = ()=>preview(button);
-      button.onpointerleave = button.onblur = ()=>{ if (!open && anchor===button) hide(); };
+      button.onpointerleave = ()=>{ if (!open) hide(); };
+      button.onblur = ()=>{ if (!open && anchor===button) hide(); };
       button.onclick = e=>{
-        if (extra || e.pointerType==='touch') showList(button,group);
+        // Resolve overlaps only at the pointer. Keyboard activation targets
+        // the focused landmark, even when two pivots coincide.
+        const hits = expanded && e.detail
+          ? hitsAt(e).map(el=>targets.get(el))
+          : group;
+        if (hits.length>1 || e.pointerType==='touch') showList(button,hits.length ? hits : group);
         else select(group[0]);
       };
+      if (expanded) targets.set(button,group[0]);
       fragment.append(button);
     }
     layer.replaceChildren(fragment);
