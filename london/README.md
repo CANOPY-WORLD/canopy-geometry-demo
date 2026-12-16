@@ -111,3 +111,20 @@ The field uses five-metre block means sampled bilinearly onto a 10 m lattice. Th
 The viewer checks the index and decompressed grids against SHA-256. Whole London starts from a 50 m field and samples it at 50 or 100 m. Districts fetch overlapping 5 km pages on demand. The viewer falls back to flat ground if the overview fails and offers Retry for failed pages. The original building group order and visibility claims are preserved. Ordinary roofs move with a common group datum and wall bottoms extend down slopes. Detailed landmarks translate at their pivots. Mapped streets and water follow the ground mesh. Foundations, bridge clearances, water levels and alignment require separate checks before simulation.
 
 Run `python3 tools/pack_terrain.py /path/to/reviewed-field` with NumPy to package the reviewed heights.gz and coverage.json. The field has 4,601 rows by 6,001 columns, north to south from local (-22000, 21000), little-endian signed 16-bit samples at 50 units per metre. The packer prints the index hash for relief.js. Run `node --test tests/*.mjs` to check the complete field digest, shared samples, overview, district centre heights, deferred loading and retry behaviour. Keep raw source archives outside Pages.
+
+## Neighbourhood layers
+
+Rotate the view to see the projected north arrow. Select **N** to reset. At spans of 3 km or less, **Street names** shows a collision-filtered selection of named roads. **Building types** projects tagged footprints onto ordinary 3D buildings. The original geometry and authored landmark materials stay intact.
+
+Red indicates an explicit listed grade, green flats, blue offices and amber houses. Listing takes precedence over use. Untagged areas retain their finishes. The overlay uses closed ways and omits relation-only outlines. Differences between survey dates, coordinate transforms and outlines can cause partial colouring. This map cannot establish legal listing status, occupancy or the number of dwellings.
+
+The downloadable [index](context/index.json) lists SHA-256 hashes for uncompressed 2 km pages. Each gzip JSON page holds street anchors (class rank, east, north, name) and building outlines (class index, then alternating east and north offsets in decimetres from the southwest corner). These derived databases are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Geofabrik extracts dated 15 December 2026 are listed below.
+
+- [greater-london.osm.pbf](https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261215.osm.pbf) SHA-256 `9a562064b37863421b0d4faa1f4081d4595052d57c023fa90fa23810cf1879d4`
+
+Rebuild from the repository root with Python 3.12, osmium 4.4.0 and pyproj 3.8.0. Store the named inputs outside the site and supply their absolute paths. For Avon, provide the directory containing the PROJ OSTN15 grid. London uses its local atlas projection and ignores the grid argument. Review removed pages separately after a refresh.
+
+```sh
+python tools/pack_context.py london /path/to/grids /path/to/greater-london.osm.pbf
+node --test tests/context.test.mjs
+```
