@@ -1,3 +1,4 @@
+import {design} from './design.mjs';
 import {mapContext} from './context.mjs';
 import {prepare,profile,initialize,height as elevation,surface,place,probe,config} from './relief.js';
 import {verified, loadModule} from './source.js';
@@ -108,8 +109,11 @@ export async function openCity(meta, onView, choose) {
         mesh.instanceMatrix.array.set(part.matrix);
         mesh.instanceColor = new T.InstancedBufferAttribute(part.tints,3);
       } else mesh = new T.Mesh(geometry,material);
-      if(job.key.startsWith('b_') && !part.apron && !part.street && !part.matrix)
+      mesh.userData.crown=part.type==='foliage'&&!!part.matrix;
+      if(job.key.startsWith('b_') && !part.apron && !part.street && !part.matrix){
+        mesh.userData.buildingBody=true;
         mesh.material = context.material(material);
+      }
       mesh.userData.replacement = part.replacement;
       mesh.receiveShadow = true;
       mesh.castShadow = !job.surface && (!job.street || part.type==='foliage');
@@ -286,6 +290,7 @@ export async function openCity(meta, onView, choose) {
       const t = city ? clamp((view.span/view.limit-.78)/.22,0,1) : 0;
       const opacity = t*t*(3-2*t);
       // The same ground fills gaps under district tiles while they stream.
+      updateProposal(view);
       context.update(view);
       blend(scene,overviewScene,camera,opacity,backdrop);
       const complete = [...wanted.values()].filter(j => loaded.get(j.key)?.userData.mode===j.mode).length;
@@ -309,6 +314,12 @@ export async function openCity(meta, onView, choose) {
     }
     return hit;
   }
+  function pickGround(x,y){
+    camera.updateMatrixWorld();
+    const hit=point(x,y);
+    return cells.has('b_'+(Math.floor(hit.x/1000)+4)+'_'+(Math.floor(hit.y/1000)+4))?hit:null;
+  }
+  const updateProposal=design(T,scene,canvas,draw,pickGround,(x,y)=>elevation(x,y)*config.scale,'london',loaded,camera,zoom);
   function changed(immediate = false) {
     if (!initialized) return;
     const shift = new T.Vector3(clamp(target.x,-22000,38000),clamp(target.y,-25000,21000),elevation(target.x,target.y)*config.scale).sub(target);
