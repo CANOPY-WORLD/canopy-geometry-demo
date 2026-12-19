@@ -217,3 +217,74 @@ export function profile(start,end){
   ctx.strokeStyle='#20443980';ctx.lineWidth=1;ctx.setLineDash([2,2]);
   ctx.beginPath();ctx.moveTo(116,0);ctx.lineTo(116,47);ctx.stroke();ctx.setLineDash([]);
 }
+
+// The district surface is a 10 m grid split along the SW-to-NE diagonal.
+// Each wall edge is linear between grid and diagonal crossings. Its two
+// endpoints alone may miss a hollow halfway along the wall.
+function wallFloor(x,y,u,v){
+  const dx=u-x,dy=v-y;
+  let floor=Math.min(height(x,y),height(u,v));
+  function sample(t){
+    const e=x+t*dx,n=y+t*dy;
+    const a=Math.floor(e/10)*10,b=Math.floor(n/10)*10;
+    const s=(e-a)/10,r=(n-b)/10;
+    const z=height(a,b)*(1-Math.max(s,r))+height(a+10,b+10)*Math.min(s,r)
+      +(s>r?height(a+10,b)*(s-r):height(a,b+10)*(r-s));
+    floor=Math.min(floor,z);
+  }
+  function crossings(p,q){
+    for(let d=Math.floor(Math.min(p,q)/10)*10+10;d<Math.max(p,q);d+=10)
+      sample((d-p)/(q-p));
+  }
+  sample(0);sample(1);
+  crossings(x,u);crossings(y,v);crossings(x-y,u-v);
+  return floor;
+}
+
+// The landmark compiler emits unindexed triangles and separate instanced
+// details. Leave spans with below-datum geometry on their original support.
+export function placeIcon(node){
+  place(null,node,true);
+  const {x,y,z}=node.position,anchor=height(x,y);
+  const edits=[];
+  for(const mesh of node.children){
+    if(mesh.isInstancedMesh)continue;
+    const geometry=mesh.geometry,position=geometry.attributes.position;
+    if(!position||geometry.index)continue;
+    const a=position.array,base=new Map();
+    const key=i=>a[i]+','+a[i+1];
+    for(let i=0;i<a.length;i+=9){
+      let p=-1,q=-1,n=0;
+      for(let k=i;k<i+9;k+=3){
+        const h=z+a[k+2];
+        if(h<-.0002)return;
+        if(Math.abs(h)<.0002){p=q;q=k;n++}
+      }
+      if(n!==2)continue;
+      const floor=wallFloor(x+a[p],y+a[p+1],x+a[q],y+a[q+1])-anchor-z-.08;
+      for(const k of [key(p),key(q)])base.set(k,Math.min(base.get(k)??Infinity,floor));
+    }
+    // All copies of a shared foot must move together, including the bottom cap.
+    const changes=[];
+    for(let i=0;i<a.length;i+=3){
+      if(Math.abs(z+a[i+2])>=.0002)continue;
+      const floor=base.get(key(i));
+      if(floor<a[i+2])changes.push(i+2,a[i+2],floor);
+    }
+    if(changes.length)edits.push({geometry,position,changes});
+  }
+  const refresh=node.userData.refresh;
+  let extended=false;
+  node.userData.refresh=()=>{
+    refresh();
+    const active=config.scale===1;
+    if(extended===active)return;
+    for(const {geometry,position,changes} of edits){
+      for(let i=0;i<changes.length;i+=3)
+        position.array[changes[i]]=changes[i+(active?2:1)];
+      position.needsUpdate=true;
+      geometry.boundingSphere=null;
+    }
+    extended=active;
+  };
+}
