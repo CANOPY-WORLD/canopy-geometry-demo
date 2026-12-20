@@ -100,6 +100,11 @@ export const westScenes = {
     "atlasSha": "aa82f76bea249a411118793c72b5e8a24d33fb44cd0b71cdce49f6c6e8520c2e",
     "sha": "c74f72dc72f97db4d543a72aabe6f887b40ca06411660b838594cd36a5d96be1",
     "bytes": 386056
+  },
+  "michelin_house": {
+    "atlasSha": "7b3712e4b5c0f1d604299e4080baccb4e9eb0e4c8ce183d1e4e0a6f4482fd138",
+    "sha": "d273b173ce2ef59721662678c5b8c6fb0b4275c164a0a4c471f4f20b06e12dbc",
+    "bytes": 309305
   }
 };
 
