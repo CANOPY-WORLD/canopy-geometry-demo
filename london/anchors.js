@@ -72,5 +72,5 @@ export function anchored(scene,job,assemble,commands){
     if(end!==part.position.length)throw Error('Unexpected mass vertex layout');
     parts.push({...part,replacement:id,foundations:new Float32Array(spans)});
   }
-  return {offset:root.pose.slice(0,3),parts};
+  return {offset:root.pose.slice(0,3),parts,fitBase:job.detail && job.fitBase};
 }

@@ -1,3 +1,4 @@
+import {fitWallBases,showFootings} from './wall-base.mjs';
 import {design} from './design.mjs';
 import {mapContext} from './context.mjs';
 import {prepare,profile,initialize,height as elevation,surface,place,placeIcon,probe,config} from './relief.js';
@@ -94,7 +95,8 @@ export async function openCity(meta, onView, choose) {
     const node = new T.Group();
     node.position.fromArray(payload.offset);
     node.userData.mode = job.mode;
-    for (const part of payload.parts) {
+    for (const source of payload.parts) {
+      const part = payload.fitBase ? fitWallBases(source,node.position,elevation) : source;
       const geometry = new T.BufferGeometry();
       for (const key of ['position','normal','color','uv']) {
         const values = part[key];
@@ -119,6 +121,7 @@ export async function openCity(meta, onView, choose) {
       mesh.castShadow = !job.surface && (!job.street || part.type==='foliage');
       node.add(mesh);
       if(!job.surface && !job.icon) place(mesh,node,false,part.foundations);
+      if (part.originalCount) showFootings(mesh,part.originalCount,config);
     }
     if(job.icon){
       placeIcon(node);
