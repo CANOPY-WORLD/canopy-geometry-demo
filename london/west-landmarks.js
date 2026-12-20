@@ -115,6 +115,11 @@ export const westScenes = {
     "atlasSha": "201050725c69bd324974304e0dfe492e25f7a837399e35d2e9586c94bb24efc7",
     "sha": "3100cb6b454298d5c02cd92a5edac0cbd8e4bba9924dca78e3b8de8e592abe60",
     "bytes": 638417
+  },
+  "west_12_shopping_centre": {
+    "atlasSha": "78b85363ff9e69923f2eb11d7a9e91b60231370d8fd26a094aaf8cdd85653929",
+    "sha": "24be19d3c079c3dd0ff4b3e24f3b090c85f36022db83d772bb715880a2fe50db",
+    "bytes": 153801
   }
 };
 
