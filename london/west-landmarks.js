@@ -95,6 +95,11 @@ export const westScenes = {
     "atlasSha": "b2ecb4b4945fda5d83463678ca06e7a43bb44d6511cd3d195203e79e5c56421b",
     "sha": "1771731ad7ddbb25b85aad43537d398446a5d9a93076242bacae27fce7ad3a4b",
     "bytes": 266560
+  },
+  "harvey_nichols": {
+    "atlasSha": "aa82f76bea249a411118793c72b5e8a24d33fb44cd0b71cdce49f6c6e8520c2e",
+    "sha": "c74f72dc72f97db4d543a72aabe6f887b40ca06411660b838594cd36a5d96be1",
+    "bytes": 386056
   }
 };
 
