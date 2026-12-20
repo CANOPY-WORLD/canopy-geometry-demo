@@ -80,6 +80,36 @@ export const westScenes = {
     "atlasSha": "c34e4af20327ea65a572e0d95fb233533d277eb9e0ce037516f7aceab987fc84",
     "sha": "c8201bf51d9b2cb155d524a5c489ff86acee5a674be0a3b01d0ed8040edbcd7f",
     "bytes": 98448
+  },
+  "serpentine_south": {
+    "atlasSha": "828706e52ac4ef5229e46b655cf79162534a542088a0f525a78a44580c9361e2",
+    "sha": "ac56d2e086ab5293a7f697cc87daad0cc7eeeaffb729ce2513f5d9466fd40cc9",
+    "bytes": 123187
+  },
+  "royal_hospital_chelsea": {
+    "atlasSha": "45dc58b4cb46cbcbf3555075c8028a75684b3c8b7d9fcc1d3593992c20c85d1d",
+    "sha": "ca2d3c1896af7090ffcf50f4c344b112795c6bbc2cd64d0f609ed20ad6e22b48",
+    "bytes": 1062448
+  },
+  "chelsea_bridge": {
+    "atlasSha": "b2ecb4b4945fda5d83463678ca06e7a43bb44d6511cd3d195203e79e5c56421b",
+    "sha": "1771731ad7ddbb25b85aad43537d398446a5d9a93076242bacae27fce7ad3a4b",
+    "bytes": 266560
+  },
+  "harvey_nichols": {
+    "atlasSha": "aa82f76bea249a411118793c72b5e8a24d33fb44cd0b71cdce49f6c6e8520c2e",
+    "sha": "c74f72dc72f97db4d543a72aabe6f887b40ca06411660b838594cd36a5d96be1",
+    "bytes": 386056
+  },
+  "michelin_house": {
+    "atlasSha": "7b3712e4b5c0f1d604299e4080baccb4e9eb0e4c8ce183d1e4e0a6f4482fd138",
+    "sha": "d273b173ce2ef59721662678c5b8c6fb0b4275c164a0a4c471f4f20b06e12dbc",
+    "bytes": 309305
+  },
+  "westfield_london": {
+    "atlasSha": "2769675a085eb67148db4a766c60f5351b55e8acf0ffdc1960eb8a50512287d9",
+    "sha": "cfb9c80f38098cae693fbddd2fc3ba55049415c8d3605e259d2cc234ed4e8252",
+    "bytes": 905344
   }
 };
 
