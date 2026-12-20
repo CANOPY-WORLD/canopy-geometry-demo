@@ -70,6 +70,11 @@ export const westScenes = {
     "atlasSha": "2f19c6a999c7e7df55e41351b3dbd3e26f5db2d1182d01e8bd361b101d7ed12f",
     "sha": "abcc2ef34bf5d318670aa68f8d2f9649f45f8ccb5991be6b5be0d76f76c95f8a",
     "bytes": 1103547
+  },
+  "imperial_flowers_building": {
+    "atlasSha": "94b74705a93c92d83f860df01c3ae2a05b3241d2029a9479b004e44b1ab9fa4e",
+    "sha": "da63fda00def07d79a85ed010e6c5b1153964b7e40778b8e2a6e015c4b6dedc3",
+    "bytes": 87257
   }
 };
 
