@@ -1,6 +1,6 @@
 import {design} from './design.mjs';
 import {mapContext} from './context.mjs';
-import {prepare,profile,initialize,height as elevation,surface,place,probe,config} from './relief.js';
+import {prepare,profile,initialize,height as elevation,surface,place,placeIcon,probe,config} from './relief.js';
 import {verified, loadModule} from './source.js';
 import {createBlend} from './blend.js';
 import {createSheets} from './sheets.js?v=dtm1';
@@ -121,7 +121,7 @@ export async function openCity(meta, onView, choose) {
       if(!job.surface && !job.icon) place(mesh,node,false,part.foundations);
     }
     if(job.icon){
-      place(null,node,true);
+      placeIcon(node);
       node.userData.refresh();
     }
     remove(job.key);

@@ -45,7 +45,11 @@ async function build(job, assemble) {
 }
 
 const ready = init();
-async function run({data:original}) {
+async function run(event) {
+  // The assembler also installs a standalone onmessage during import.
+  // Own the first request even if it arrives before init() has resolved.
+  event.stopImmediatePropagation();
+  const original = event.data;
   try {
     const {assemble, massing} = await ready;
     let result;
@@ -68,6 +72,4 @@ async function run({data:original}) {
     self.postMessage(result, [...buffers]);
   } catch (error) { self.postMessage({error:String(error)}); }
 }
-// The dependency also exports a standalone worker entry; use only its assembler.
-self.onmessage = run;
-ready.then(() => { self.onmessage = run; }, () => {});
+self.addEventListener('message', run, {capture:true});
