@@ -105,6 +105,11 @@ export const westScenes = {
     "atlasSha": "7b3712e4b5c0f1d604299e4080baccb4e9eb0e4c8ce183d1e4e0a6f4482fd138",
     "sha": "d273b173ce2ef59721662678c5b8c6fb0b4275c164a0a4c471f4f20b06e12dbc",
     "bytes": 309305
+  },
+  "westfield_london": {
+    "atlasSha": "2769675a085eb67148db4a766c60f5351b55e8acf0ffdc1960eb8a50512287d9",
+    "sha": "cfb9c80f38098cae693fbddd2fc3ba55049415c8d3605e259d2cc234ed4e8252",
+    "bytes": 905344
   }
 };
 
