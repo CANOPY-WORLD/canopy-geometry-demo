@@ -65,6 +65,11 @@ export const westScenes = {
     "atlasSha": "be75d210844f91a5cfeaee35c90ed753c1a11f3f85d802ede4bdda9ce3c49628",
     "sha": "09d5ae8651ad147d930623d1465841855937e85038caabdd4b783a8d8ca9192e",
     "bytes": 839937
+  },
+  "albert_court": {
+    "atlasSha": "2f19c6a999c7e7df55e41351b3dbd3e26f5db2d1182d01e8bd361b101d7ed12f",
+    "sha": "abcc2ef34bf5d318670aa68f8d2f9649f45f8ccb5991be6b5be0d76f76c95f8a",
+    "bytes": 1103547
   }
 };
 
