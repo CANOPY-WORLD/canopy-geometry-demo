@@ -15,6 +15,14 @@ const west = {
     "bytes": 3145659,
     "groups": 907,
     "profiles": 7707
+  },
+  "b_1_6": {
+    "atlasSha": "0a19fe6bf9f38d8bec91df7963783d458fc7888633f0c5a2b18812e1391a0684",
+    "sha": "ef5d8c3a2abb29b4a725c1b9ab539b17559bfb733759f24a8b2855ea701472ff",
+    "bytes": 1802649,
+    "groups": 793,
+    "profiles": 4320,
+    "fitBase": true
   }
 };
 
@@ -23,7 +31,7 @@ export async function buildingJob(original) {
     const entry = west[original.id];
     if (!entry || original.sha!==entry.atlasSha || original.groups!==entry.groups) return original;
     const file = {path:'../scenes/'+original.id+'/scene.js',bytes:entry.bytes};
-    return {...original,file,sha:entry.sha,profiles:entry.profiles};
+    return {...original,file,sha:entry.sha,profiles:entry.profiles,fitBase:entry.fitBase===true};
   }
   if (original.status!=='base' || original.kind!=='buildings') return original;
   if (!catalogue) catalogue = verified(index,digest).then(JSON.parse).catch(error => {
