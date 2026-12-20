@@ -45,6 +45,11 @@ export const westScenes = {
     "atlasSha": "1088b700791450318c702249e1732d5bcb7775a0af442af8585d1103bad2cb7f",
     "sha": "173f28e6aec905d96359936f00572671161488c4c0c02a214949c035d0af6a76",
     "bytes": 265243
+  },
+  "royal_college_of_music": {
+    "atlasSha": "79bcf4489d8bfa5590d605df2c4f1cb0d83cac8589e75aa4a9e40ed435d3ad22",
+    "sha": "333a5cec92449b3bad9cf42b379f513ec99adb240ff5c423a21aed0bfe7f5b96",
+    "bytes": 240189
   }
 };
 
