@@ -55,6 +55,11 @@ export const westScenes = {
     "atlasSha": "923c3ec8768f479a707fa68336ec38aef50e67c62fb79e8fc4448766ca822f13",
     "sha": "45f2deccca94304da6b44785eaa4e7a9c0a6ed88897ea7a9516eeef9072f0869",
     "bytes": 1200692
+  },
+  "victoria_and_albert_museum": {
+    "atlasSha": "d7829be12c9b034c408e53224e80768a29c781f50e68f7da3ad3fd8513030fbd",
+    "sha": "57805ac50e8966a347d054226fdf61c86ecbe5090dbb3b2568a00620e26e5112",
+    "bytes": 1583952
   }
 };
 
