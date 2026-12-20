@@ -1,0 +1,94 @@
+// The editor and the district viewer share the same editable scene files.
+// Only upgrade the matching pinned landmarks, preserving their IDs and poses.
+export const westScenes = {
+  "queens_gate_hotel": {
+    "atlasSha": "ba1ceeb87545eb9e814fa0a9ba17658379e2c7c3f68550c72921577cf5809916",
+    "sha": "b05ae53e915ae2ea18f8aaea5ee810c05a08687a88d6a6e7fd8c532b2ed99093",
+    "bytes": 86904
+  },
+  "imperial_early_years_centre": {
+    "atlasSha": "b9813f6dd9f932e9dababe4a669ed45fb5d26be75430888bd07bcd3b77ab0dd1",
+    "sha": "d23fc315fc982e547b73967dd7915706d081065bd18bc1f038b637bcea1ac703",
+    "bytes": 52830
+  },
+  "metrogate_house": {
+    "atlasSha": "829e95c474ff91b8ded83b1f5877bf3d7dc6b123b6c7bcbd7f370255984e6b1f",
+    "sha": "34f80ebe3a7a6e16a3bd93af2585dcd7389cf0326dfbb5f0d6661122154fe6c6",
+    "bytes": 80301
+  },
+  "queens_gate_east_houses": {
+    "atlasSha": "b967374cd73f362f632a8da58d0b01a332e1cf4962bd18da41c0667f7d9ff597",
+    "sha": "8fcb9d3715fdbe88429eb548b2cff9468212ce95a757620419e397032256c811",
+    "bytes": 177245
+  },
+  "princes_gardens_north_terrace": {
+    "atlasSha": "003b0e684a4e9632cdff80af54ad4b4e2947ee3e5120d46097358306d3cd078d",
+    "sha": "57f05c917ffc4ff2785f0b0ecb3a098a6d67ab7428cae1763c4992304f030862",
+    "bytes": 147496
+  },
+  "queens_gate_west_terrace": {
+    "atlasSha": "097c4c5546a9d4629e463b5d2bb2df2f8724ebf42456cd462c6cc385d59cb385",
+    "sha": "a1f5df57c075b45f85ec6b1134e69c3669c9b36c958aa210b47144e6709e01a5",
+    "bytes": 226269
+  },
+  "st_cuthberts_philbeach_gardens": {
+    "atlasSha": "26f3e53486e4a93b61fc2e3201142ba761ad57453c64e17afbf9c345972317bc",
+    "sha": "02aec716263cdd639e72b91ee7c40410126d445ee83624cf544f60a39bb2b30b",
+    "bytes": 148802
+  },
+  "st_sophia_cathedral_bayswater": {
+    "atlasSha": "8bfe190b4a058b701c90d9e32853c8a34e4f909d20df5dd3bcbe5ada55a4f76a",
+    "sha": "824de54ca28e93b9411f5fc9e66d547620b07ed7ffd9acfb942da75d20d401ba",
+    "bytes": 337754
+  },
+  "cadogan_hall": {
+    "atlasSha": "1088b700791450318c702249e1732d5bcb7775a0af442af8585d1103bad2cb7f",
+    "sha": "173f28e6aec905d96359936f00572671161488c4c0c02a214949c035d0af6a76",
+    "bytes": 265243
+  },
+  "royal_college_of_music": {
+    "atlasSha": "79bcf4489d8bfa5590d605df2c4f1cb0d83cac8589e75aa4a9e40ed435d3ad22",
+    "sha": "333a5cec92449b3bad9cf42b379f513ec99adb240ff5c423a21aed0bfe7f5b96",
+    "bytes": 240189
+  },
+  "paddington_station": {
+    "atlasSha": "923c3ec8768f479a707fa68336ec38aef50e67c62fb79e8fc4448766ca822f13",
+    "sha": "45f2deccca94304da6b44785eaa4e7a9c0a6ed88897ea7a9516eeef9072f0869",
+    "bytes": 1200692
+  },
+  "victoria_and_albert_museum": {
+    "atlasSha": "d7829be12c9b034c408e53224e80768a29c781f50e68f7da3ad3fd8513030fbd",
+    "sha": "57805ac50e8966a347d054226fdf61c86ecbe5090dbb3b2568a00620e26e5112",
+    "bytes": 1583952
+  },
+  "buckingham_palace": {
+    "atlasSha": "be75d210844f91a5cfeaee35c90ed753c1a11f3f85d802ede4bdda9ce3c49628",
+    "sha": "09d5ae8651ad147d930623d1465841855937e85038caabdd4b783a8d8ca9192e",
+    "bytes": 839937
+  },
+  "albert_court": {
+    "atlasSha": "2f19c6a999c7e7df55e41351b3dbd3e26f5db2d1182d01e8bd361b101d7ed12f",
+    "sha": "abcc2ef34bf5d318670aa68f8d2f9649f45f8ccb5991be6b5be0d76f76c95f8a",
+    "bytes": 1103547
+  },
+  "imperial_flowers_building": {
+    "atlasSha": "94b74705a93c92d83f860df01c3ae2a05b3241d2029a9479b004e44b1ab9fa4e",
+    "sha": "da63fda00def07d79a85ed010e6c5b1153964b7e40778b8e2a6e015c4b6dedc3",
+    "bytes": 87257
+  },
+  "imperial_ethos": {
+    "atlasSha": "c34e4af20327ea65a572e0d95fb233533d277eb9e0ce037516f7aceab987fc84",
+    "sha": "c8201bf51d9b2cb155d524a5c489ff86acee5a674be0a3b01d0ed8040edbcd7f",
+    "bytes": 98448
+  }
+};
+
+export function westLandmarkJob(job) {
+  if (!job.icon || !job.core || job.local) return job;
+  const entry = westScenes[job.id];
+  if (!entry || entry.atlasSha !== job.sha) return job;
+  return {
+    ...job, local:true, file:'../scenes/'+job.id+'/scene.js',
+    sha:entry.sha, bytes:entry.bytes, fallback:{file:job.file,sha:job.sha}
+  };
+}
