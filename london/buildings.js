@@ -6,7 +6,25 @@ const index = {path:'buildings.json',bytes:331189};
 const digest = '037b818d5ec1b5b98d4174af1b1d0b2bc634e5850a199cc890c710801c825adc';
 let catalogue;
 
+// West London uses the uncompressed editor source. Keep the original
+// Atlas descriptor available to the worker if verification fails.
+const west = {
+  "b_1_2": {
+    "atlasSha": "32d3f9b21b687d4c7292a77f0f1175660c9f22c3593ea76090b43b484796f0d7",
+    "sha": "cb95333215f67202e49d5d227855f0daf0fb9540c545090bf151d80e20faa2b3",
+    "bytes": 3145659,
+    "groups": 907,
+    "profiles": 7707
+  }
+};
+
 export async function buildingJob(original) {
+  if (original.status==='core' && original.kind==='buildings') {
+    const entry = west[original.id];
+    if (!entry || original.sha!==entry.atlasSha || original.groups!==entry.groups) return original;
+    const file = {path:'../scenes/'+original.id+'/scene.js',bytes:entry.bytes};
+    return {...original,file,sha:entry.sha,profiles:entry.profiles};
+  }
   if (original.status!=='base' || original.kind!=='buildings') return original;
   if (!catalogue) catalogue = verified(index,digest).then(JSON.parse).catch(error => {
     catalogue = null;
