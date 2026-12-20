@@ -110,6 +110,11 @@ export const westScenes = {
     "atlasSha": "2769675a085eb67148db4a766c60f5351b55e8acf0ffdc1960eb8a50512287d9",
     "sha": "cfb9c80f38098cae693fbddd2fc3ba55049415c8d3605e259d2cc234ed4e8252",
     "bytes": 905344
+  },
+  "charing_cross_hospital": {
+    "atlasSha": "201050725c69bd324974304e0dfe492e25f7a837399e35d2e9586c94bb24efc7",
+    "sha": "3100cb6b454298d5c02cd92a5edac0cbd8e4bba9924dca78e3b8de8e592abe60",
+    "bytes": 638417
   }
 };
 
