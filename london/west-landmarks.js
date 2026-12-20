@@ -50,6 +50,11 @@ export const westScenes = {
     "atlasSha": "79bcf4489d8bfa5590d605df2c4f1cb0d83cac8589e75aa4a9e40ed435d3ad22",
     "sha": "333a5cec92449b3bad9cf42b379f513ec99adb240ff5c423a21aed0bfe7f5b96",
     "bytes": 240189
+  },
+  "paddington_station": {
+    "atlasSha": "923c3ec8768f479a707fa68336ec38aef50e67c62fb79e8fc4448766ca822f13",
+    "sha": "45f2deccca94304da6b44785eaa4e7a9c0a6ed88897ea7a9516eeef9072f0869",
+    "bytes": 1200692
   }
 };
 
