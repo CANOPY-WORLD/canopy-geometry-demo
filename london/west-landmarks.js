@@ -1,0 +1,49 @@
+// The editor and the district viewer share the same editable scene files.
+// Only upgrade the matching pinned landmarks, preserving their IDs and poses.
+export const westScenes = {
+  "queens_gate_hotel": {
+    "atlasSha": "ba1ceeb87545eb9e814fa0a9ba17658379e2c7c3f68550c72921577cf5809916",
+    "sha": "b05ae53e915ae2ea18f8aaea5ee810c05a08687a88d6a6e7fd8c532b2ed99093",
+    "bytes": 86904
+  },
+  "imperial_early_years_centre": {
+    "atlasSha": "b9813f6dd9f932e9dababe4a669ed45fb5d26be75430888bd07bcd3b77ab0dd1",
+    "sha": "d23fc315fc982e547b73967dd7915706d081065bd18bc1f038b637bcea1ac703",
+    "bytes": 52830
+  },
+  "metrogate_house": {
+    "atlasSha": "829e95c474ff91b8ded83b1f5877bf3d7dc6b123b6c7bcbd7f370255984e6b1f",
+    "sha": "34f80ebe3a7a6e16a3bd93af2585dcd7389cf0326dfbb5f0d6661122154fe6c6",
+    "bytes": 80301
+  },
+  "queens_gate_east_houses": {
+    "atlasSha": "b967374cd73f362f632a8da58d0b01a332e1cf4962bd18da41c0667f7d9ff597",
+    "sha": "8fcb9d3715fdbe88429eb548b2cff9468212ce95a757620419e397032256c811",
+    "bytes": 177245
+  },
+  "princes_gardens_north_terrace": {
+    "atlasSha": "003b0e684a4e9632cdff80af54ad4b4e2947ee3e5120d46097358306d3cd078d",
+    "sha": "57f05c917ffc4ff2785f0b0ecb3a098a6d67ab7428cae1763c4992304f030862",
+    "bytes": 147496
+  },
+  "queens_gate_west_terrace": {
+    "atlasSha": "097c4c5546a9d4629e463b5d2bb2df2f8724ebf42456cd462c6cc385d59cb385",
+    "sha": "a1f5df57c075b45f85ec6b1134e69c3669c9b36c958aa210b47144e6709e01a5",
+    "bytes": 226269
+  },
+  "st_cuthberts_philbeach_gardens": {
+    "atlasSha": "26f3e53486e4a93b61fc2e3201142ba761ad57453c64e17afbf9c345972317bc",
+    "sha": "02aec716263cdd639e72b91ee7c40410126d445ee83624cf544f60a39bb2b30b",
+    "bytes": 148802
+  }
+};
+
+export function westLandmarkJob(job) {
+  if (!job.icon || !job.core || job.local) return job;
+  const entry = westScenes[job.id];
+  if (!entry || entry.atlasSha !== job.sha) return job;
+  return {
+    ...job, local:true, file:'../scenes/'+job.id+'/scene.js',
+    sha:entry.sha, bytes:entry.bytes, fallback:{file:job.file,sha:job.sha}
+  };
+}

@@ -1,3 +1,4 @@
+import {westLandmarkJob} from './west-landmarks.js';
 import {anchored} from './anchors.js';
 import {verified, moduleURL, loadModule} from './source.js?v=tiles1';
 import {buildingJob} from './buildings.js?v=tiles1';
@@ -26,7 +27,8 @@ async function silhouettes(job, massing) {
   })};
 }
 
-async function build(job, assemble) {
+async function build(original, assemble) {
+  let job = westLandmarkJob(original);
   if (job.local) {
     try {
       const code = await readLocal(job.file,job.sha,job.bytes);
