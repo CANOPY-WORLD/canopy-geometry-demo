@@ -127,6 +127,46 @@ const west = {
     "groups": 467,
     "profiles": 2098,
     "fitBase": true
+  },
+  "b_4_0": {
+    "atlasSha": "62c933f6b59690506d0cfaefb48b990658a39777382bce8128c50970186f5991",
+    "sha": "38fc160a9705124a56b3214c2e3b3079c8938a4fdb52c0805f53a82e479b87d2",
+    "bytes": 3142365,
+    "groups": 1946,
+    "profiles": 7935,
+    "fitBase": true
+  },
+  "b_2_7": {
+    "atlasSha": "57e2d7a3f3142f39b2410872ee108ef250c2937e08a0a4ff3eb756b75272a4b8",
+    "sha": "8221a2227a7c7b5a956d68de73f97057f34b637c2cc29de6fcd3565e34378d3c",
+    "bytes": 3144370,
+    "groups": 2611,
+    "profiles": 7977,
+    "fitBase": true
+  },
+  "b_1_7": {
+    "atlasSha": "9d1f5d826b85c5e83a3e3a07a72e52a4cd7121b25d621e9c1dc622576777f3dd",
+    "sha": "9766bfd062d4d4ba9e6239f9a99a7b21e394ca18bc9cdf3695a54b92ff1560a6",
+    "bytes": 2980453,
+    "groups": 1779,
+    "profiles": 7677,
+    "fitBase": true
+  },
+  "b_2_1": {
+    "atlasSha": "c1b3578d6824af1cb1edfb8abdf3f6735017321450a648c845c7427183d19338",
+    "sha": "31f7a4931a1f250feae06da4a1a4e24e80fcfe2ed6d804f9f2f81c394ed8fb00",
+    "bytes": 1650899,
+    "groups": 1207,
+    "profiles": 4260,
+    "fitBase": true
+  },
+  "b_3_6": {
+    "atlasSha": "37a72783b03985c286c527ab490fe615a5c6d47ee330744a2a95f039bbcfc95d",
+    "sha": "6eb508961b0c6822ee178dc4a71c9d501440194d570d653e233b3f14b2b1c4b3",
+    "bytes": 3145158,
+    "groups": 3832,
+    "profiles": 9239,
+    "fitBase": true
   }
 };
 
