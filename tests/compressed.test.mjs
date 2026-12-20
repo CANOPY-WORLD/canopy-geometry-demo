@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {gzipSync, gunzipSync} from 'node:zlib';
 import {verified} from '../london/source.js';
 import {buildingJob} from '../london/buildings.js';
-import {readLocal} from '../london/landmarks.js';
+import {readLocal, registerCatalogue} from '../london/landmarks.js';
 
 const read = file => readFile(new URL('../london/'+file,import.meta.url));
 const index = JSON.parse(await read('buildings.json'));
@@ -58,7 +58,25 @@ test('catalogue and every local landmark match pinned hashes',async t=>{
   const sha=createHash('sha256').update(file).digest('hex');
   assert.ok((await read('landmarks.js')).toString().includes(sha));
   const {landmarks}=JSON.parse(file);
-  assert.equal(landmarks.length,1306);
+  assert.equal(landmarks.length,1376);
   for(const m of landmarks)
     await readLocal('landmarks/'+m.key+'/scene.js',m.sha,m.bytes);
+});
+
+test('review-only entries leave the original buildings and map unchanged',async ()=>{
+  const catalogue = JSON.parse(await read('landmarks.json'));
+  const {retainOriginal,landmarks,tiles} = catalogue;
+  const meta = {cells:Object.entries(tiles).map(([id,sha])=>({id,sha})),landmarks:[]};
+  const claims = new Map();
+  const loaded = registerCatalogue(meta,claims,catalogue);
+  assert.ok(retainOriginal.length);
+  for (const id of retainOriginal) {
+    const entry = landmarks.find(m=>m.key===id);
+    assert.ok(entry.condition);
+    assert.ok(!loaded.has(id));
+    assert.ok(!meta.landmarks.some(mark=>mark.id===id));
+    for (const {tile,group} of entry.hide)
+      assert.ok(!claims.get(tile)?.some(([g])=>g===group));
+  }
+  assert.ok(loaded.has('zizzi_67'));
 });

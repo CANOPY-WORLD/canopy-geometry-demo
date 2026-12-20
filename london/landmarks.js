@@ -1,5 +1,5 @@
 // The map and search share catalogue metadata. Scene files load only in district views.
-const catalogueSha = 'c0c419d67b79040a8aadc907f002dc4c23e767fe2eeee91e91dad9c00c7a6694';
+const catalogueSha = 'b25fb90126d2446d99f13d60d2369c0d5517c566405eae8158a8ee3b088f02a1';
 
 export async function readLocal(file, sha, size) {
   const url = new URL(file, import.meta.url);
@@ -18,7 +18,11 @@ export function registerCatalogue(meta, claims, catalogue) {
   const cells = new Map(meta.cells.map(c=>[c.id,c.sha]));
   const marks = new Map(meta.landmarks.map(m=>[m.id,m]));
   const local = new Set();
+  // Survey exceptions stay in the catalogue for review only. Registering
+  // either a marker or a claim would place a model over the original.
+  const retained = new Set(catalogue.retainOriginal);
   for (const m of catalogue.landmarks) {
+    if (retained.has(m.key)) continue;
     const {key:id, name, tile, geometryTiles, worldPose:[x,y], sha, bytes, hide} = m;
     if (!geometryTiles.every(t=>cells.has(t) && cells.get(t)===catalogue.tiles[t])) continue;
     const previous = marks.get(id);
