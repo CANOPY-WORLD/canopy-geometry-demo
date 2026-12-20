@@ -79,6 +79,14 @@ const west = {
     "groups": 1401,
     "profiles": 6004,
     "fitBase": true
+  },
+  "b_6_0": {
+    "atlasSha": "22be853162e700e86538c679857d30147d424ade7ab80b86e8acc83400d6e0c6",
+    "sha": "9d2e599f2921d648c396152a8befae9c5b04174a9d41fe04b752140457aecb58",
+    "bytes": 3143964,
+    "groups": 1143,
+    "profiles": 7681,
+    "fitBase": true
   }
 };
 
