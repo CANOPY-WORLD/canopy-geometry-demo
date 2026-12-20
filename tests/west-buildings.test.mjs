@@ -8,7 +8,8 @@ import {verified} from '../london/source.js';
 // Original Atlas descriptors. A different revision or group list must fall back.
 const cells = [
   ['b_1_2',907,920,'32d3f9b21b687d4c7292a77f0f1175660c9f22c3593ea76090b43b484796f0d7'],
-  ['b_1_6',793,1103,'0a19fe6bf9f38d8bec91df7963783d458fc7888633f0c5a2b18812e1391a0684']
+  ['b_1_6',793,1103,'0a19fe6bf9f38d8bec91df7963783d458fc7888633f0c5a2b18812e1391a0684'],
+  ['b_0_1',490,493,'1664db67d2cd53787260a982b426e9db15284dc1bbd2c4d4f14776a52a955099']
 ];
 
 for (const [id,groups,profiles,sha] of cells) {
