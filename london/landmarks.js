@@ -1,5 +1,5 @@
 // The map and search share catalogue metadata. Scene files load only in district views.
-const catalogueSha = 'fa98dcf409963e14fdfc7c519411b8f7458b70c845fcdba25bd14252d452cd23';
+const catalogueSha = 'b14bc8acdf88868944249954cec2b60d3234b38ba35b8e3cf48bc02ff491cea8';
 
 export async function readLocal(file, sha, size) {
   const url = new URL(file, import.meta.url);
