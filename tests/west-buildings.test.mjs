@@ -20,7 +20,8 @@ const cells = [
   ['b_1_5',154,155,'484b86833bc3557c31ba077e5f8d88a4b43701905c997ce5ddb40a24a2fc9fa9'],
   ['b_3_3',859,864,'5aa32c362f3e53537efe02fa38df6ccd7e31ddc7f155dde701783971bb4f52c7'],
   ['b_7_0',586,615,'ffbb95fdeecb504b079672e0870a7c21aa990a212dfd2bbb7d312cda3e899dac'],
-  ['b_2_0',463,463,'4a1f7cf740a22f274903bba7b0cea7cafb37129a8db4b4136b6281b8e62b4b6d']
+  ['b_2_0',463,463,'4a1f7cf740a22f274903bba7b0cea7cafb37129a8db4b4136b6281b8e62b4b6d'],
+  ['b_0_6',467,479,'e928f444aaf15dc861eb1d6550fbb87cc1bc323b8c894a4d082252d969b7c0a7']
 ];
 
 for (const [id,groups,profiles,sha] of cells) {
