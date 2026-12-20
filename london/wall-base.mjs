@@ -38,20 +38,31 @@ export function fitWallBases(part,origin,height) {
       extra.push(p[i]+(u-x)*t,p[i+1]+(v-y)*t,top(t)-drop);
       vertices.push([i/3,j/3,t]);
     };
-    let a = 0, da = depth(a);
-    for (const b of crossings(x,y,u,v)) {
-      if (b-a<1e-9) continue;
-      const db = depth(b);
-      if (Math.max(da,db)>.0001) {
+    // Screen whole edges. A small positive depth at the next grid line can
+    // still leave the end of an otherwise large exposed section uncovered.
+    const stops = crossings(x,y,u,v);
+    const depths = stops.map(depth);
+    if (!depths.some(gap=>gap>.0001)) return;
+    const f32 = Math.fround;
+    for (let k=1; k<stops.length; k++) {
+      const a = stops[k-1], b = stops[k];
+      const da = depths[k-1], db = depths[k];
+      if (a===b) continue;
+      if (Math.max(da,db)>0) {
         // Clip each span where it enters the ground, with 15 mm overlap.
         const d = da+.015, e = db+.015;
         const left = d>=0 ? a : a+(b-a)*d/(d-e);
         const right = e>=0 ? b : a+(b-a)*d/(d-e);
-        if (d>0) { emit(left,0); emit(left,d); emit(right,Math.max(0,e)); }
-        if (e>0) { emit(left,0); emit(right,e); emit(right,0); }
+        // Grid and diagonal crossings may coincide in the actual vertex buffer.
+        if (f32(p[i]+(u-x)*left)===f32(p[i]+(u-x)*right)
+          && f32(p[i+1]+(v-y)*left)===f32(p[i+1]+(v-y)*right)) continue;
+        if (d>0 && f32(top(left))!==f32(top(left)-d)) {
+          emit(left,0); emit(left,d); emit(right,Math.max(0,e));
+        }
+        if (e>0 && f32(top(right))!==f32(top(right)-e)) {
+          emit(left,0); emit(right,e); emit(right,0);
+        }
       }
-      a = b;
-      da = db;
     }
   }
   let start = 0;

@@ -9,7 +9,8 @@ import {verified} from '../london/source.js';
 const cells = [
   ['b_1_2',907,920,'32d3f9b21b687d4c7292a77f0f1175660c9f22c3593ea76090b43b484796f0d7'],
   ['b_1_6',793,1103,'0a19fe6bf9f38d8bec91df7963783d458fc7888633f0c5a2b18812e1391a0684'],
-  ['b_0_1',490,493,'1664db67d2cd53787260a982b426e9db15284dc1bbd2c4d4f14776a52a955099']
+  ['b_0_1',490,493,'1664db67d2cd53787260a982b426e9db15284dc1bbd2c4d4f14776a52a955099'],
+  ['b_2_5',734,755,'e5c8fb0f6e4d5ac1a74772f7dc1b5efc3b8d0affe456092c1f11760ea8eff787']
 ];
 
 for (const [id,groups,profiles,sha] of cells) {
@@ -92,4 +93,26 @@ test('flat and exaggerated views draw exactly the original range',()=>{
     mesh.userData.refresh();
   }
   assert.deepEqual(ranges,[[0,9],[0,3],[0,3],[0,9]]);
+});
+
+test('a wall continues past a grid line where the gap is still positive',()=>{
+  const part = wall();
+  part.position[3] = part.position[6] = 30;
+  const out = fitWallBases(part,origin,x=>x===10 ? 3.5 : x===20 ? 4.91992 : 5);
+  const xs = [];
+  for (let i=9; i<out.position.length; i+=3) xs.push(out.position[i]);
+  assert.ok(Math.max(...xs)>20 && Math.max(...xs)<30);
+});
+
+test('a diagonal crossing at a rounded endpoint never emits a collapsed triangle',()=>{
+  const part = wall();
+  part.position.set([343.7,-153.4,0, 345.2,-154.8,0, 345.2,-154.8,6]);
+  const out = fitWallBases(part,origin,(x,y)=>x%10===0 && y%10===0 && x!==0 ? 0 : 1);
+  const p = out.position;
+  assert.ok(p.length>9);
+  for (let i=9; i<p.length; i+=9) {
+    const dx = p[i+3]-p[i], dy = p[i+4]-p[i+1], dz = p[i+5]-p[i+2];
+    const u = p[i+6]-p[i], v = p[i+7]-p[i+1], w = p[i+8]-p[i+2];
+    assert.ok(Math.hypot(dy*w-dz*v, dz*u-dx*w, dx*v-dy*u)>0);
+  }
 });
