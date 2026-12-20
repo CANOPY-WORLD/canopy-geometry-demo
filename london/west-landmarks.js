@@ -60,6 +60,11 @@ export const westScenes = {
     "atlasSha": "d7829be12c9b034c408e53224e80768a29c781f50e68f7da3ad3fd8513030fbd",
     "sha": "57805ac50e8966a347d054226fdf61c86ecbe5090dbb3b2568a00620e26e5112",
     "bytes": 1583952
+  },
+  "buckingham_palace": {
+    "atlasSha": "be75d210844f91a5cfeaee35c90ed753c1a11f3f85d802ede4bdda9ce3c49628",
+    "sha": "09d5ae8651ad147d930623d1465841855937e85038caabdd4b783a8d8ca9192e",
+    "bytes": 839937
   }
 };
 
