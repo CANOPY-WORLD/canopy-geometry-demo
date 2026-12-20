@@ -35,6 +35,16 @@ export const westScenes = {
     "atlasSha": "26f3e53486e4a93b61fc2e3201142ba761ad57453c64e17afbf9c345972317bc",
     "sha": "02aec716263cdd639e72b91ee7c40410126d445ee83624cf544f60a39bb2b30b",
     "bytes": 148802
+  },
+  "st_sophia_cathedral_bayswater": {
+    "atlasSha": "8bfe190b4a058b701c90d9e32853c8a34e4f909d20df5dd3bcbe5ada55a4f76a",
+    "sha": "824de54ca28e93b9411f5fc9e66d547620b07ed7ffd9acfb942da75d20d401ba",
+    "bytes": 337754
+  },
+  "cadogan_hall": {
+    "atlasSha": "1088b700791450318c702249e1732d5bcb7775a0af442af8585d1103bad2cb7f",
+    "sha": "173f28e6aec905d96359936f00572671161488c4c0c02a214949c035d0af6a76",
+    "bytes": 265243
   }
 };
 
