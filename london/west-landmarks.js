@@ -90,6 +90,11 @@ export const westScenes = {
     "atlasSha": "45dc58b4cb46cbcbf3555075c8028a75684b3c8b7d9fcc1d3593992c20c85d1d",
     "sha": "ca2d3c1896af7090ffcf50f4c344b112795c6bbc2cd64d0f609ed20ad6e22b48",
     "bytes": 1062448
+  },
+  "chelsea_bridge": {
+    "atlasSha": "b2ecb4b4945fda5d83463678ca06e7a43bb44d6511cd3d195203e79e5c56421b",
+    "sha": "1771731ad7ddbb25b85aad43537d398446a5d9a93076242bacae27fce7ad3a4b",
+    "bytes": 266560
   }
 };
 
