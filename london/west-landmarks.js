@@ -80,6 +80,11 @@ export const westScenes = {
     "atlasSha": "c34e4af20327ea65a572e0d95fb233533d277eb9e0ce037516f7aceab987fc84",
     "sha": "c8201bf51d9b2cb155d524a5c489ff86acee5a674be0a3b01d0ed8040edbcd7f",
     "bytes": 98448
+  },
+  "serpentine_south": {
+    "atlasSha": "828706e52ac4ef5229e46b655cf79162534a542088a0f525a78a44580c9361e2",
+    "sha": "ac56d2e086ab5293a7f697cc87daad0cc7eeeaffb729ce2513f5d9466fd40cc9",
+    "bytes": 123187
   }
 };
 
