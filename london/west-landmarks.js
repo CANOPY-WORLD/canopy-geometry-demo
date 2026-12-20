@@ -75,6 +75,11 @@ export const westScenes = {
     "atlasSha": "94b74705a93c92d83f860df01c3ae2a05b3241d2029a9479b004e44b1ab9fa4e",
     "sha": "da63fda00def07d79a85ed010e6c5b1153964b7e40778b8e2a6e015c4b6dedc3",
     "bytes": 87257
+  },
+  "imperial_ethos": {
+    "atlasSha": "c34e4af20327ea65a572e0d95fb233533d277eb9e0ce037516f7aceab987fc84",
+    "sha": "c8201bf51d9b2cb155d524a5c489ff86acee5a674be0a3b01d0ed8040edbcd7f",
+    "bytes": 98448
   }
 };
 
