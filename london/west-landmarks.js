@@ -120,6 +120,131 @@ export const westScenes = {
     "atlasSha": "78b85363ff9e69923f2eb11d7a9e91b60231370d8fd26a094aaf8cdd85653929",
     "sha": "24be19d3c079c3dd0ff4b3e24f3b090c85f36022db83d772bb715880a2fe50db",
     "bytes": 153801
+  },
+  "chelsea_westminster_hospital": {
+    "atlasSha": "b16eb0e45e10e88515c82468cdeffae1cb3cccc52394cb5db2141976a051350a",
+    "sha": "d2adaf38d3b350b81c4698f78222ccdb73613d0a8a8bcfbc44a6590f53cfd836",
+    "bytes": 439180
+  },
+  "wood_lane_station": {
+    "atlasSha": "20ca58625276c343aa661fc72f565ddf5c2bbdad27d6bba8fc5766f7b7c65698",
+    "sha": "21a46947839f9760044542f09f0054096e24f22c6c5c546747fbbd256482c871",
+    "bytes": 38883
+  },
+  "linford_christie_stadium": {
+    "atlasSha": "091db6205d9a225e145c5767756a1c52a6b20b0949d6509837055a0b247cde5a",
+    "sha": "0fa093c3485751be979a8f306aaad9b6a39cff75721d594e52f776c786f68ba8",
+    "bytes": 268079
+  },
+  "rca_white_city": {
+    "atlasSha": "36cb7293d023624811264a3209c6c162340a0af886924a71d35288730d8400d6",
+    "sha": "233844d5f83c1718915ec27938a1eb77c77c4a9d1c7939edea11b1b1088b673c",
+    "bytes": 109527
+  },
+  "stadium_house": {
+    "atlasSha": "8f505236e44e2addb6be49968f2b98653b0b769974b6db2f3e92528f1b337b31",
+    "sha": "0d50c8130d5a4c001d8f1e48114dae699821a8d429fec3a5fa270671c73b5af7",
+    "bytes": 104059
+  },
+  "serpentine_lido": {
+    "atlasSha": "e1fd7ae8e604ce9b2991b93de2649133e188f5c5e879223e8e170e0162056a94",
+    "sha": "d22caf97da8faa50f8264c7fa170c2634a7cbf9f6272cddc1da2a6c22ce5d7df",
+    "bytes": 99906
+  },
+  "royal_lancaster_london": {
+    "atlasSha": "c4796bc046d3cbdba75987ea145690f739c63095a1bd471347e68c7348667a4c",
+    "sha": "063cfe4b135ec9c14e92f6938c9229a5a3a223bf02a34a08f59972a00a75884f",
+    "bytes": 391430
+  },
+  "holland_park_school": {
+    "atlasSha": "d6f028474e76c8da6487d1e5d93419e3f1369993692898441f63f6955a01f43b",
+    "sha": "a80291c3bde1b01c3de107b481bdf6482c6b73502fbe7ae5cae715bc773a9ec6",
+    "bytes": 285956
+  },
+  "waterside_house_paddington": {
+    "atlasSha": "fa92eb5320cd3684be33663adac9eb9419ed7e58871c41ac07cc1d22e9842514",
+    "sha": "464daacbcb9a2f96913993e8cffbb2152a68442d331191d6c93637bb8839cbd1",
+    "bytes": 317360
+  },
+  "royal_school_of_mines": {
+    "atlasSha": "5349b2daedaf43caf07e956b529ee8c5be0e54c84825af5c386aea7309fb784a",
+    "sha": "db58229b1dfa2615f3a592f438ddb31eb18f7b22ff619bd48d04c66315939d9b",
+    "bytes": 306719
+  },
+  "natural_history_museum": {
+    "atlasSha": "2aff8012cf43add55d9d36d04543f16535139f659bbbdba1675491254a0dbda4",
+    "sha": "386f3035df8aef6638cf6fea5a3dd4c6c88f31db4c7ce3abce959b7147c094df",
+    "bytes": 1302548
+  },
+  "bbc_television_centre": {
+    "atlasSha": "005de617c5bfddf298f03d001a0f48262d645b71d3bfb703db9702c580745ac4",
+    "sha": "127821a224095ac1b900cc4dcbe3001d4499929b3fdeccf3ba62733facd15072",
+    "bytes": 890249
+  },
+  "royal_albert_hall": {
+    "atlasSha": "9e47ae29a43831f99dfaa6ec89923c9ccdd9d6bc0c43f29301ac7a1694315965",
+    "sha": "c752c204d8786d3678dd487cb61dff4e235deeff13d1d039d05b5893ebedca62",
+    "bytes": 728421
+  },
+  "city_guilds_building": {
+    "atlasSha": "56e7f44d069712311e12d4afb13d8401394c394fe3110f450b3d70914a19d748",
+    "sha": "bf4546a8cf7a6ff1b5ac0ca225a12eb9545ad783bbee100ea892d86515e98b24",
+    "bytes": 221927
+  },
+  "roderic_hill_ace": {
+    "atlasSha": "22240c0541cde720010866df59020768c72ee67a351e0b0d7c44d3e2c660c48c",
+    "sha": "bf336950a67ac809adc71a2dd5aa276675662534bd16d39a6307b89a3df5f49e",
+    "bytes": 304433
+  },
+  "sherfield_building": {
+    "atlasSha": "a02c7b395ff22bbc14d9b67c0f3da42b4976b2fec469bb0f376f6eec7acd6751",
+    "sha": "c7d8e8bc39c9a83e53310920169d3ebc0d4626af624afbd4292d54f26738ae04",
+    "bytes": 248909
+  },
+  "albert_hall_mansions": {
+    "atlasSha": "7250d4929632f04924741f50ac2080dea49d9de9b3b442e86e0c2b0e3bf512b1",
+    "sha": "14af04e41a7dbb074eb55550aa3d8509e5dc83bea0ffadfdf0a6202116c19a7f",
+    "bytes": 1440170
+  },
+  "huxley_building": {
+    "atlasSha": "98743d955ac99f57001256d1738cd1a7d49a43dd6442c52257626a473703039d",
+    "sha": "6aac27ba0f9935e4cb7d426e4aacd2c208525be11fd18523f6f4136b1c47b7fa",
+    "bytes": 489203
+  },
+  "sir_alexander_fleming_building": {
+    "atlasSha": "60eaa1010d133c9894b827ec76330fa51be980c986e453b8ebc7757f3b6c1a13",
+    "sha": "a92d510ee85980d036a5ea611fe9c725f4889114a2cdb2c55460c72b5809aed2",
+    "bytes": 190754
+  },
+  "beit_quad": {
+    "atlasSha": "4a9074414155589819ee248f5ea6d57502e2060586d7be383457de8cc7800b80",
+    "sha": "f94ab1f0c79520215d66111ef01ab734e1bf50c8e2b0238677281ddb3590049b",
+    "bytes": 489836
+  },
+  "skempton_building": {
+    "atlasSha": "35056773d659155be0f2d6f26e46276482466b3a4212bfa3dd7a98a8d335b286",
+    "sha": "0e87e932d90ac42dba7245087a7fe5c8fcb5583cf33ce4fb575b1dc1fed290ba",
+    "bytes": 230574
+  },
+  "abdus_salam_library": {
+    "atlasSha": "dd29dbfce4feffe31a5e0e5c6359eb46b4944489b6d3cea9c25ddad4ea6f1b42",
+    "sha": "e2ede0e3cab76ee6f4a8def4b750abdaeedbbb13138efa83f7783f73d89c8abd",
+    "bytes": 232514
+  },
+  "imperial_chemistry_rcs1": {
+    "atlasSha": "82249e3daeea6d1c1200c5208fc2013596ee311b38b7766801887f8f00ae4dd1",
+    "sha": "8a1aeb6a044085c0980bc958cb0b273a1c6874778de78f5a4bf69523d0df8919",
+    "bytes": 400258
+  },
+  "princes_gardens_eastside": {
+    "atlasSha": "b713bd176bd1dfca6eafee869e68d55bb4acf53076dfdc90fe327e33d0c9a167",
+    "sha": "394ef3fd8537b08eb5cd10c76fb1b71896fc05f74e7a6d2e48b3d3d2b90b859e",
+    "bytes": 459066
+  },
+  "royal_geographical_society": {
+    "atlasSha": "b9986749be4346a488f427bad532151aac007e03370d42c7d3c9da471e116ee2",
+    "sha": "ecfc604654c9d04b039ef2902358e2c19c9fc4bc16888d0f32777e9dcde9b70a",
+    "bytes": 452315
   }
 };
 
@@ -128,7 +253,7 @@ export function westLandmarkJob(job) {
   const entry = westScenes[job.id];
   if (!entry || entry.atlasSha !== job.sha) return job;
   return {
-    ...job, local:true, file:'../scenes/'+job.id+'/scene.js',
+    ...job, local:true, file:job.id==='royal_albert_hall'?'../scene.js':'../scenes/'+job.id+'/scene.js',
     sha:entry.sha, bytes:entry.bytes, fallback:{file:job.file,sha:job.sha}
   };
 }
