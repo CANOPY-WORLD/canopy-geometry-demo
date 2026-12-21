@@ -210,6 +210,11 @@ export const westScenes = {
     "atlasSha": "98743d955ac99f57001256d1738cd1a7d49a43dd6442c52257626a473703039d",
     "sha": "6aac27ba0f9935e4cb7d426e4aacd2c208525be11fd18523f6f4136b1c47b7fa",
     "bytes": 489203
+  },
+  "sir_alexander_fleming_building": {
+    "atlasSha": "60eaa1010d133c9894b827ec76330fa51be980c986e453b8ebc7757f3b6c1a13",
+    "sha": "a92d510ee85980d036a5ea611fe9c725f4889114a2cdb2c55460c72b5809aed2",
+    "bytes": 190754
   }
 };
 
