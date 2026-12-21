@@ -26,7 +26,8 @@ const cells = [
   ['b_2_7',2611,3387,'57e2d7a3f3142f39b2410872ee108ef250c2937e08a0a4ff3eb756b75272a4b8'],
   ['b_1_7',1779,2117,'9d1f5d826b85c5e83a3e3a07a72e52a4cd7121b25d621e9c1dc622576777f3dd'],
   ['b_2_1',1207,1211,'c1b3578d6824af1cb1edfb8abdf3f6735017321450a648c845c7427183d19338'],
-  ['b_3_6',3832,5449,'37a72783b03985c286c527ab490fe615a5c6d47ee330744a2a95f039bbcfc95d']
+  ['b_3_6',3832,5449,'37a72783b03985c286c527ab490fe615a5c6d47ee330744a2a95f039bbcfc95d'],
+  ['b_2_4',388,418,'3af231f8202b1a64fe66b79249ce7366937f1993db8db13e0582136bf2ababc0']
 ];
 
 for (const [id,groups,profiles,sha] of cells) {
@@ -36,7 +37,7 @@ for (const [id,groups,profiles,sha] of cells) {
     for (const detail of [true,false]) {
       const job = await buildingJob({...base,detail});
       assert.equal(job.detail,detail);
-      assert.equal(job.fitBase,id!=='b_1_2');
+      assert.equal(job.fitBase,id!=='b_1_2' && id!=='b_2_4');
       assert.deepEqual(job.hide,[1]);
       assert.equal(job.file.path,'../scenes/'+id+'/scene.js');
       assert.ok(job.file.bytes<=3*1024*1024);
