@@ -1,3 +1,4 @@
+import {roadExplorer} from './roads/studio.mjs';
 import {fitWallBases,showFootings} from './wall-base.mjs';
 import {design} from './design.mjs';
 import {mapContext} from './context.mjs';
@@ -95,6 +96,7 @@ export async function openCity(meta, onView, choose) {
     const node = new T.Group();
     node.position.fromArray(payload.offset);
     node.userData.mode = job.mode;
+    if(payload.roadError)node.userData.roadError=payload.roadError;
     for (const source of payload.parts) {
       const part = payload.fitBase ? fitWallBases(source,node.position,elevation) : source;
       const geometry = new T.BufferGeometry();
@@ -105,7 +107,7 @@ export async function openCity(meta, onView, choose) {
       if (part.index) geometry.setIndex(new T.BufferAttribute(part.index,1));
       const material = part.type==='finish' ? finish(part.style) : materials[part.type];
       let mesh;
-      if(job.surface) mesh=surface(T,renderer,job,geometry);
+      if(job.surface) mesh=surface(T,renderer,job,geometry,part,roads.vector);
       else if (part.matrix) {
         mesh = new T.InstancedMesh(geometry,material,part.matrix.length/16);
         mesh.instanceMatrix.array.set(part.matrix);
@@ -156,7 +158,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across London.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=dtm1',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=roads3',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {
@@ -168,7 +170,13 @@ export async function openCity(meta, onView, choose) {
       slot.job = job;
       pending.add(job.key);
       slot.runs++;
-      slot.worker.postMessage(job);
+      if(job.roads){
+        // Share one verified catalogue across all workers. Failure leaves
+        // the original textured district available and the layer retriable.
+        roads.tileFile(job).catch(()=>null).then(roadFile=>{
+          if(slot.job===job)slot.worker.postMessage({...job,roadFile});
+        });
+      }else slot.worker.postMessage(job);
     }
   }
 
@@ -242,7 +250,9 @@ export async function openCity(meta, onView, choose) {
       const add = (key,mode,priority,options) =>
         queue.push({key,mode,priority,x:c.x,y:c.y,...options});
       const textureSize=close ? 1024 : view.span < 3600 ? 768 : 384;
-      add('land:'+c.id,'land'+textureSize,d,{surface:true,textureSize,file:c.realm,sha:c.realmSha});
+      const vectors=roads.covers(c,view);
+      add('land:'+c.id,'land'+textureSize+(vectors?'-roads':''),d,
+        {surface:true,roads:vectors,textureSize,file:c.realm,sha:c.realmSha});
       if (c.status !== 'empty') {
         const hide = claims.get(c.id)||[];
         const split = detail ? hide.filter(([,id])=>localIDs.has(id)) : [];
@@ -295,10 +305,12 @@ export async function openCity(meta, onView, choose) {
       // The same ground fills gaps under district tiles while they stream.
       updateProposal(view);
       context.update(view);
-      blend(scene,overviewScene,camera,opacity,backdrop);
+      // Update the road panel using this frame's tile readiness.
       const complete = [...wanted.values()].filter(j => loaded.get(j.key)?.userData.mode===j.mode).length;
       const ready = !terrainRequest && !timer && !motion && (view.regional ? !!city && sharp : !!localIDs && complete===wanted.size);
       canvas.dataset.state = failed.size?'error':ready?'ready':'loading';
+      roads.update(view);
+      blend(scene,overviewScene,camera,opacity,backdrop);
       $('progress').textContent = failed.size ? failed.size+' unavailable' :
         terrainRequest ? 'Loading terrain…' : view.regional ? (city ? (sharp ? canvas.dataset.cells+' tiles · Overview' : 'Refining map…') : 'Opening overview…') :
         ready ? canvas.dataset.cells+' tiles in view' : 'Loading '+complete+' / '+wanted.size;
@@ -323,6 +335,24 @@ export async function openCity(meta, onView, choose) {
     return cells.has('b_'+(Math.floor(hit.x/1000)+4)+'_'+(Math.floor(hit.y/1000)+4))?hit:null;
   }
   const updateProposal=design(T,scene,canvas,draw,pickGround,(x,y)=>elevation(x,y)*config.scale,'london',loaded,camera,zoom);
+  function roadFocus({x,y,w,h,tilt=.18}){
+    stopZoom();
+    fitting=false;
+    target.set(x,y,elevation(x,y)*config.scale);
+    camera.position.set(0,-Math.sin(tilt),Math.cos(tilt)).multiplyScalar(14000).add(target);
+    const compact=width<761||height<550;
+    const available=compact?width-44:Math.max(width*.48,width-626);
+    camera.zoom=clamp(Math.min(available/w,(height-(compact?255:136))/(h*Math.cos(tilt))),
+      Math.max(width,height/Math.cos(tilt))/3070,height/60);
+    if(compact&&height>=550)target.y-=24/camera.zoom;
+    controls.update();
+    changed(true);
+  }
+  const roads=roadExplorer({T,scene,camera,canvas,loaded,pickGround,draw,
+    choose,focus:roadFocus,elevation,config,retry(){
+      for(const [key,node] of loaded)if(node.userData.roadError)remove(key);
+      plan();
+    }});
   function changed(immediate = false) {
     if (!initialized) return;
     const shift = new T.Vector3(clamp(target.x,-22000,38000),clamp(target.y,-25000,21000),elevation(target.x,target.y)*config.scale).sub(target);
@@ -536,5 +566,5 @@ export async function openCity(meta, onView, choose) {
   window.addEventListener('pagehide', e => {
     if (!e.persisted) for (const slot of workers) slot.worker?.terminate();
   });
-  return {select,loadLandmarks};
+  return {select,loadLandmarks,showRoads:roads.launch};
 }

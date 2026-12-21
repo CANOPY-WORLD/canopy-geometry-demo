@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="relief.css">
 <link rel="stylesheet" href="./context.css">
 <link rel="stylesheet" href="./design.css">
+<link rel="stylesheet" href="./roads/style.css">
 </head>
 <body id="region">
 <header class="mapBar">
@@ -24,6 +25,7 @@
 </header>
 <main id="atlasFrame" aria-label="Greater London in 3D">
  <canvas id="cityCanvas" aria-label="Drag to pan, right-drag to orbit and scroll to zoom"></canvas>
+ <canvas id="roadOverlay" hidden aria-hidden="true"></canvas>
  <canvas id="streetOverlay" hidden aria-hidden="true"></canvas>
  <section id="mapContext" aria-label="Neighbourhood layers">
    <div><button id="streetNames" aria-pressed="false">Street names</button>
@@ -61,7 +63,7 @@
   <button id="resetView" title="Recenter on the selected tile" aria-label="Reset view">◎</button>
  </div>
  <div id="cameraStatus"><b id="extent"></b> <span id="progress" role="status">Opening Greater London…</span> <button id="retry" hidden>Retry</button></div>
- <footer><a href="https://srst-by722.github.io/london-geometry-atlas/" target="_blank" rel="noopener noreferrer">BoHan Ye · Atlas &amp; sources ↗</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.data.gov.uk/dataset/01b3ee39-da3f-47b6-83da-dc98e73a461f/lidar-composite-dtm-2022-1m">© Environment Agency 2022 · LiDAR DTM · OGL v3</a></footer>
+ <footer><a href="https://srst-by722.github.io/london-geometry-atlas/" target="_blank" rel="noopener noreferrer">BoHan Ye · Atlas &amp; sources ↗</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a> · <a href="https://www.data.gov.uk/dataset/01b3ee39-da3f-47b6-83da-dc98e73a461f/lidar-composite-dtm-2022-1m">© Environment Agency 2022 · LiDAR DTM · OGL v3</a></footer>
 </main>
 <section id="chooser" aria-label="Greater London map">
   <div id="mapTools">
@@ -83,8 +85,8 @@
    <div id="mapZoom"><button aria-label="Zoom in on map" id="mapIn">+</button><button id="mapFit">Fit</button><button aria-label="Zoom out on map" id="mapOut">−</button></div>
    <div id="mapStatus" role="status">Loading coverage…</div>
   </div>
-  <div class="mapKey"><span>West London</span><span>Outer tiles</span><span>Ground only</span><span class="dotKey">Landmarks</span><small>1 km squares · <a href="https://srst-by722.github.io/london-geometry-atlas/" target="_blank" rel="noopener noreferrer">BoHan Ye’s atlas ↗</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></small></div>
+  <div class="mapKey"><span>West London</span><span>Outer tiles</span><span>Ground only</span><span class="dotKey">Landmarks</span><small>1 km squares · <a href="https://srst-by722.github.io/london-geometry-atlas/" target="_blank" rel="noopener noreferrer">BoHan Ye’s atlas ↗</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a></small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=design1"></script>
+<script type="module" src="./map.js?v=roads3"></script>
 </body></html>

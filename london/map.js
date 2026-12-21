@@ -1,6 +1,6 @@
 import {mapDots} from './map-dots.js?v=2';
 import {verified} from './source.js';
-import {openCity} from './camera.js?v=design1';
+import {openCity} from './camera.js?v=roads3';
 const $ = id => document.getElementById(id);
 let selectTile, renderDots;
 const panel = $('chooser'), grid = $('cityGrid'), viewport = $('scrollMap');
@@ -253,7 +253,9 @@ async function start() {
       setRoute('whole');
       showWhole();
     };
-    route();
+    if(new URLSearchParams(location.search).has('roads')&&(!location.hash||location.hash==='#b_12_3')){
+      city.showRoads();
+    }else route();
     window.addEventListener('hashchange', route);
   } catch (error) {
     console.error(error);
