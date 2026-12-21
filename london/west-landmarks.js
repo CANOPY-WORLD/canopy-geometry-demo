@@ -165,6 +165,11 @@ export const westScenes = {
     "atlasSha": "fa92eb5320cd3684be33663adac9eb9419ed7e58871c41ac07cc1d22e9842514",
     "sha": "464daacbcb9a2f96913993e8cffbb2152a68442d331191d6c93637bb8839cbd1",
     "bytes": 317360
+  },
+  "royal_school_of_mines": {
+    "atlasSha": "5349b2daedaf43caf07e956b529ee8c5be0e54c84825af5c386aea7309fb784a",
+    "sha": "db58229b1dfa2615f3a592f438ddb31eb18f7b22ff619bd48d04c66315939d9b",
+    "bytes": 306719
   }
 };
 
