@@ -235,6 +235,11 @@ export const westScenes = {
     "atlasSha": "82249e3daeea6d1c1200c5208fc2013596ee311b38b7766801887f8f00ae4dd1",
     "sha": "8a1aeb6a044085c0980bc958cb0b273a1c6874778de78f5a4bf69523d0df8919",
     "bytes": 400258
+  },
+  "princes_gardens_eastside": {
+    "atlasSha": "b713bd176bd1dfca6eafee869e68d55bb4acf53076dfdc90fe327e33d0c9a167",
+    "sha": "394ef3fd8537b08eb5cd10c76fb1b71896fc05f74e7a6d2e48b3d3d2b90b859e",
+    "bytes": 459066
   }
 };
 
