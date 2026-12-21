@@ -145,6 +145,11 @@ export const westScenes = {
     "atlasSha": "8f505236e44e2addb6be49968f2b98653b0b769974b6db2f3e92528f1b337b31",
     "sha": "0d50c8130d5a4c001d8f1e48114dae699821a8d429fec3a5fa270671c73b5af7",
     "bytes": 104059
+  },
+  "serpentine_lido": {
+    "atlasSha": "e1fd7ae8e604ce9b2991b93de2649133e188f5c5e879223e8e170e0162056a94",
+    "sha": "d22caf97da8faa50f8264c7fa170c2634a7cbf9f6272cddc1da2a6c22ce5d7df",
+    "bytes": 99906
   }
 };
 
