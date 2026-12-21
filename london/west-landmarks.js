@@ -255,6 +255,11 @@ export const westScenes = {
     "atlasSha": "83b36976cbfc337723aa46ffb33f6e466c14a61982b27419dd3009b7a7468526",
     "sha": "f4fe02c34395a79aa5530691ca04c240c7bdf157180626af8853d2b95ba48781",
     "bytes": 145155
+  },
+  "blackett_laboratory": {
+    "atlasSha": "e758265e23b847c1e0f53188e05dd5012cbcfdf4264c7cad87cd06f56665504e",
+    "sha": "2fd2b468b619f09cc506e356c093334826ef9d4c12803d605030aa3c24bad0a3",
+    "bytes": 294085
   }
 };
 
