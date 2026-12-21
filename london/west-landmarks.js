@@ -205,6 +205,11 @@ export const westScenes = {
     "atlasSha": "7250d4929632f04924741f50ac2080dea49d9de9b3b442e86e0c2b0e3bf512b1",
     "sha": "14af04e41a7dbb074eb55550aa3d8509e5dc83bea0ffadfdf0a6202116c19a7f",
     "bytes": 1440170
+  },
+  "huxley_building": {
+    "atlasSha": "98743d955ac99f57001256d1738cd1a7d49a43dd6442c52257626a473703039d",
+    "sha": "6aac27ba0f9935e4cb7d426e4aacd2c208525be11fd18523f6f4136b1c47b7fa",
+    "bytes": 489203
   }
 };
 
