@@ -270,6 +270,11 @@ export const westScenes = {
     "atlasSha": "a9e215e6dfc551bb16223fbe6ac193451713e36c6905cf6b813e1b3838909011",
     "sha": "d860ca93f22603d5dd80f557e45d5b63f8cc8b91ec86c5ec4778144e86ac447a",
     "bytes": 124481
+  },
+  "imperial_chemistry_building": {
+    "atlasSha": "b14348d4d409fbedd256ec037a13a8bbdb0dd4bd4d9d2347e53fb9ca6ce09c69",
+    "sha": "95c9c4c36ee81b2900d3408b8ee0819df5f072f78f0ab432c5d5cb1e69a3be0e",
+    "bytes": 454719
   }
 };
 
