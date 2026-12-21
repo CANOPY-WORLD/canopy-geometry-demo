@@ -195,6 +195,11 @@ export const westScenes = {
     "atlasSha": "22240c0541cde720010866df59020768c72ee67a351e0b0d7c44d3e2c660c48c",
     "sha": "bf336950a67ac809adc71a2dd5aa276675662534bd16d39a6307b89a3df5f49e",
     "bytes": 304433
+  },
+  "sherfield_building": {
+    "atlasSha": "a02c7b395ff22bbc14d9b67c0f3da42b4976b2fec469bb0f376f6eec7acd6751",
+    "sha": "c7d8e8bc39c9a83e53310920169d3ebc0d4626af624afbd4292d54f26738ae04",
+    "bytes": 248909
   }
 };
 
