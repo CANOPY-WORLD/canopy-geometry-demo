@@ -150,6 +150,11 @@ export const westScenes = {
     "atlasSha": "e1fd7ae8e604ce9b2991b93de2649133e188f5c5e879223e8e170e0162056a94",
     "sha": "d22caf97da8faa50f8264c7fa170c2634a7cbf9f6272cddc1da2a6c22ce5d7df",
     "bytes": 99906
+  },
+  "royal_lancaster_london": {
+    "atlasSha": "c4796bc046d3cbdba75987ea145690f739c63095a1bd471347e68c7348667a4c",
+    "sha": "063cfe4b135ec9c14e92f6938c9229a5a3a223bf02a34a08f59972a00a75884f",
+    "bytes": 391430
   }
 };
 
