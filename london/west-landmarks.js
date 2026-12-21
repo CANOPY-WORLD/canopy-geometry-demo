@@ -185,6 +185,11 @@ export const westScenes = {
     "atlasSha": "9e47ae29a43831f99dfaa6ec89923c9ccdd9d6bc0c43f29301ac7a1694315965",
     "sha": "c752c204d8786d3678dd487cb61dff4e235deeff13d1d039d05b5893ebedca62",
     "bytes": 728421
+  },
+  "city_guilds_building": {
+    "atlasSha": "56e7f44d069712311e12d4afb13d8401394c394fe3110f450b3d70914a19d748",
+    "sha": "bf4546a8cf7a6ff1b5ac0ca225a12eb9545ad783bbee100ea892d86515e98b24",
+    "bytes": 221927
   }
 };
 
