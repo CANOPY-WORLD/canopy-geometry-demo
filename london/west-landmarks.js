@@ -240,6 +240,11 @@ export const westScenes = {
     "atlasSha": "b713bd176bd1dfca6eafee869e68d55bb4acf53076dfdc90fe327e33d0c9a167",
     "sha": "394ef3fd8537b08eb5cd10c76fb1b71896fc05f74e7a6d2e48b3d3d2b90b859e",
     "bytes": 459066
+  },
+  "royal_geographical_society": {
+    "atlasSha": "b9986749be4346a488f427bad532151aac007e03370d42c7d3c9da471e116ee2",
+    "sha": "ecfc604654c9d04b039ef2902358e2c19c9fc4bc16888d0f32777e9dcde9b70a",
+    "bytes": 452315
   }
 };
 
