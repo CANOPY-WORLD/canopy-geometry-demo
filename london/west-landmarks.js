@@ -180,6 +180,11 @@ export const westScenes = {
     "atlasSha": "005de617c5bfddf298f03d001a0f48262d645b71d3bfb703db9702c580745ac4",
     "sha": "127821a224095ac1b900cc4dcbe3001d4499929b3fdeccf3ba62733facd15072",
     "bytes": 890249
+  },
+  "royal_albert_hall": {
+    "atlasSha": "9e47ae29a43831f99dfaa6ec89923c9ccdd9d6bc0c43f29301ac7a1694315965",
+    "sha": "c752c204d8786d3678dd487cb61dff4e235deeff13d1d039d05b5893ebedca62",
+    "bytes": 728421
   }
 };
 
@@ -188,7 +193,7 @@ export function westLandmarkJob(job) {
   const entry = westScenes[job.id];
   if (!entry || entry.atlasSha !== job.sha) return job;
   return {
-    ...job, local:true, file:'../scenes/'+job.id+'/scene.js',
+    ...job, local:true, file:job.id==='royal_albert_hall'?'../scene.js':'../scenes/'+job.id+'/scene.js',
     sha:entry.sha, bytes:entry.bytes, fallback:{file:job.file,sha:job.sha}
   };
 }
