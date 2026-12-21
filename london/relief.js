@@ -1,3 +1,4 @@
+import {pavement} from './roads/grade.mjs';
 // Local east / north in metres. Page rows run from north to south.
 const $=id=>document.getElementById(id);
 const indexSha='aee29fcc62e54600caba19835973bddeb770f7c2fcb9d0a8e250c26344eb1368';
@@ -121,9 +122,9 @@ export function terrain(T,w,h,cx,cy,step,mat,z){
   mesh.userData.refresh();
   return mesh;
 }
-// Project the original thin vector layers into one texture, then use one shared
-// terrain surface. This avoids disconnected roads on long flat source triangles.
-export function surface(T,renderer,job,original){
+// Use the original texture for distant tiles. For detailed roads, redraw the
+// non-road background into the same target and switch its geometry atomically.
+export function surface(T,renderer,job,original,part,vector){
   const x=job.x*1000-3500,y=job.y*1000-3500;
   const size=job.textureSize;
   const rt=new T.WebGLRenderTarget(size,size,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
@@ -132,15 +133,45 @@ export function surface(T,renderer,job,original){
   cam.position.set(x,y,5);
   const scene=new T.Scene();
   const flat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
-  scene.add(new T.Mesh(original,flat));
-  const previous=renderer.getRenderTarget();
-  renderer.setRenderTarget(rt);
-  renderer.render(scene,cam);
-  renderer.setRenderTarget(previous);
-  original.dispose();flat.dispose();
+  const layer=new T.Mesh(original,flat);
+  scene.add(layer);
+  function bake(geometry){
+    layer.geometry=geometry;
+    const previous=renderer.getRenderTarget();
+    try{
+      renderer.setRenderTarget(rt);
+      renderer.render(scene,cam);
+    }finally{renderer.setRenderTarget(previous)}
+  }
   const mat=new T.MeshLambertMaterial({map:rt.texture});
   const mesh=terrain(T,1000,1000,x,y,10,mat,0);
-  mesh.userData.release=()=>{rt.dispose();mat.dispose()};
+  if(!part?.roadIndex){
+    bake(original);
+    original.dispose();flat.dispose();
+    mesh.userData.release=()=>{rt.dispose();mat.dispose()};
+    return mesh;
+  }
+  const backdrop=new T.BufferGeometry();
+  for(const name of ['position','color'])backdrop.setAttribute(name,original.getAttribute(name));
+  backdrop.setIndex(new T.BufferAttribute(part.groundIndex,1));
+  const road=pavement(T,part,x,y,height);
+  mesh.add(road);
+  road.userData.refresh=()=>road.userData.redrape(config.scale);
+  road.userData.refresh();
+  let state;
+  mesh.userData.road=road;
+  mesh.userData.showVectors=enabled=>{
+    if(state===enabled)return;
+    bake(enabled?backdrop:original);
+    road.visible=enabled;
+    state=enabled;
+  };
+  mesh.userData.showVectors(vector);
+  mesh.userData.release=()=>{
+    road.userData.release();
+    original.dispose();backdrop.dispose();flat.dispose();
+    rt.dispose();mat.dispose();
+  };
   return mesh;
 }
 export function place(mesh,node,icon,foundations){

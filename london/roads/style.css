@@ -1,0 +1,120 @@
+#roadOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cityCanvas.selectRoad:not(:active){cursor:crosshair}
+#roadToggle svg,#roadPanel svg{width:16px;height:16px;vertical-align:middle}
+#roadToggle svg,#roadDrive svg{margin-right:5px}
+#mapContext #roadToggle[aria-expanded=true]{background:#145b4a;color:white}
+#roadPanel{
+ --leaf:#105b47;--muted:#506b63;--rule:#dce3dc;
+ width:310px;max-height:calc(100dvh - 269px);overflow:auto;overscroll-behavior:contain;
+ padding:14px;background:#fffef9fa;border:1px solid #1646332e;border-radius:15px;
+ box-shadow:0 5px 24px #152f2933;color:#143c34;font:13px/1.4 system-ui,sans-serif;
+ scrollbar-width:thin;scrollbar-color:#a8bcb6 transparent;font-variant-numeric:tabular-nums
+}
+#mapContext #roadPanel button{
+ background:transparent;color:inherit;box-shadow:none;border:1px solid var(--rule);
+ padding:6px 8px;font:550 12px/1.3 system-ui;cursor:pointer;border-radius:7px
+}
+#mapContext #roadPanel button:disabled{opacity:.46;cursor:default}
+#mapContext #roadPanel button:hover:not(:disabled){background:#e4eee7;border-color:#92b6a8}
+#mapContext #roadPanel button[aria-pressed=true]{background:var(--leaf);color:white;border-color:var(--leaf)}
+#mapContext #roadPanel button:focus-visible{outline:2px solid #0363c5;outline-offset:1px}
+#roadPanel header{display:flex;align-items:center;gap:1px;margin-bottom:11px}
+#roadPanel header>div{margin-right:auto}
+#roadPanel header small{font-size:10px;font-weight:650;color:#507164;letter-spacing:.095em}
+#roadPanel h2{font:normal 24px/1.15 Georgia,serif;margin:2px 0 0;letter-spacing:-.6px}
+#mapContext #roadPanel header button{border:0;border-radius:50%;padding:6px;width:31px;height:31px}
+#roadPanel header svg{width:18px;height:18px}
+#roadPanel .modeChoices,.tripExamples div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#roadPanel .modeChoices{padding:3px;border-radius:10px;background:#e8eee7}
+#mapContext #roadPanel .modeChoices button{border:0;min-height:30px}
+#roadMessage,#roadSummary,#roadPanel p{font:12px/1.45 system-ui;color:var(--muted);margin:9px 0 0}
+#roadPanel #tripInstruction.issue{color:#923817}
+#roadPanel #roadLegend{display:grid;grid-template-columns:1fr 1fr;gap:4px;color:var(--muted);font-size:11px;margin-top:9px}
+#roadLegend span:before{content:'';width:19px;height:2px;background:#006b61;display:inline-block;vertical-align:middle;margin-right:7px}
+#roadLegend span:nth-child(2):before{content:'⟶';font-size:17px;line-height:10px;color:#006b61;background:none;vertical-align:baseline}
+#roadLegend span:nth-child(3):before,#roadLegend span:nth-child(4):before{border-top:2px dotted #7d3f54;background:none}
+#roadLegend span:nth-child(4):before{border-top:2px dashed #56439e}
+#roadPanel .roadTabs{display:flex;border-bottom:1px solid var(--rule);gap:12px;margin-top:6px}
+#mapContext #roadPanel .roadTabs button{padding:9px 4px;flex:1;background:none;border:0;border-bottom:2px solid transparent;border-radius:0}
+#mapContext #roadPanel .roadTabs button[aria-pressed=true]{color:var(--leaf);border-color:currentColor;font-weight:700}
+#roadPanel .roadName,#roadPanel .linkSource{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#roadPanel .roadName{margin-top:9px;font-size:15px;line-height:1.3}
+#linkClass{padding:3px 6px;border-radius:5px;color:#285246;background:#e8eee7;font:600 11px system-ui}
+#roadPanel dl{display:grid;grid-template-columns:90px 1fr;gap:3px 10px;margin:9px 0;font-size:12px}
+#roadPanel dt,.linkSource{color:var(--muted)}
+#roadPanel dd{margin:0;font-weight:550;text-align:right}
+#roadPanel code,.linkSource{font-size:11px}
+#roadPanel code{display:block;color:#34574d;overflow-wrap:anywhere;margin-top:2px}
+#mapContext #roadPanel #otherRoad{margin-top:8px;white-space:normal}
+#roadPanel .endpoints{display:grid;grid-template-columns:1fr 36px;gap:5px;margin-top:12px}
+#mapContext #roadPanel .endpoints button{display:flex;gap:8px;align-items:center;text-align:left;min-width:0}
+#mapContext #roadPanel .endpoints [aria-pressed=true]{color:#105b47;background:#e5f3ea;border-color:#78ab97}
+#roadPanel .endpoints b{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:50%;color:white;background:#0c6552}
+#roadPanel #tripTo b{background:#123e80}
+#roadPanel .endpoints span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#roadPanel #tripSwap{grid-area:1/2/3/3;align-self:center;justify-content:center}
+#tripResult{margin:9px 0;display:flex;align-items:center;gap:12px}
+#tripLength{font:normal 26px/1.1 Georgia,serif;letter-spacing:-.4px;color:#124893;white-space:nowrap}
+#tripDetail{font-size:12px;font-weight:550;color:#124893}
+#roadPanel .tripActions{display:flex;gap:6px;margin-top:8px}
+#roadPanel .tripExamples{border-top:1px solid var(--rule);margin:12px 0;padding-top:9px;font-weight:650;font-size:12px}
+#roadPanel .tripExamples div{margin-top:7px}
+#mapContext #roadPanel .tripExamples button{padding:7px 2px;font-size:11.5px}
+#mapContext #roadPanel #roadClosure{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:9px 10px;background:#f4f1e9;border:1px solid #dfdccc}
+#roadClosure small{display:block;font:11px system-ui;margin-top:3px}
+#roadClosure i{width:32px;height:18px;padding:3px;background:#728080;border-radius:16px}
+#roadClosure i:after{content:'';display:block;background:white;border-radius:100%;width:12px;height:12px}
+#mapContext #roadPanel #roadClosure[aria-checked=true]{background:#fff1e8;border-color:#dfb393;color:#8a3417}
+#roadClosure[aria-checked=true] i{background:#af4520}
+#roadClosure[aria-checked=true] i:after{margin-left:auto}
+#roadPanel .roadFine{margin-top:10px;font-size:10.5px;color:var(--muted);line-height:1.45}
+#roadPanel .roadFine a{text-decoration:underline;text-underline-offset:2px}
+#roadPanel.small #roadBody{display:none}
+#roadPanel.small #roadFold svg{transform:rotate(180deg)}
+#roadSummary{cursor:pointer}
+#atlasFrame:has(#contextNote:not([hidden])) #roadPanel{max-height:calc(100dvh - 344px)}
+@media(max-width:1030px){
+ #mapContext>div:first-child{display:flex;gap:3px}
+ #mapContext>div:first-child button{padding:8px}
+}
+@media(max-width:760px),(max-height:600px){
+ #roadPanel,#atlasFrame:has(#contextNote:not([hidden])) #roadPanel{
+   position:fixed;bottom:86px;left:12px;max-height:min(45dvh,calc(100dvh - 350px));
+   width:min(318px,calc(100vw - 24px));padding:10px 12px
+ }
+ #roadPanel header{margin-bottom:6px}
+ #roadPanel h2{font-size:19px}
+ #roadPanel header small{display:none}
+ #region:has(#roadPanel:not([hidden])) #chooser.folded{bottom:45px;left:auto;right:10px}
+ #region:has(#roadPanel:not([hidden])) #cameraStatus #extent{display:none}
+ #mapContext>div:first-child button{padding:7px 5px;font-size:11px}
+ #mapContext>div:first-child #roadToggle svg{display:none}
+ #mapContext #roadPanel .modeChoices button{min-height:27px}
+}
+@media(max-height:650px){
+ #roadPanel,#atlasFrame:has(#contextNote:not([hidden])) #roadPanel{min-height:104px;max-height:37dvh}
+}
+@media(max-height:540px) and (min-width:570px){
+ #roadPanel,#atlasFrame:has(#contextNote:not([hidden])) #roadPanel{left:auto;right:66px;bottom:34px;max-height:calc(100dvh - 142px);width:244px}
+ #mapContext #roadPanel #roadClosure{white-space:normal}
+}
+#mapContext #roadPanel p{padding:0}
+#mapContext #roadPanel button[aria-pressed=true]:hover{background:#164f42;color:#fff}
+#mapContext #roadPanel .endpoints [aria-pressed=true]:hover{background:#cce6d7;color:#105b47}
+#roadLayers{display:none}
+#roadPanel header h2{white-space:nowrap}
+#mapContext #roadPanel button:hover[aria-pressed=true]{border-color:transparent}
+@media(max-width:760px),(max-height:600px){
+ #atlasFrame:has(#roadPanel:not([hidden])) #roadToggle{display:none}
+ #atlasFrame:has(#roadPanel:not([hidden])) #roadLayers{display:block}
+ #atlasFrame:has(#roadPanel:not([hidden])) #roadLayers[aria-expanded=true]{color:white;background:#105b47}
+ #atlasFrame:has(#roadPanel:not([hidden])):has(#roadLayers[aria-expanded=false]) #terrainPanel{display:none}
+ #atlasFrame:has(#roadPanel:not([hidden])):has(#roadLayers[aria-expanded=false]) #mapContext{top:57px}
+ #roadPanel header h2:after{content:' · A100';font:11px system-ui;color:#546a60}
+ #roadPanel{width:calc(100vw - 24px)}
+ #roadPanel:not(.small){max-height:46dvh}
+ #roadPanel:not(.small) header{position:sticky;top:-10px;background:#fffef9;padding:4px 0;z-index:1}
+ #roadPanel.small{width:min(calc(100vw - 24px),360px)}
+ #roadPanel.small header{margin-bottom:5px}
+ #roadSummary{color:#104381;font-weight:600}
+}

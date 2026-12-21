@@ -10,8 +10,8 @@ async function init() {
   try {
     // Resolve the assembler's one relative import from its verified blob.
     const {assemble} = await loadModule(assembly.replace("'./viewer/engine.js'", JSON.stringify(url)));
-    const {massing,commands} = await import(url);
-    return {assemble:(scene,job)=>anchored(scene,job,assemble,commands), massing};
+    const {massing,commands,THREE} = await import(url);
+    return {assemble:(scene,job)=>anchored(scene,job,assemble,commands), massing, THREE};
   } finally { URL.revokeObjectURL(url); }
 }
 
@@ -27,7 +27,7 @@ async function silhouettes(job, massing) {
   })};
 }
 
-async function build(original, assemble) {
+async function build(original, assemble, THREE) {
   let job = westLandmarkJob(original);
   if (job.local) {
     try {
@@ -42,7 +42,18 @@ async function build(original, assemble) {
     }
   }
   const scene = (await loadModule(await verified(job.file,job.sha))).default;
-  return assemble(scene,job);
+  if(!job.roads)return assemble(scene,job);
+  let root;
+  const payload=assemble(cmd=>root=scene(cmd),job);
+  try {
+    const {prepareRoads}=await import('./roads/cut.mjs');
+    const part=payload.parts[0];
+    Object.assign(part,await prepareRoads(THREE,job,part,root));
+  } catch(error) {
+    // The verified district remains usable if a road layer is unavailable.
+    payload.roadError=String(error);
+  }
+  return payload;
 
 }
 
@@ -53,19 +64,19 @@ async function run(event) {
   event.stopImmediatePropagation();
   const original = event.data;
   try {
-    const {assemble, massing} = await ready;
+    const {assemble, massing, THREE} = await ready;
     let result;
     if (original.proxy) result = await silhouettes(original, massing);
     else {
       let job;
       try {
         job = await buildingJob(original);
-        result = await build(job, assemble);
+        result = await build(job, assemble, THREE);
       } catch (error) {
         // A failed upgrade must not invalidate neighbouring tiles or their claims.
         if (job === original) throw error;
         console.warn('Using Atlas buildings for '+original.id, error);
-        result = await build(original, assemble);
+        result = await build(original, assemble, THREE);
       }
     }
     const buffers = new Set();
