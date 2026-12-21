@@ -215,6 +215,11 @@ export const westScenes = {
     "atlasSha": "60eaa1010d133c9894b827ec76330fa51be980c986e453b8ebc7757f3b6c1a13",
     "sha": "a92d510ee85980d036a5ea611fe9c725f4889114a2cdb2c55460c72b5809aed2",
     "bytes": 190754
+  },
+  "beit_quad": {
+    "atlasSha": "4a9074414155589819ee248f5ea6d57502e2060586d7be383457de8cc7800b80",
+    "sha": "f94ab1f0c79520215d66111ef01ab734e1bf50c8e2b0238677281ddb3590049b",
+    "bytes": 489836
   }
 };
 
