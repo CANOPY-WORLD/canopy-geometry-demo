@@ -160,6 +160,11 @@ export const westScenes = {
     "atlasSha": "d6f028474e76c8da6487d1e5d93419e3f1369993692898441f63f6955a01f43b",
     "sha": "a80291c3bde1b01c3de107b481bdf6482c6b73502fbe7ae5cae715bc773a9ec6",
     "bytes": 285956
+  },
+  "waterside_house_paddington": {
+    "atlasSha": "fa92eb5320cd3684be33663adac9eb9419ed7e58871c41ac07cc1d22e9842514",
+    "sha": "464daacbcb9a2f96913993e8cffbb2152a68442d331191d6c93637bb8839cbd1",
+    "bytes": 317360
   }
 };
 
