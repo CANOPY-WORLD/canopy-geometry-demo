@@ -140,6 +140,11 @@ export const westScenes = {
     "atlasSha": "36cb7293d023624811264a3209c6c162340a0af886924a71d35288730d8400d6",
     "sha": "233844d5f83c1718915ec27938a1eb77c77c4a9d1c7939edea11b1b1088b673c",
     "bytes": 109527
+  },
+  "stadium_house": {
+    "atlasSha": "8f505236e44e2addb6be49968f2b98653b0b769974b6db2f3e92528f1b337b31",
+    "sha": "0d50c8130d5a4c001d8f1e48114dae699821a8d429fec3a5fa270671c73b5af7",
+    "bytes": 104059
   }
 };
 
