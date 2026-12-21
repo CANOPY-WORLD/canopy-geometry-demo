@@ -220,6 +220,11 @@ export const westScenes = {
     "atlasSha": "4a9074414155589819ee248f5ea6d57502e2060586d7be383457de8cc7800b80",
     "sha": "f94ab1f0c79520215d66111ef01ab734e1bf50c8e2b0238677281ddb3590049b",
     "bytes": 489836
+  },
+  "skempton_building": {
+    "atlasSha": "35056773d659155be0f2d6f26e46276482466b3a4212bfa3dd7a98a8d335b286",
+    "sha": "0e87e932d90ac42dba7245087a7fe5c8fcb5583cf33ce4fb575b1dc1fed290ba",
+    "bytes": 230574
   }
 };
 
