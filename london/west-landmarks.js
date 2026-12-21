@@ -290,6 +290,11 @@ export const westScenes = {
     "atlasSha": "1ea15a19f398773aad560b3e32b5446da3db6ffb3ce59696d875b5d222e0b4f8",
     "sha": "414761cfcaecc7d78c1431e2f82f8dc877480b24a55dadb72cc1ef0c9f018426",
     "bytes": 271774
+  },
+  "hyde_park_chapel": {
+    "atlasSha": "3f14c480f46510345fef715c44d2abe5a2be1c6cfe55a2dd9bc273dc1872029c",
+    "sha": "8ce3f641532249b5d569db688a9433dd56126c66b45c20e8b2d09e515d88cc5c",
+    "bytes": 84989
   }
 };
 
