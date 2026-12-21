@@ -45,7 +45,7 @@
 #roadPanel dd{margin:0;font-weight:550;text-align:right}
 #roadPanel code,.linkSource{font-size:11px}
 #roadPanel code{display:block;color:#34574d;overflow-wrap:anywhere;margin-top:2px}
-#mapContext #roadPanel #otherRoad{margin-top:8px;white-space:normal}
+#mapContext #roadPanel #otherRoad,#mapContext #roadPanel #tripLevel{margin-top:8px;white-space:normal}
 #roadPanel .endpoints{display:grid;grid-template-columns:1fr 36px;gap:5px;margin-top:12px}
 #mapContext #roadPanel .endpoints button{display:flex;gap:8px;align-items:center;text-align:left;min-width:0}
 #mapContext #roadPanel .endpoints [aria-pressed=true]{color:#105b47;background:#e5f3ea;border-color:#78ab97}
@@ -59,6 +59,7 @@
 #roadPanel .tripActions{display:flex;gap:6px;margin-top:8px}
 #roadPanel .tripExamples{border-top:1px solid var(--rule);margin:12px 0;padding-top:9px;font-weight:650;font-size:12px}
 #roadPanel .tripExamples div{margin-top:7px}
+#mapContext #roadPanel .tripExamples [data-trip="3"]{grid-column:1/-1;padding:5px 2px}
 #mapContext #roadPanel .tripExamples button{padding:7px 2px;font-size:11.5px}
 #mapContext #roadPanel #roadClosure{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:9px 10px;background:#f4f1e9;border:1px solid #dfdccc}
 #roadClosure small{display:block;font:11px system-ui;margin-top:3px}
@@ -110,7 +111,7 @@
  #atlasFrame:has(#roadPanel:not([hidden])) #roadLayers[aria-expanded=true]{color:white;background:#105b47}
  #atlasFrame:has(#roadPanel:not([hidden])):has(#roadLayers[aria-expanded=false]) #terrainPanel{display:none}
  #atlasFrame:has(#roadPanel:not([hidden])):has(#roadLayers[aria-expanded=false]) #mapContext{top:57px}
- #roadPanel header h2:after{content:' · A100';font:11px system-ui;color:#546a60}
+ #roadPanel header h2:after{content:' · London';font:11px system-ui;color:#546a60}
  #roadPanel{width:calc(100vw - 24px)}
  #roadPanel:not(.small){max-height:46dvh}
  #roadPanel:not(.small) header{position:sticky;top:-10px;background:#fffef9;padding:4px 0;z-index:1}

@@ -160,6 +160,7 @@ export function surface(T,renderer,job,original,part,vector){
   road.userData.refresh();
   let state;
   mesh.userData.road=road;
+  mesh.userData.roadInfo=part.roadInfo;
   mesh.userData.showVectors=enabled=>{
     if(state===enabled)return;
     bake(enabled?backdrop:original);

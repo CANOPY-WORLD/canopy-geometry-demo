@@ -1,10 +1,10 @@
-// Only this dataset follows Atlas release-003. Each publication has its own
-// directory. The city and building loaders keep their original revision.
-const revision='234558e42f000a359576d7961e8c84b7bb95bd9a';
-const directory='roads/tower-bridge/003/';
+// Road data follows london-roads-atlas release-001. The terrain, buildings
+// and engine keep their existing source and independent revision.
+const revision='2816586005a8f203ec17de631fe91c7f1608ffa6';
+const directory='roads/greater-london/001/';
 const hosts=[
-  'https://srst-by722.github.io/london-geometry-atlas/',
-  'https://raw.githubusercontent.com/SRST-by722/london-geometry-atlas/'+revision+'/'
+  'https://srst-by722.github.io/london-roads-atlas/',
+  'https://raw.githubusercontent.com/SRST-by722/london-roads-atlas/'+revision+'/'
 ];
 async function hash(bytes){
   const id=await crypto.subtle.digest('SHA-256',bytes);
@@ -36,15 +36,15 @@ async function decoded(response,meta){
   }
   if(bytes.length!==meta.raw||await hash(bytes)!==meta.sha256)
     throw Error('Road data checksum mismatch');
-  return JSON.parse(new TextDecoder().decode(bytes));
+  return meta.path.endsWith('.bin.gz')?bytes:JSON.parse(new TextDecoder().decode(bytes));
 }
 export async function readData(meta){
-  if(!meta||!/^[a-z0-9_]+\.json(?:\.gz)?$/.test(meta.path))throw Error('Missing road data');
+  if(!meta||!/^(?:r\d\d\/c\d\d\.json|network\.bin|catalog\.json|turns\.json)\.gz$/.test(meta.path))throw Error('Missing road data');
   let failure;
   for(const host of hosts){
     try{
       const response=await fetch(host+directory+meta.path,{
-        mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)
+        mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(meta.bytes>1e6?60000:12000)
       });
       if(!response.ok)throw Error('Road data HTTP '+response.status);
       return await decoded(response,meta);

@@ -1,4 +1,6 @@
 import {roadExplorer} from './roads/studio.mjs';
+import {westScenes} from './west-landmarks.js';
+import {useSerpentine} from './roads/serpentine.mjs';
 import {fitWallBases,showFootings} from './wall-base.mjs';
 import {design} from './design.mjs';
 import {mapContext} from './context.mjs';
@@ -14,6 +16,7 @@ const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
 
 export async function openCity(meta, onView, choose) {
+  const landmarkDeck=useSerpentine(westScenes);
   const [engine, finishes, exclusions] = await Promise.all([
     verified('viewer/engine.js'), verified('viewer/finishes.js'), verified('visibility.json')
   ]);
@@ -158,7 +161,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across London.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=roads3',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=roads4',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {
@@ -174,7 +177,7 @@ export async function openCity(meta, onView, choose) {
         // Share one verified catalogue across all workers. Failure leaves
         // the original textured district available and the layer retriable.
         roads.tileFile(job).catch(()=>null).then(roadFile=>{
-          if(slot.job===job)slot.worker.postMessage({...job,roadFile});
+          if(slot.job===job)slot.worker.postMessage({...job,roadFile,landmarkDeck});
         });
       }else slot.worker.postMessage(job);
     }
@@ -339,12 +342,19 @@ export async function openCity(meta, onView, choose) {
     stopZoom();
     fitting=false;
     target.set(x,y,elevation(x,y)*config.scale);
-    camera.position.set(0,-Math.sin(tilt),Math.cos(tilt)).multiplyScalar(14000).add(target);
     const compact=width<761||height<550;
-    const available=compact?width-44:Math.max(width*.48,width-626);
-    camera.zoom=clamp(Math.min(available/w,(height-(compact?255:136))/(h*Math.cos(tilt))),
-      Math.max(width,height/Math.cos(tilt))/3070,height/60);
+    const far=w>2200||h>2200;
+    const left=compact?22:353,right=compact?22:width>=1030?304:85;
+    const available=far?width-left-right:compact?width-44:Math.max(width*.48,width-626);
+    const usable=compact?Math.max(height*.5,height-255):height-136;
+    const fitted=Math.min(available/w,usable/(h*Math.cos(tilt)));
+    const minimum=far?Math.min(width/76000,height/60000):Math.max(width,height/Math.cos(tilt))/3070;
+    camera.zoom=clamp(fitted,minimum,height/60);
     if(compact&&height>=550)target.y-=24/camera.zoom;
+    if(far&&!compact)target.x-=(left-right)*.5/camera.zoom;
+    // Apply the same panel offset to the eye and the target. At city scale
+    // even a small pixel offset can move the target several kilometres.
+    camera.position.set(0,-Math.sin(tilt),Math.cos(tilt)).multiplyScalar(14000).add(target);
     controls.update();
     changed(true);
   }

@@ -1,4 +1,4 @@
-import {label,level} from './grade.mjs';
+import {label,level,layer} from './grade.mjs';
 const $=id=>document.getElementById(id);
 const pressed=(el,flag)=>el.setAttribute('aria-pressed',String(flag));
 const compass=(a,b)=>['N','NE','E','SE','S','SW','W','NW'][
@@ -15,11 +15,11 @@ export function attributes(link){
   const {t,way:{policy:p}}=link;
   const bearing=compass(link.start,link.end);
   const reverse=compass(link.end,link.start);
-  const forward=['yes','true','1'].includes(p.oneway)||p.implied;
-  const back=['reverse','-1'].includes(p.oneway);
-  const inferred=p.oneway===null?' · inferred':'';
+  const forward=p.direction===1;
+  const back=p.direction===2;
+  const inferred=p.inferred?' · inferred':'';
   const direction=forward||back?'One way · '+(back?reverse:bearing)+inferred:
-    p.oneway===null||['0','false','no'].includes(p.oneway)?'Two way'+inferred:'Not established';
+    p.direction===3?'Two way'+inferred:'Not established';
   const car=link.arcs.length===0?'Restricted':link.arcs.length===1?'Open · '+compass(link.arcs[0].start,link.arcs[0].end):'Open';
   const access=p.access===null?car+' · inferred':car+' · '+p.access;
   return {name:nameOf(link),direction,access,speed:directional(t,'maxspeed',speed),lanes:directional(t,'lanes'),
@@ -35,7 +35,7 @@ const down=svg('m6 9 6 6 6-6');
 export function makePanel(){
   const panel=document.createElement('section');
   panel.id='roadPanel';panel.hidden=true;
-  panel.setAttribute('aria-label','Tower Bridge roads');
+  panel.setAttribute('aria-label','Greater London roads');
   const toggle=document.createElement('button');
   toggle.id='roadToggle';
   toggle.setAttribute('aria-controls',panel.id);
@@ -44,7 +44,7 @@ export function makePanel(){
   document.querySelector('#mapContext > div').append(toggle);
   $('mapContext').append(panel);
   panel.innerHTML=[
-    '<header><div><small>TOWER BRIDGE &nbsp; / &nbsp; A100</small><h2>Roads &amp; routing</h2></div>',
+    '<header><div><small>GREATER LONDON</small><h2>Roads &amp; routing</h2></div>',
     '<button id="roadHome" title="Recenter on Tower Bridge" aria-label="Recenter on Tower Bridge">'+pin+'</button>',
     '<button id="roadFold" title="Minimise" aria-expanded="true" aria-label="Minimise road tools">'+down+'</button>',
     '<button id="roadClose" title="Close" aria-label="Close road tools">'+cross+'</button></header>',
@@ -68,14 +68,16 @@ export function makePanel(){
     '<button id="tripTo"><b>B</b><span>Pick a destination</span></button>',
     '<button id="tripSwap" aria-label="Swap start and destination" title="Reverse trip">'+swap+'</button></div>',
     '<p id="tripInstruction" role="status"></p>',
+    '<button id="tripLevel" hidden></button>',
     '<div id="tripResult" hidden><strong id="tripLength"></strong><span id="tripDetail"></span></div>',
     '<div class="tripActions"><button id="tripFrame">Fit route</button><button id="tripClear">Reset</button></div></section>',
     '<section class="tripExamples"><span>Try a drive</span><div>',
     '<button data-trip="0" title="Tower Bridge across two tiles">Cross tiles</button>',
     '<button data-trip="1" title="Boss Street one-way detour">One way</button>',
-    '<button data-trip="2" title="Tooley Street under London Bridge">Underpass</button></div></section>',
+    '<button data-trip="2" title="Tooley Street under London Bridge">Underpass</button>',
+    '<button data-trip="3" title="A trip across Greater London">Heathrow → Romford</button></div></section>',
     '<button id="roadClosure" role="switch" aria-checked="false"><span>Simulated closure<small>Tower Bridge · both ways · 13–15 GMT</small></span><i></i></button>',
-    '<div class="roadFine">Car routes · 9 km² · 12 Dec 2026, 14:00 GMT<br>Approximate widths and heights · no live traffic<br>',
+    '<div class="roadFine">Car routes · 12 Dec 2026, 14:00 GMT<br>Estimated widths &amp; heights · no live traffic<br>',
     '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL 1.0 ↗</a></div>',
     '</div>'
   ].join('');
@@ -89,6 +91,8 @@ export function makePanel(){
     panel.scrollTop=0;
     panel.classList.toggle('small',flag);
     $('roadSummary').hidden=!flag;
+    // A second drivable level must remain accessible while picking on a phone.
+    $(flag?'roadSummary':'tripInstruction').after($('tripLevel'));
     $('roadFold').setAttribute('aria-expanded',String(!flag));
     $('roadFold').setAttribute('aria-label',flag?'Expand road tools':'Minimise road tools');
     $('roadFold').title=flag?'Expand':'Minimise';
@@ -104,7 +108,7 @@ export function makePanel(){
     text('linkLanes',a.lanes);
     text('linkSpeed',a.speed);
     text('linkAccess',l.arcs.some(a=>s.closed.has(a.id))?'Closed · simulated':a.access);
-    text('linkLevel',s.other&&level(s.other.link)>0&&level(l)===0?'Below bridge':a.grade);
+    text('linkLevel',s.other&&layer(level(s.other.link))>0&&level(l)===0?'Below bridge':a.grade);
     text('sourceWay','OSM way '+l.way.id);
     text('edgeID',l.id);
     $('edgeID').title='Segment ID · OSM way, start node, end node';
@@ -119,6 +123,12 @@ export function makePanel(){
       pressed(node,key===s.picking);
     }
     const r=s.result;
+
+    if(s.alternate){
+      const point=s.alternate.key==='from'?'A':'B';
+      const {link}=s.alternate.hit;
+      text('tripLevel',point+' · Switch to '+nameOf(link)+' ('+label(level(link)).toLowerCase()+')');
+    }
     $('tripSwap').disabled=!s.from||!s.to;
     $('tripClear').disabled=!s.from&&!s.to;
     $('tripFrame').disabled=!r?.parts;
@@ -135,7 +145,7 @@ export function makePanel(){
     const pick=s.picking==='from'?'a starting point':'a destination';
     const hint=s.picking?'Select '+pick+' on the map.':'Choose A or B to move either point.';
     const prefix=s.demo===2?'Dashes show the road beneath the bridge. ':s.demo===1?'The direct street runs the opposite way. ':'';
-    text('tripInstruction',s.notice||prefix+hint);
+    text('tripInstruction',s.busy?'Finding a route…':s.notice||prefix+hint);
     $('tripInstruction').classList.toggle('issue',!!s.notice);
   }
   function render(s){
@@ -148,8 +158,9 @@ export function makePanel(){
     $('trip').hidden=!s.drive;
     $('roadClosure').setAttribute('aria-checked',String(!!s.closed.size));
     $('roadBody').hidden=!s.g||s.mode==='original';
+    $('tripLevel').hidden=!s.drive||!s.alternate||s.mode==='original';
     if(s.drive)drive(s);else inspect(s);
-    const tip=s.drive?s.result?.parts?distanceText(s.result.metres)+' · '+(s.closed.size?'Simulated closure':s.scenario||'Driving'):s.picking==='from'?'Choose a start':'Choose a destination':
+    const tip=s.busy?'Finding a route…':s.drive?s.result?.parts?distanceText(s.result.metres)+' · '+(s.closed.size?'Simulated closure':s.scenario||'Driving'):s.picking==='from'?'Choose a start':'Choose a destination':
       s.selected?nameOf(s.selected.link):'Select a road';
     text('roadSummary',s.mode==='original'?'Original basemap':s.notice||tip);
   }

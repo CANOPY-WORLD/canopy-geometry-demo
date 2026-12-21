@@ -1,16 +1,32 @@
-import {level,plane,altitude} from './grade.mjs';
+import {level,layer,buried,plane,altitude} from './grade.mjs';
 import {covers} from './catalog.mjs';
 import {slice} from './network.mjs';
+import {displayX,fitted} from './serpentine.mjs';
 
 export function overlay({T,camera,config,elevation,canvas}){
   const out=document.getElementById('roadOverlay'),ctx=out.getContext('2d');
   const vector=new T.Vector3();
-  let w,h;
+  let w,h,detailed;
   const project=(g,p)=>{
-    const z=altitude(g,p.x,p.y,plane(p.x,p.y,elevation),config.scale,elevation);
-    vector.set(p.x,p.y,z+.16).project(camera);
+    const x=detailed?displayX(p.x,p.y):p.x;
+    const z=detailed?altitude(g,x,p.y,plane(x,p.y,elevation),config.scale,elevation):
+      elevation(p.x,p.y,true)*config.scale;
+    vector.set(x,p.y,z+.16).project(camera);
     return [(vector.x+1)*w*.5,(1-vector.y)*h*.5];
   };
+  function projectPath(g,points){
+    if(!detailed||!fitted)return points.map(p=>project(g,p));
+    const path=[];
+    for(const [j,b] of points.entries()){
+      const a=points[j-1];
+      if(a&&b.x>1875&&b.x<1985&&b.y> -120&&b.y<70){
+        const n=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/2);
+        for(let i=1;i<n;i++)path.push(project(g,{x:a.x+(b.x-a.x)*i/n,y:a.y+(b.y-a.y)*i/n}));
+      }
+      path.push(project(g,b));
+    }
+    return path;
+  }
   function line(path,colour,width,dash=[]){
     if(path.length<2)return;
     ctx.beginPath();
@@ -75,15 +91,15 @@ export function overlay({T,camera,config,elevation,canvas}){
       const [x0,y0,x1,y1]=link.bounds;
       if(x1<u||x0>a||y1<v||y0>b)continue;
       const grade=level(link);
-      const points=link.path.map(p=>project(grade,p));
+      const points=projectPath(grade,link.path);
       const ok=!!link.arcs.length;
-      const colour=!ok?'#7d3f5499':grade===5?'#56439e':grade?'#174988':'#006b61';
-      const dash=!ok?[2,5]:grade===5?[7,4]:[];
+      const colour=!ok?'#7d3f5499':buried(grade)?'#56439e':grade?'#174988':'#006b61';
+      const dash=!ok?[2,5]:buried(grade)?[7,4]:[];
       lines.push({points,link,grade,colour,dash});
       if(near&&ok)for(const n of [link.start,link.end])
         if(n.degree>=3&&n.through)joints.set(n.id,project(grade,n));
     }
-    lines.sort((a,b)=>(a.grade===5?-1:a.grade)-(b.grade===5?-1:b.grade));
+    lines.sort((a,b)=>layer(a.grade)-layer(b.grade));
     for(const {link,points,grade,colour,dash} of lines){
       if(link.arcs.length)line(points,'#fffff5d4',near?5:3.5,dash);
       line(points,colour,near?2.3:1.6,dash);
@@ -92,13 +108,13 @@ export function overlay({T,camera,config,elevation,canvas}){
     for(const point of joints.values())dot(point,'white',2.35,'#145c55');
   }
   function sections(link,a,b){
-    const g=level(link),spans=covers[link.id]||[];
+    const g=level(link),spans=covers[link.index]||[];
     const middle=spans.flat().filter(f=>Math.min(a,b)<f&&f<Math.max(a,b));
     const stops=[a,...(a<=b?middle:middle.reverse()),b];
     return stops.slice(1).map((to,j)=>{
       const from=stops[j],m=(from+to)/2;
-      const under=g===5||spans.some(([p,q])=>p<=m&&m<=q);
-      return {under,points:slice(link,from,to).map(p=>project(g,p))};
+      const under=detailed&&(buried(g)||spans.some(([p,q])=>p<=m&&m<=q));
+      return {under,points:projectPath(g,slice(link,from,to))};
     });
   }
   function highlight(parts,colour,direction){
@@ -119,7 +135,8 @@ export function overlay({T,camera,config,elevation,canvas}){
   }
   function update(view,state){
     const {g,mode,closed,selected,from,to,result,baseline}=state;
-    out.hidden=!g||view.regional||mode==='original'||(!selected&&!from&&!to&&mode!=='network'&&!closed.size);
+    detailed=!view.regional&&view.span<=3200;
+    out.hidden=!g||mode==='original'||(!selected&&!from&&!to&&(!detailed||mode!=='network')&&!closed.size);
     if(out.hidden)return;
     w=canvas.clientWidth;h=canvas.clientHeight;
     const ratio=Math.min(window.devicePixelRatio,2);
@@ -130,17 +147,12 @@ export function overlay({T,camera,config,elevation,canvas}){
     ctx.clearRect(0,0,w,h);
     ctx.lineCap=ctx.lineJoin='round';
     ctx.save();
-    const [x0,y0,x1,y1]=g.bounds;
-    const boundary=[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]].map(([x,y])=>project(0,{x,y}));
-    ctx.beginPath();
-    for(const p of boundary)ctx.lineTo(...p);
-    ctx.closePath();ctx.clip();
-    if(mode==='network')network(g,view);
+    if(detailed&&mode==='network')network(g,view);
     const trace=r=>{
       const points=[];
       for(const part of r.parts){
         const l=part.arc.link;
-        for(const p of slice(l,part.a,part.b))points.push(project(level(l),p));
+        points.push(...projectPath(level(l),slice(l,part.a,part.b)));
       }
       return points;
     };
@@ -156,7 +168,7 @@ export function overlay({T,camera,config,elevation,canvas}){
     if(result?.parts){
       highlight(result.parts.map(p=>({link:p.arc.link,a:p.a,b:p.b})),'#095cd7',1);
     }
-    if(closed.size)for(const link of g.links){
+    if(closed.size)for(const link of state.samples.links){
       if(!link?.arcs.some(a=>closed.has(a.id)))continue;
       const points=link.path.map(p=>project(level(link),p));
       line(points,'#fffcf0',8);
