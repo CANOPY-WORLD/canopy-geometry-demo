@@ -250,6 +250,11 @@ export const westScenes = {
     "atlasSha": "6e455464ebcaa7ef6bbd59cbd5e6a71fe43e69ea8710328131f421dddba44263",
     "sha": "36e1dab30745323899158d633626b716d0f297f0830c99aac0012d0d9492b947",
     "bytes": 403815
+  },
+  "rca_frayling_building": {
+    "atlasSha": "83b36976cbfc337723aa46ffb33f6e466c14a61982b27419dd3009b7a7468526",
+    "sha": "f4fe02c34395a79aa5530691ca04c240c7bdf157180626af8853d2b95ba48781",
+    "bytes": 145155
   }
 };
 
