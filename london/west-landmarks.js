@@ -125,6 +125,11 @@ export const westScenes = {
     "atlasSha": "b16eb0e45e10e88515c82468cdeffae1cb3cccc52394cb5db2141976a051350a",
     "sha": "d2adaf38d3b350b81c4698f78222ccdb73613d0a8a8bcfbc44a6590f53cfd836",
     "bytes": 439180
+  },
+  "wood_lane_station": {
+    "atlasSha": "20ca58625276c343aa661fc72f565ddf5c2bbdad27d6bba8fc5766f7b7c65698",
+    "sha": "21a46947839f9760044542f09f0054096e24f22c6c5c546747fbbd256482c871",
+    "bytes": 38883
   }
 };
 
