@@ -260,6 +260,11 @@ export const westScenes = {
     "atlasSha": "e758265e23b847c1e0f53188e05dd5012cbcfdf4264c7cad87cd06f56665504e",
     "sha": "2fd2b468b619f09cc506e356c093334826ef9d4c12803d605030aa3c24bad0a3",
     "bytes": 294085
+  },
+  "montrose_court": {
+    "atlasSha": "8028803bcc20562e2a38472725ccc950dc78b1b442f1885b90643840132710f7",
+    "sha": "c907d217b2cd0f84e00ec6d0cb8fe230d914e99d297a71453dab2b177455377e",
+    "bytes": 452040
   }
 };
 
