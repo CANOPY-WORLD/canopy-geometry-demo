@@ -265,6 +265,11 @@ export const westScenes = {
     "atlasSha": "8028803bcc20562e2a38472725ccc950dc78b1b442f1885b90643840132710f7",
     "sha": "c907d217b2cd0f84e00ec6d0cb8fe230d914e99d297a71453dab2b177455377e",
     "bytes": 452040
+  },
+  "imperial_business_school": {
+    "atlasSha": "a9e215e6dfc551bb16223fbe6ac193451713e36c6905cf6b813e1b3838909011",
+    "sha": "d860ca93f22603d5dd80f557e45d5b63f8cc8b91ec86c5ec4778144e86ac447a",
+    "bytes": 124481
   }
 };
 
