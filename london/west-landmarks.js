@@ -175,6 +175,11 @@ export const westScenes = {
     "atlasSha": "2aff8012cf43add55d9d36d04543f16535139f659bbbdba1675491254a0dbda4",
     "sha": "386f3035df8aef6638cf6fea5a3dd4c6c88f31db4c7ce3abce959b7147c094df",
     "bytes": 1302548
+  },
+  "bbc_television_centre": {
+    "atlasSha": "005de617c5bfddf298f03d001a0f48262d645b71d3bfb703db9702c580745ac4",
+    "sha": "127821a224095ac1b900cc4dcbe3001d4499929b3fdeccf3ba62733facd15072",
+    "bytes": 890249
   }
 };
 
