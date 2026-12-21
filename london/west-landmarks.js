@@ -130,6 +130,11 @@ export const westScenes = {
     "atlasSha": "20ca58625276c343aa661fc72f565ddf5c2bbdad27d6bba8fc5766f7b7c65698",
     "sha": "21a46947839f9760044542f09f0054096e24f22c6c5c546747fbbd256482c871",
     "bytes": 38883
+  },
+  "linford_christie_stadium": {
+    "atlasSha": "091db6205d9a225e145c5767756a1c52a6b20b0949d6509837055a0b247cde5a",
+    "sha": "0fa093c3485751be979a8f306aaad9b6a39cff75721d594e52f776c786f68ba8",
+    "bytes": 268079
   }
 };
 
