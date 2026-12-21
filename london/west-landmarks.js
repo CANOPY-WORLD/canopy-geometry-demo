@@ -275,6 +275,11 @@ export const westScenes = {
     "atlasSha": "b14348d4d409fbedd256ec037a13a8bbdb0dd4bd4d9d2347e53fb9ca6ce09c69",
     "sha": "95c9c4c36ee81b2900d3408b8ee0819df5f072f78f0ab432c5d5cb1e69a3be0e",
     "bytes": 454719
+  },
+  "electrical_engineering_building": {
+    "atlasSha": "9f610b1094d6e3e6661ad10294e357e86009119bbca474a22b0ac67e4ef5cfad",
+    "sha": "43325a4b76ee6b9149a1f7a72bec0175e9cb69ae308d4a17ed0e48c03790a0e4",
+    "bytes": 384510
   }
 };
 
