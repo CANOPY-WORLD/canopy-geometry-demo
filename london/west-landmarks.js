@@ -245,6 +245,11 @@ export const westScenes = {
     "atlasSha": "b9986749be4346a488f427bad532151aac007e03370d42c7d3c9da471e116ee2",
     "sha": "ecfc604654c9d04b039ef2902358e2c19c9fc4bc16888d0f32777e9dcde9b70a",
     "bytes": 452315
+  },
+  "serpentine_bridge": {
+    "atlasSha": "6e455464ebcaa7ef6bbd59cbd5e6a71fe43e69ea8710328131f421dddba44263",
+    "sha": "36e1dab30745323899158d633626b716d0f297f0830c99aac0012d0d9492b947",
+    "bytes": 403815
   }
 };
 
