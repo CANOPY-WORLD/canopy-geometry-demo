@@ -280,6 +280,11 @@ export const westScenes = {
     "atlasSha": "9f610b1094d6e3e6661ad10294e357e86009119bbca474a22b0ac67e4ef5cfad",
     "sha": "43325a4b76ee6b9149a1f7a72bec0175e9cb69ae308d4a17ed0e48c03790a0e4",
     "bytes": 384510
+  },
+  "holy_trinity_prince_consort_road": {
+    "atlasSha": "33aae91ec912d9602a2a363626c549eb6e5d572bb0c985b93a733c442e138f1f",
+    "sha": "18866e8a6d058696e11203aa85aef1690eedfd52943763df8ff29af4509c534e",
+    "bytes": 574968
   }
 };
 
