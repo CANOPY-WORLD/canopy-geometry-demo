@@ -135,6 +135,11 @@ export const westScenes = {
     "atlasSha": "091db6205d9a225e145c5767756a1c52a6b20b0949d6509837055a0b247cde5a",
     "sha": "0fa093c3485751be979a8f306aaad9b6a39cff75721d594e52f776c786f68ba8",
     "bytes": 268079
+  },
+  "rca_white_city": {
+    "atlasSha": "36cb7293d023624811264a3209c6c162340a0af886924a71d35288730d8400d6",
+    "sha": "233844d5f83c1718915ec27938a1eb77c77c4a9d1c7939edea11b1b1088b673c",
+    "bytes": 109527
   }
 };
 
