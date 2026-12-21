@@ -225,6 +225,11 @@ export const westScenes = {
     "atlasSha": "35056773d659155be0f2d6f26e46276482466b3a4212bfa3dd7a98a8d335b286",
     "sha": "0e87e932d90ac42dba7245087a7fe5c8fcb5583cf33ce4fb575b1dc1fed290ba",
     "bytes": 230574
+  },
+  "abdus_salam_library": {
+    "atlasSha": "dd29dbfce4feffe31a5e0e5c6359eb46b4944489b6d3cea9c25ddad4ea6f1b42",
+    "sha": "e2ede0e3cab76ee6f4a8def4b750abdaeedbbb13138efa83f7783f73d89c8abd",
+    "bytes": 232514
   }
 };
 
