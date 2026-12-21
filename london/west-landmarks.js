@@ -200,6 +200,11 @@ export const westScenes = {
     "atlasSha": "a02c7b395ff22bbc14d9b67c0f3da42b4976b2fec469bb0f376f6eec7acd6751",
     "sha": "c7d8e8bc39c9a83e53310920169d3ebc0d4626af624afbd4292d54f26738ae04",
     "bytes": 248909
+  },
+  "albert_hall_mansions": {
+    "atlasSha": "7250d4929632f04924741f50ac2080dea49d9de9b3b442e86e0c2b0e3bf512b1",
+    "sha": "14af04e41a7dbb074eb55550aa3d8509e5dc83bea0ffadfdf0a6202116c19a7f",
+    "bytes": 1440170
   }
 };
 
