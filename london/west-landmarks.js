@@ -120,6 +120,11 @@ export const westScenes = {
     "atlasSha": "78b85363ff9e69923f2eb11d7a9e91b60231370d8fd26a094aaf8cdd85653929",
     "sha": "24be19d3c079c3dd0ff4b3e24f3b090c85f36022db83d772bb715880a2fe50db",
     "bytes": 153801
+  },
+  "chelsea_westminster_hospital": {
+    "atlasSha": "b16eb0e45e10e88515c82468cdeffae1cb3cccc52394cb5db2141976a051350a",
+    "sha": "d2adaf38d3b350b81c4698f78222ccdb73613d0a8a8bcfbc44a6590f53cfd836",
+    "bytes": 439180
   }
 };
 
