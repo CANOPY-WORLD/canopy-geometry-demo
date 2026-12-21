@@ -170,6 +170,11 @@ export const westScenes = {
     "atlasSha": "5349b2daedaf43caf07e956b529ee8c5be0e54c84825af5c386aea7309fb784a",
     "sha": "db58229b1dfa2615f3a592f438ddb31eb18f7b22ff619bd48d04c66315939d9b",
     "bytes": 306719
+  },
+  "natural_history_museum": {
+    "atlasSha": "2aff8012cf43add55d9d36d04543f16535139f659bbbdba1675491254a0dbda4",
+    "sha": "386f3035df8aef6638cf6fea5a3dd4c6c88f31db4c7ce3abce959b7147c094df",
+    "bytes": 1302548
   }
 };
 
