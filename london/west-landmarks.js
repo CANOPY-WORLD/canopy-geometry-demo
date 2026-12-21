@@ -155,6 +155,11 @@ export const westScenes = {
     "atlasSha": "c4796bc046d3cbdba75987ea145690f739c63095a1bd471347e68c7348667a4c",
     "sha": "063cfe4b135ec9c14e92f6938c9229a5a3a223bf02a34a08f59972a00a75884f",
     "bytes": 391430
+  },
+  "holland_park_school": {
+    "atlasSha": "d6f028474e76c8da6487d1e5d93419e3f1369993692898441f63f6955a01f43b",
+    "sha": "a80291c3bde1b01c3de107b481bdf6482c6b73502fbe7ae5cae715bc773a9ec6",
+    "bytes": 285956
   }
 };
 
