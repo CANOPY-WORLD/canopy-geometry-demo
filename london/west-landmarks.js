@@ -190,6 +190,11 @@ export const westScenes = {
     "atlasSha": "56e7f44d069712311e12d4afb13d8401394c394fe3110f450b3d70914a19d748",
     "sha": "bf4546a8cf7a6ff1b5ac0ca225a12eb9545ad783bbee100ea892d86515e98b24",
     "bytes": 221927
+  },
+  "roderic_hill_ace": {
+    "atlasSha": "22240c0541cde720010866df59020768c72ee67a351e0b0d7c44d3e2c660c48c",
+    "sha": "bf336950a67ac809adc71a2dd5aa276675662534bd16d39a6307b89a3df5f49e",
+    "bytes": 304433
   }
 };
 
