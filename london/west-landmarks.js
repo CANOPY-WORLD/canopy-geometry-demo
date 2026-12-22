@@ -320,6 +320,11 @@ export const westScenes = {
     "atlasSha": "2407db5cf53d321fe8e9e4bac8db19ae6b4cfd543015ed5bb85c064ff1a837d4",
     "sha": "0e6d00991a9b169c1556dd252e6d350e72d886d75c79ebfa45e95702c1a261cd",
     "bytes": 104479
+  },
+  "goethe_institut_london": {
+    "atlasSha": "903173d8131baec533bc7495eceb8499cdf7379ba655c4bab9838258dbee3e10",
+    "sha": "201a10c86726fdf43c6fe46319c5ff362a4e154175acfa42ab5f437efbafa4b0",
+    "bytes": 289167
   }
 };
 
