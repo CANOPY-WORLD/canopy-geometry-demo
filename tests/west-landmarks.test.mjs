@@ -6,7 +6,7 @@ import {readLocal} from '../london/landmarks.js';
 
 test('West London landmarks use verified editor sources and keep the pinned fallback',async t=>{
   t.mock.method(globalThis,'fetch',async url=>new Response(await readFile(url)));
-  assert.equal(Object.keys(westScenes).length,66);
+  assert.equal(Object.keys(westScenes).length,67);
   assert.ok(!westScenes.queens_tower);
   for (const [id,{atlasSha:sha}] of Object.entries(westScenes)) {
     const file = 'landmarks/'+id+'/scene.js';

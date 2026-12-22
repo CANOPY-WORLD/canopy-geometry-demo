@@ -330,6 +330,11 @@ export const westScenes = {
     "atlasSha": "4342c1bb2957af64e11ca89df52db42c72e9b5c6b934c2f90707760baebf0f7e",
     "sha": "1a024c58e634918cf2fcf823bfea50b1c31160952a4af231f148d3fe1f21ef2a",
     "bytes": 241867
+  },
+  "bone_building": {
+    "atlasSha": "93bd2c085d8ba67d707fe29318e90e9725fd25619edfe80982fb33c7610f94d3",
+    "sha": "06e5800a1a32fc89ecbfb007c89a998b408482e78007e53adbfddea90c90ebdc",
+    "bytes": 109100
   }
 };
 
