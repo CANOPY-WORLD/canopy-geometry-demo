@@ -310,6 +310,11 @@ export const westScenes = {
     "atlasSha": "5c43ee5501d61df30fdc3ca11583f32c53b05a399facc820cdb97e5036ba8eb5",
     "sha": "58739dcc9eb7d2b40264e696bd519516fc0d3884daaf7f00e54935625d1196d8",
     "bytes": 406702
+  },
+  "pepperdine_princes_gate": {
+    "atlasSha": "828b813a4a4e5d9338c84b90c47bd1e7af4ba539bb67048835db651ca6cfd929",
+    "sha": "b0fbd2313c3af8d4940de70dcdc4384866031094670c541d61aac4c0dc1575ae",
+    "bytes": 285739
   }
 };
 
