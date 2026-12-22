@@ -295,6 +295,11 @@ export const westScenes = {
     "atlasSha": "3f14c480f46510345fef715c44d2abe5a2be1c6cfe55a2dd9bc273dc1872029c",
     "sha": "8ce3f641532249b5d569db688a9433dd56126c66b45c20e8b2d09e515d88cc5c",
     "bytes": 84989
+  },
+  "rca_stevens_building": {
+    "atlasSha": "8785729547c77c620e7dc825ce46a246e1cc6a6507453747897c7d6df96505b2",
+    "sha": "12257db8a2fc6ce3bb17f1a57bd973bc8c8f218ffc7fca99e9d9f3b58b614ec7",
+    "bytes": 203346
   }
 };
 
