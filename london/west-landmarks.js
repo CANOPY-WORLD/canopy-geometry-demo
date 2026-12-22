@@ -325,6 +325,11 @@ export const westScenes = {
     "atlasSha": "903173d8131baec533bc7495eceb8499cdf7379ba655c4bab9838258dbee3e10",
     "sha": "201a10c86726fdf43c6fe46319c5ff362a4e154175acfa42ab5f437efbafa4b0",
     "bytes": 289167
+  },
+  "cheval_hyde_park_gate": {
+    "atlasSha": "4342c1bb2957af64e11ca89df52db42c72e9b5c6b934c2f90707760baebf0f7e",
+    "sha": "1a024c58e634918cf2fcf823bfea50b1c31160952a4af231f148d3fe1f21ef2a",
+    "bytes": 241867
   }
 };
 
