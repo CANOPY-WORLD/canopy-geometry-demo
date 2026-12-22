@@ -300,6 +300,11 @@ export const westScenes = {
     "atlasSha": "8785729547c77c620e7dc825ce46a246e1cc6a6507453747897c7d6df96505b2",
     "sha": "12257db8a2fc6ce3bb17f1a57bd973bc8c8f218ffc7fca99e9d9f3b58b614ec7",
     "bytes": 203346
+  },
+  "queen_alexandras_house": {
+    "atlasSha": "a039800e8c7d2e93147d133b7858f7dfdf85efe4432aab3053a965714c7da33e",
+    "sha": "a88a675146067d40006adf7fa3e25a41b1c6f0e340627f9ef0e18ed0f16037da",
+    "bytes": 435393
   }
 };
 
