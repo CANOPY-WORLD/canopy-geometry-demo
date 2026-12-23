@@ -34,6 +34,7 @@ async function build(original, assemble, THREE) {
       const code = await readLocal(job.file,job.sha,job.bytes);
       const model = assemble((await loadModule(code)).default,job);
       if (!model.parts.length || !model.instances) throw Error('Empty landmark '+job.id);
+      if(job.id==='serpentine_bridge')model.bridgeSha=job.sha;
       return model;
     } catch (error) {
       if (!job.fallback) throw error;

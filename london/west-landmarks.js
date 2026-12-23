@@ -245,6 +245,96 @@ export const westScenes = {
     "atlasSha": "b9986749be4346a488f427bad532151aac007e03370d42c7d3c9da471e116ee2",
     "sha": "ecfc604654c9d04b039ef2902358e2c19c9fc4bc16888d0f32777e9dcde9b70a",
     "bytes": 452315
+  },
+  "serpentine_bridge": {
+    "atlasSha": "6e455464ebcaa7ef6bbd59cbd5e6a71fe43e69ea8710328131f421dddba44263",
+    "sha": "36e1dab30745323899158d633626b716d0f297f0830c99aac0012d0d9492b947",
+    "bytes": 403815
+  },
+  "rca_frayling_building": {
+    "atlasSha": "83b36976cbfc337723aa46ffb33f6e466c14a61982b27419dd3009b7a7468526",
+    "sha": "f4fe02c34395a79aa5530691ca04c240c7bdf157180626af8853d2b95ba48781",
+    "bytes": 145155
+  },
+  "blackett_laboratory": {
+    "atlasSha": "e758265e23b847c1e0f53188e05dd5012cbcfdf4264c7cad87cd06f56665504e",
+    "sha": "2fd2b468b619f09cc506e356c093334826ef9d4c12803d605030aa3c24bad0a3",
+    "bytes": 294085
+  },
+  "montrose_court": {
+    "atlasSha": "8028803bcc20562e2a38472725ccc950dc78b1b442f1885b90643840132710f7",
+    "sha": "c907d217b2cd0f84e00ec6d0cb8fe230d914e99d297a71453dab2b177455377e",
+    "bytes": 452040
+  },
+  "imperial_business_school": {
+    "atlasSha": "a9e215e6dfc551bb16223fbe6ac193451713e36c6905cf6b813e1b3838909011",
+    "sha": "d860ca93f22603d5dd80f557e45d5b63f8cc8b91ec86c5ec4778144e86ac447a",
+    "bytes": 124481
+  },
+  "imperial_chemistry_building": {
+    "atlasSha": "b14348d4d409fbedd256ec037a13a8bbdb0dd4bd4d9d2347e53fb9ca6ce09c69",
+    "sha": "95c9c4c36ee81b2900d3408b8ee0819df5f072f78f0ab432c5d5cb1e69a3be0e",
+    "bytes": 454719
+  },
+  "electrical_engineering_building": {
+    "atlasSha": "9f610b1094d6e3e6661ad10294e357e86009119bbca474a22b0ac67e4ef5cfad",
+    "sha": "43325a4b76ee6b9149a1f7a72bec0175e9cb69ae308d4a17ed0e48c03790a0e4",
+    "bytes": 384510
+  },
+  "holy_trinity_prince_consort_road": {
+    "atlasSha": "33aae91ec912d9602a2a363626c549eb6e5d572bb0c985b93a733c442e138f1f",
+    "sha": "18866e8a6d058696e11203aa85aef1690eedfd52943763df8ff29af4509c534e",
+    "bytes": 574968
+  },
+  "princes_gate_51_55": {
+    "atlasSha": "1ea15a19f398773aad560b3e32b5446da3db6ffb3ce59696d875b5d222e0b4f8",
+    "sha": "414761cfcaecc7d78c1431e2f82f8dc877480b24a55dadb72cc1ef0c9f018426",
+    "bytes": 271774
+  },
+  "hyde_park_chapel": {
+    "atlasSha": "3f14c480f46510345fef715c44d2abe5a2be1c6cfe55a2dd9bc273dc1872029c",
+    "sha": "8ce3f641532249b5d569db688a9433dd56126c66b45c20e8b2d09e515d88cc5c",
+    "bytes": 84989
+  },
+  "rca_stevens_building": {
+    "atlasSha": "8785729547c77c620e7dc825ce46a246e1cc6a6507453747897c7d6df96505b2",
+    "sha": "12257db8a2fc6ce3bb17f1a57bd973bc8c8f218ffc7fca99e9d9f3b58b614ec7",
+    "bytes": 203346
+  },
+  "queen_alexandras_house": {
+    "atlasSha": "a039800e8c7d2e93147d133b7858f7dfdf85efe4432aab3053a965714c7da33e",
+    "sha": "a88a675146067d40006adf7fa3e25a41b1c6f0e340627f9ef0e18ed0f16037da",
+    "bytes": 435393
+  },
+  "princes_gate_59_63": {
+    "atlasSha": "5c43ee5501d61df30fdc3ca11583f32c53b05a399facc820cdb97e5036ba8eb5",
+    "sha": "58739dcc9eb7d2b40264e696bd519516fc0d3884daaf7f00e54935625d1196d8",
+    "bytes": 406702
+  },
+  "pepperdine_princes_gate": {
+    "atlasSha": "828b813a4a4e5d9338c84b90c47bd1e7af4ba539bb67048835db651ca6cfd929",
+    "sha": "b0fbd2313c3af8d4940de70dcdc4384866031094670c541d61aac4c0dc1575ae",
+    "bytes": 285739
+  },
+  "william_penney_laboratory": {
+    "atlasSha": "2407db5cf53d321fe8e9e4bac8db19ae6b4cfd543015ed5bb85c064ff1a837d4",
+    "sha": "0e6d00991a9b169c1556dd252e6d350e72d886d75c79ebfa45e95702c1a261cd",
+    "bytes": 104479
+  },
+  "goethe_institut_london": {
+    "atlasSha": "903173d8131baec533bc7495eceb8499cdf7379ba655c4bab9838258dbee3e10",
+    "sha": "201a10c86726fdf43c6fe46319c5ff362a4e154175acfa42ab5f437efbafa4b0",
+    "bytes": 289167
+  },
+  "cheval_hyde_park_gate": {
+    "atlasSha": "4342c1bb2957af64e11ca89df52db42c72e9b5c6b934c2f90707760baebf0f7e",
+    "sha": "1a024c58e634918cf2fcf823bfea50b1c31160952a4af231f148d3fe1f21ef2a",
+    "bytes": 241867
+  },
+  "bone_building": {
+    "atlasSha": "93bd2c085d8ba67d707fe29318e90e9725fd25619edfe80982fb33c7610f94d3",
+    "sha": "06e5800a1a32fc89ecbfb007c89a998b408482e78007e53adbfddea90c90ebdc",
+    "bytes": 109100
   }
 };
 

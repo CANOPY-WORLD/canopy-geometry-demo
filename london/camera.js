@@ -9,6 +9,7 @@ import {createSheets} from './sheets.js?v=dtm1';
 import {overview} from './overview.js?v=dtm1';
 import {visibleCells} from './viewport.js';
 import {loadCatalogue} from './landmarks.js';
+import {bridgeLamps} from './bridge-lamps.mjs';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -81,9 +82,11 @@ export async function openCity(meta, onView, choose) {
   let wanted = new Map();
   const loaded = new Map(), pending = new Set(), failed = new Set();
   const workers = [{}, {}, {}];
+  const lamps = bridgeLamps(config,elevation);
   function remove(id) {
     const old = loaded.get(id);
     if (!old) return;
+    lamps.remove(id);
     scene.remove(old);
     for (const mesh of old.children) {
       mesh.userData.release?.();
@@ -130,6 +133,7 @@ export async function openCity(meta, onView, choose) {
       node.userData.refresh();
     }
     remove(job.key);
+    lamps.add(job,payload,node);
     loaded.set(job.key,node);
     scene.add(node);
   }
@@ -541,6 +545,7 @@ export async function openCity(meta, onView, choose) {
   });
   function refresh(){
     for(const root of [scene,overviewScene])root.traverse(obj=>obj.userData.refresh?.());
+    lamps.refresh();
     changed(true);
     probe(target.x,target.y);
   }
