@@ -2,6 +2,7 @@
 // the 10 m relief triangles, including the SW–NE diagonal used by PlaneGeometry.
 // Adjacent tiles use the same metre grid. Intersections do not change graph IDs.
 import {readData} from './files.mjs';
+import {fitBanks} from './serpentine.mjs';
 
 function clip(polygon,ax,ay,offset){
   const out=[];
@@ -40,6 +41,27 @@ function split(tri,step,callback){
     });
   });
 }
+// The triangulator bridges each hole from its leftmost vertex. A narrow
+// notch can make that cut cross an adjacent hole. Check the exact area in
+// integer centimetres and, if needed, cut along a different axis. Rotating
+// only for index selection keeps every exported contour and seam intact.
+export function facesFor(T,contour,holes){
+  const area=v=>Math.abs(T.ShapeUtils.area(v));
+  const wanted=area(contour)-holes.reduce((sum,h)=>sum+area(h),0);
+  const points=contour.concat(...holes);
+  const paths=[contour,...holes];
+  for(let turn=0;turn<4;turn++){
+    const faces=T.ShapeUtils.triangulateShape(paths[0],paths.slice(1));
+    let twice=0;
+    for(const [i,j,k]of faces){
+      const a=points[i],b=points[j],c=points[k];
+      twice+=Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x));
+    }
+    if(twice===2*wanted)return faces;
+    for(let j=0;j<paths.length;j++)paths[j]=paths[j].map(p=>new T.Vector2(-p.y,p.x));
+  }
+  throw Error('Road outline did not triangulate');
+}
 export function tessellate(T,paths){
   const xy=[],index=[],kinds=[],lookup=new Map();
   const ring=coords=>{
@@ -49,14 +71,16 @@ export function tessellate(T,paths){
       const x=coords[j],y=coords[j+1];
       if(!Number.isInteger(x)||!Number.isInteger(y)||Math.max(Math.abs(x),Math.abs(y))>50000)
         throw Error('Invalid outline');
-      a.push(new T.Vector2(x*.01,y*.01));
+      a.push(new T.Vector2(x,y));
     }
     return a;
   };
-  for(const [grade,band,outer,...interior] of paths){
+  for(const record of paths){
+    const [grade,band,outer,...interior]=record;
     const contour=ring(outer),holes=interior.map(ring);
-    const faces=T.ShapeUtils.triangulateShape(contour,holes);
+    const faces=facesFor(T,contour,holes);
     const points=contour.concat(...holes);
+    for(const p of points){p.x*=.01;p.y*=.01;}
     const kind=4*grade+band;
     function vertex(p){
       const x=Math.round(p.x*1e5),y=Math.round(p.y*1e5);
@@ -83,10 +107,10 @@ export function tessellate(T,paths){
     }
     // A finer, aligned grid follows curved bridge decks. Every cell diagonal
     // still lies on an edge of the coarser relief mesh.
-    const step=grade>0&&grade<4?2:10;
+    const step=grade||record.fine?2:10;
     for(const face of faces)split(face.map(i=>points[i]),step,polygon);
   }
-  return {roadXY:new Float32Array(xy),roadKind:new Uint8Array(kinds),roadIndex:new Uint32Array(index)};
+  return {roadXY:new Float32Array(xy),roadKind:new Uint16Array(kinds),roadIndex:new Uint32Array(index)};
 }
 
 // Extract just the ground indices. The vector and original modes never draw
@@ -98,7 +122,8 @@ export function background(part,root){
     if(item.kind!=='extrude')continue;
     (drop.has(g.id)?levels:other).add(Math.round(item.params[1]*1000));
   }
-  if(!levels.size||[...levels].some(v=>other.has(v)))throw Error('Unexpected road layers');
+  if(!levels.size)return part.index;
+  if([...levels].some(v=>other.has(v)))throw Error('Unexpected road layers');
   const filtered=[];
   for(let j=0;j<part.index.length;j+=3){
     if(!levels.has(Math.round(part.position[part.index[j]*3+2]*1000)))
@@ -108,6 +133,9 @@ export function background(part,root){
   return new part.index.constructor(filtered);
 }
 export async function prepareRoads(T,job,part,root){
-  const records=await readData(job.roadFile);
-  return {...tessellate(T,records),groundIndex:background(part,root)};
+  const [i,j,ways,meta,records]=await readData(job.roadFile);
+  if(i!==job.x||j!==job.y)throw Error('Wrong road cell');
+  const groundIndex=records.length?background(part,root):part.index;
+  const shapes=job.landmarkDeck?fitBanks(i,j,records):records;
+  return {...tessellate(T,shapes),roadInfo:[i,j,ways,meta],groundIndex};
 }

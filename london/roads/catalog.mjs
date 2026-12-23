@@ -2,15 +2,15 @@ import {readData} from './files.mjs';
 import {useGrades} from './grade.mjs';
 
 const catalog={
-  path:'catalog.json',raw:12567,
-  sha256:'2a274cb232d9c6fd1625d2ed076733da56e82616240eef7cec6d37e56da01e5c'
+  path:'catalog.json.gz',raw:661325,bytes:258019,
+  sha256:'c9e4966fd76e4d42182ea1191f792140d6fffc1685754e1d466eae194acc68f4',
+  gzipSha256:'8a93c8c0077ca380559974cb7d8f97aee5cccbd3ababfe26519e90cdc158c79e'
 };
-export const includesCell=({x,y})=>x>=11&&x<=13&&y>=2&&y<=4;
 export let covers={};
 let current;
 export function openCatalog(){
   if(!current)current=readData(catalog).then(data=>{
-    if(data.schema!==1)throw Error('Unsupported road catalogue');
+    if(data.schema!==4||data.region!=='Greater London')throw Error('Unsupported road catalogue');
     useGrades(data);
     covers=data.covers;
     return data;

@@ -1,6 +1,6 @@
 import {mapDots} from './map-dots.js?v=2';
 import {verified} from './source.js';
-import {openCity} from './camera.js?v=roads3';
+import {openCity} from './camera.js?v=roads4';
 const $ = id => document.getElementById(id);
 let selectTile, renderDots;
 const panel = $('chooser'), grid = $('cityGrid'), viewport = $('scrollMap');

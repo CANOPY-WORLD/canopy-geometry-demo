@@ -1,18 +1,27 @@
-// A short vertical profile is a rendering model, never a routing connection.
-// All grade decisions use the original way ID, including the two sections
-// of the A100 tagged as passages through the bridge towers.
-let systems=[],decks={},ends=[[],[]];
+// Physical surface models are separate from the graph. Only a source
+// junction joins two streets, regardless of elevation or screen position.
+import {deckHeight,fitted} from './serpentine.mjs';
+let profiles=[],systems=[],levels=[];
 export function useGrades(data){
-  systems=data.profiles.map(([x,y,degrees,knots])=>{
+  profiles=[];systems=[];levels=data.levels;
+  for(const [key,[x,y,degrees,knots]] of Object.entries(data.profiles)){
     const a=degrees*Math.PI/180;
-    return {x,y,c:Math.cos(a),s:Math.sin(a),knots};
-  });
-  decks=data.decks;
-  ends=[[],[]];
-  for(const [id,points] of Object.entries(data.entries))ends[decks[id]-5].push(...points);
+    profiles[key]={x,y,c:Math.cos(a),s:Math.sin(a),knots};
+  }
+  for(const [key,[height,ports]]of Object.entries(data.systems)){
+    const groups=new Map();
+    for(const [x,y,z,r]of ports){
+      if(!groups.has(z))groups.set(z,[]);
+      groups.get(z).push([x*.01,y*.01,1/r]);
+    }
+    systems[key]={height,approaches:[...groups]};
+  }
 }
-export const level=link=>decks[link.way.id]||0;
-export const label=g=>g===5?'Tunnel':g===6?'Bridge':g===4?'Flyover':g?'Bridge & approach':'Surface';
+export const level=link=>link.grade||0;
+export const layer=g=>levels[g]||0;
+export const buried=g=>layer(g)<0;
+export const label=g=>!g?'Surface':buried(g)?'Tunnel / lower level':
+  g===4?'Flyover':profiles[g]?'Bridge & approach':'Bridge / upper level';
 export function plane(x,y,sample){
   const ox=Math.floor(x/10)*10,oy=Math.floor(y/10)*10;
   const a=(x-ox)*.1,b=(y-oy)*.1;
@@ -21,20 +30,29 @@ export function plane(x,y,sample){
               : sw*(1-b)+sample(ox,oy+10)*(b-a)+ne*a;
 }
 function ramp(g,x,y){
-  let d2=400;
-  for(const [ex,ey] of ends[g-5]){
-    const dx=x-ex,dy=y-ey;
-    d2=Math.min(d2,dx*dx+dy*dy);
+  const {height,approaches}=systems[g];
+  // Equal-height portals share one envelope, so adding a nearby junction
+  // does not change the height of an existing takeoff.
+  let value=height,weight=1;
+  for(const [base,ends] of approaches){
+    let t=1;
+    for(const [ex,ey,inv] of ends){
+      const dx=x-ex,dy=y-ey;
+      t=Math.min(t,Math.sqrt(dx*dx+dy*dy)*inv);
+    }
+    if(t<1e-6)return base;
+    const w=1/t-1;
+    value+=w*base;weight+=w;
   }
-  return g===5 ? -4.7*Math.sqrt(d2)/20 : 1.35*Math.sqrt(d2)/20;
+  return value/weight;
 }
-// Nearby bridge approaches meet their local terrain. The three rigid landmark
-// decks translate with the same foundation sample as their respective models.
+// Landmark profiles translate with their original foundation sample.
 export function altitude(g,x,y,ground,scale,sample){
   const z=ground*scale;
+  if(fitted&&(g===0||g===1827))return deckHeight(x,y,z,scale,sample);
   if(!g)return z;
-  if(g>=5)return z+ramp(g,x,y);
-  const {x:cx,y:cy,c,s,knots}=systems[g-1];
+  if(!profiles[g])return z+ramp(g,x,y);
+  const {x:cx,y:cy,c,s,knots}=profiles[g];
   const d=(x-cx)*c+(y-cy)*s;
   if(d<=knots[0][0]||d>=knots.at(-1)[0])return z;
   let i=1;
@@ -49,6 +67,10 @@ export function altitude(g,x,y,ground,scale,sample){
     const south=Math.max(0,Math.min(1,(d+197)/16,(-132-d)/22));
     const north=Math.max(0,Math.min(1,(d-153)/30,(236-d)/28));
     floor+=Math.max(south*4.25,north*3.95);
+  }
+  if(g===882||g===2045){
+    const north=Math.max(0,Math.min(1,(d-110)/28,(knots.at(-1)[0]-d)/12));
+    floor+=north*3.8;
   }
   return Math.max(floor,a+(b-a)*t);
 }
@@ -86,7 +108,8 @@ export function pavement(T,part,cx,cy,sample){
     for(let i=0;i<kind.length;i++){
       const g=kind[i]>>2,band=kind[i]%4;
       const z=altitude(g,xy[2*i]+cx,xy[2*i+1]+cy,depth[i],scale,sample);
-      position.setZ(i,z+.056+(g ? .064 : 0)+(band===3 ? .036 : 0));
+      const lift=Math.min(.064,Math.abs(z-depth[i]*scale)*.064);
+      position.setZ(i,z+.056+lift+(band===3 ? .036 : 0));
     }
     position.needsUpdate=true;
     geometry.boundingSphere=null;
