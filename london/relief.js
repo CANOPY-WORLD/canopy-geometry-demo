@@ -1,4 +1,5 @@
 import {pavement} from './roads/grade.mjs';
+import {flatten} from './flat.js';
 // Local east / north in metres. Page rows run from north to south.
 const $=id=>document.getElementById(id);
 const indexSha='aee29fcc62e54600caba19835973bddeb770f7c2fcb9d0a8e250c26344eb1368';
@@ -84,6 +85,20 @@ export function probe(x,y){
 }
 const ramp=[[0,0x297578],[15,0x69aba1],[35,0xa3c58e],[65,0xe0d693],[110,0xd3a169],[165,0xa46549],[245,0x724543],[280,0xfff8eb]];
 const tint={value:0},shade={value:1};
+// Append the cut vertices. Their texture coordinates and shading are weighted
+// from the triangle they lie in.
+function extend(T,geometry,flat){
+  for(const [name,old] of Object.entries(geometry.attributes)){
+    const k=old.itemSize,a=new Float32Array((flat.base+flat.xy.length)*k);
+    a.set(old.array);
+    flat.from.forEach(([p,q,r,u,v,w],i)=>{
+      for(let j=0;j<k;j++)a[(flat.base+i)*k+j]=old.array[p*k+j]*u+old.array[q*k+j]*v+old.array[r*k+j]*w;
+    });
+    geometry.setAttribute(name,new T.BufferAttribute(a,k));
+  }
+  flat.xy.forEach(([x,y],i)=>geometry.attributes.position.setXY(flat.base+i,x,y));
+  geometry.setIndex(flat.index);
+}
 export function terrain(T,w,h,cx,cy,step,mat,z){
   const geometry=new T.PlaneGeometry(w,h,Math.round(w/step),Math.round(h/step));
   const mesh=new T.Mesh(geometry,mat);
@@ -107,6 +122,9 @@ export function terrain(T,w,h,cx,cy,step,mat,z){
     rgb.toArray(colors,4*i);colors[4*i+3]=v;
   }
   geometry.setAttribute('reliefData',new T.BufferAttribute(colors,4));
+  // Level the floor inside listed landmarks. Other meshes stay untouched.
+  const flat=flatten(T,geometry,cx,cy,height);
+  if(flat)extend(T,geometry,flat);
   mat.onBeforeCompile=s=>{
     s.uniforms.tint=tint;s.uniforms.shade=shade;
     s.vertexShader='attribute vec4 reliefData; varying vec4 relief;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrelief=reliefData;');
@@ -114,7 +132,12 @@ export function terrain(T,w,h,cx,cy,step,mat,z){
       '#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,relief.rgb,tint)*mix(1.0,relief.a,shade);');
   };
   mesh.userData.refresh=()=>{
+    const pos=geometry.attributes.position;
     for(let i=0;i<field.length;i++)pos.setZ(i,field[i]*config.scale);
+    if(flat)for(let i=0;i<flat.xy.length;i++){
+      const [a,b,c,p,q,r]=flat.from[i],g=flat.anchor[i];
+      pos.setZ(flat.base+i,(Number.isNaN(g)?field[a]*p+field[b]*q+field[c]*r:g)*config.scale+flat.level[i]);
+    }
     pos.needsUpdate=true; geometry.boundingSphere=null;
     tint.value=config.tint ? .81 : 0;
     shade.value=config.scale?1:0;
