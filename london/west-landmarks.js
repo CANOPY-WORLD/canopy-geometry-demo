@@ -335,6 +335,56 @@ export const westScenes = {
     "atlasSha": "93bd2c085d8ba67d707fe29318e90e9725fd25619edfe80982fb33c7610f94d3",
     "sha": "06e5800a1a32fc89ecbfb007c89a998b408482e78007e53adbfddea90c90ebdc",
     "bytes": 109100
+  },
+  "wellington_arch": {
+    "atlasSha": "8dee22bf5f82816be867d4d76a2c7374456d5e581db92e2c394ae8f3754d243b",
+    "sha": "6478163be9a9ce8f9f2a7ab3a167588e896ebcc1ca8a46a07c8a1b708223cac6",
+    "bytes": 285945
+  },
+  "the_lanesborough": {
+    "atlasSha": "48495b1ea84033811eee4675266f15d18d6ad4ab473a324d99c415f318efc6f3",
+    "sha": "7bd0c85f4c2180a31220f120b770e2d640a428cadad563fa01f24c024e2ff3b4",
+    "bytes": 309218
+  },
+  "apsley_house": {
+    "atlasSha": "9c24f0a21f6c261d289e8c10a7e397f2ffbec826d2b285a026a37f89fb59f2cf",
+    "sha": "af75889ecf8f0ade529deceb2f86ba60421da05a138594c02e836456be432d81",
+    "bytes": 386645
+  },
+  "brompton_oratory": {
+    "atlasSha": "feb01a0908900adb7e2a1bf53d67ce98ff2a327af7fe050a524d5fd8d921a97b",
+    "sha": "c00e6e17d1154ee0aac5aedc8129d3026b8e8cee4ca87b0e19646b63b41969ca",
+    "bytes": 198212
+  },
+  "science_museum": {
+    "atlasSha": "1eccf5fc7f664b0ddd36b4ce94b6d1ca0ed02fccdf9050f2366bf3c2bad4fdac",
+    "sha": "8203a20ac89ebc1b128475c45375894eb0382bf75f695528b5b09f15d5784204",
+    "bytes": 123894
+  },
+  "harrods": {
+    "atlasSha": "5e6da012b80ed18452b3b7112470aba089528e6ec9563295697fb8d3fa3a39f7",
+    "sha": "25f9bab9c92a64da35e0abb33bf95c1fe45c25b3361add3e48752487f51130c8",
+    "bytes": 804622
+  },
+  "victoria_station": {
+    "atlasSha": "c64c6d742001d5e603e416ad25aa3f615d04c0307a504c7e31bd8b4dabbd41b6",
+    "sha": "be1483f5013383c7998e16472faaae2d64ace3a6f58764b8aaae13f0c7bd1ee9",
+    "bytes": 255425
+  },
+  "earls_court_station": {
+    "atlasSha": "88c58b51c9a3339c07849a9169f2bc7fe954bf9f49d39feaca6a2d2e90358b9c",
+    "sha": "514738f31d102d74084775d2f0c8e9b1db8fb18545b16bf2cc3fc0da979d2c4e",
+    "bytes": 105253
+  },
+  "fulham_broadway_station": {
+    "atlasSha": "377b2fc2e45816524f1ce99ae9a9af83dc8a2e0fceb48e388872487a1aed3f52",
+    "sha": "db1c87bda9f9b54d1d69a51463e0121b7624e1c6037cdbfd8cb97c16d015a54f",
+    "bytes": 41330
+  },
+  "fulham_broadway_centre": {
+    "atlasSha": "b109cc913dd4184b314a94a567d0643d4a771ab1c6eb6c3354cf3f71c7277ea3",
+    "sha": "46d2402c331621a724b921427728a760119c5492c636c809b72029101291f5d9",
+    "bytes": 62267
   }
 };
 
