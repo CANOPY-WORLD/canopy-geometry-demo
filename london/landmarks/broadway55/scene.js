@@ -30,7 +30,7 @@ export default function build({box,extrude,group,pattern,wall}) {
         box("Crossover_1",10.954,16.816,3.851,"#d4d0c4").at(-3.6901,0.945,39.063,34),
         box("ClockSides_1",17.583,10.798,3.074,"#d4d0c4").at(-3.6285,0.9842,39.934,34),
         box("UpperTower_1",11.459,14.928,5.146,"#cbc5b7").at(-3.6903,0.9184,42.877,34),
-        box("ClockLevel_1",10.664,10.28,5.307,"#ded9cf").at(-3.6903,0.9184,47.993,34),
+        box("ClockLevel_1",10.664,10.28,5.245,"#ded9cf").at(-3.6903,0.9184,47.993,34),
         box("Cornice_1",11.183,10.634,0.124,"#b6b4ab").at(-3.6903,0.9184,53.176,34)
       ]).at(0,0,0,0),
       group("BroadwayShopBase", [
