@@ -1,6 +1,7 @@
 // The editor and the district viewer share the same editable scene files.
 // Only upgrade the matching pinned landmarks, preserving their IDs and poses.
 export const westScenes = {
+  "peter_jones": {"atlasSha":"783763646a7142af1ff0e099846645cf2409f9f395fa5007c837b26a283a293a","sha":"ef6a2bb5a9895407ebc7754a037834c4bf877c34076488462958bed2c24c564d","bytes":630732},
   "queens_gate_hotel": {
     "atlasSha": "ba1ceeb87545eb9e814fa0a9ba17658379e2c7c3f68550c72921577cf5809916",
     "sha": "b05ae53e915ae2ea18f8aaea5ee810c05a08687a88d6a6e7fd8c532b2ed99093",
