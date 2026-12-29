@@ -174,6 +174,142 @@ const west = {
     "bytes": 209151,
     "groups": 388,
     "profiles": 552
+  },
+  "b_4_2": {
+    "atlasSha": "d4a6c7244e868368abdc8d73b4faf7b8177718a8a530ffc55c0bbd37c333125f",
+    "sha": "0a80dcd873d117ee60035f93eeb31a6ba6504b8aae7a3287d247acfa459d867a",
+    "bytes": 503255,
+    "groups": 1313,
+    "profiles": 1327,
+    "fitBase": true
+  },
+  "b_4_3": {
+    "atlasSha": "23b260cbbc4792297ff4af2aea94fa5dbc267dbfa555462141b32ddc35e89f9e",
+    "sha": "b6e93805c6b57082d9c53405a38647955519aeae62e3c82e8f50be1e908d30a8",
+    "bytes": 502898,
+    "groups": 1236,
+    "profiles": 1300,
+    "fitBase": true
+  },
+  "b_4_4": {
+    "atlasSha": "e3daf19a9f298c62995f3e48928e9fa20dc42572e8bc3a2f4b423b524a511320",
+    "sha": "1b84e68e3b793f1b4ae5f0ea1599683bf061c0fb2db8fc55ce5d36077a33b2f1",
+    "bytes": 700843,
+    "groups": 1889,
+    "profiles": 2006,
+    "fitBase": true
+  },
+  "b_5_2": {
+    "atlasSha": "a7fc14337f2d5b0d1d9bdfade010c963e4ce6657e615d67a839aa92f67234332",
+    "sha": "b6d53cf2dff3fb351ce92206a124a0d207d4c93d66fdb465094a0d965ecbc781",
+    "bytes": 491760,
+    "groups": 1284,
+    "profiles": 1316,
+    "fitBase": true
+  },
+  "b_5_3": {
+    "atlasSha": "135375e58ae739b3b1789d8f9ff60139d1ab0c8782a218301b539f47935373d5",
+    "sha": "3af97566e9d52fdc37bccad2895b0916ff7f7d608e51c62dd53a9484bd8d1474",
+    "bytes": 229971,
+    "groups": 596,
+    "profiles": 626,
+    "fitBase": true
+  },
+  "b_5_4": {
+    "atlasSha": "c51bc0bafe245916c6d3b92e3bcd3df3c761c7267f3f8e48488a57fcb600c280",
+    "sha": "78a2ce1e0b3459762ab0caa387318adab098d431af9579fc3c604d0cfcabc0d3",
+    "bytes": 406999,
+    "groups": 1184,
+    "profiles": 1188,
+    "fitBase": true
+  },
+  "b_5_5": {
+    "atlasSha": "9a230541ac6eb36e7749812be01137b5588e73f34da732d5bcf358d0d69e48d3",
+    "sha": "fb4bd23b6f9920338d0742eeb597269848a4e4d996a3ce9beecba58ab0160396",
+    "bytes": 392108,
+    "groups": 1184,
+    "profiles": 1201,
+    "fitBase": true
+  },
+  "b_6_2": {
+    "atlasSha": "86909ed2270c282fedaecfb69d729c66e1e875a79e0a298688941bd43e570e58",
+    "sha": "595ec4c972031555a9e49b81067bb6dfc9d99fd731d9106374cb404d8badb74c",
+    "bytes": 684906,
+    "groups": 1723,
+    "profiles": 1781,
+    "fitBase": true
+  },
+  "b_6_3": {
+    "atlasSha": "a29b33ce0a86bd77a090b80d21e077f9f8f866f28498c9876dcee12d96855351",
+    "sha": "9995a55ffa436af967c9fe9b20a04776675dfb2bd475d1ffae6d798c155583ab",
+    "bytes": 444014,
+    "groups": 1115,
+    "profiles": 1253,
+    "fitBase": true
+  },
+  "b_6_4": {
+    "atlasSha": "6d1116a2ca022bb6c0d13c9f62d6d38fb161781419f004e9da9448cdf3674d1b",
+    "sha": "9b821b761cfb8fb4596170b8ae49b04c00c712763ccfdcbd3a032ef1f269a93d",
+    "bytes": 241841,
+    "groups": 685,
+    "profiles": 706,
+    "fitBase": true
+  },
+  "b_6_5": {
+    "atlasSha": "a6921c0413776ff551b22da3dc46cdfaf6ab53a0daa596f40c8aa5a8a5baa667",
+    "sha": "25a5b678ca887c21a34b73ab92fff23f8a4ef53dccb18f4ee52a29b56732855c",
+    "bytes": 743333,
+    "groups": 2162,
+    "profiles": 2302,
+    "fitBase": true
+  },
+  "b_7_1": {
+    "atlasSha": "26f1968c32156f3d62647860eeb211a13c704da620bd90a713055de86b4c7a9c",
+    "sha": "f2633df3d07a90dab1996a65af4739cbcc324c2a172abb1a07c23a545ac5ce10",
+    "bytes": 67503,
+    "groups": 143,
+    "profiles": 176,
+    "fitBase": true
+  },
+  "b_7_2": {
+    "atlasSha": "9f99e4c7b02b842f4b64197335c0dfe6a9cba56fa8ab75f126fc3ca8f135d2c1",
+    "sha": "989e1d6207aa9777f9a15d54aa44a5d8e710646488c5731563610d7aa66082b9",
+    "bytes": 495621,
+    "groups": 1385,
+    "profiles": 1505,
+    "fitBase": true
+  },
+  "b_7_3": {
+    "atlasSha": "1b7e5a27e3bc77648646192d0ca05c20167847089343232021153082bf180359",
+    "sha": "734692fcdd11d822c1c00ec7ff45fec0aa42aafcfbdf9b78decf166feae01e9b",
+    "bytes": 280536,
+    "groups": 755,
+    "profiles": 800,
+    "fitBase": true
+  },
+  "b_7_4": {
+    "atlasSha": "d242d8518ecaf560c5dd2c6734a9d1b1e75d907f23a4307c06862a4d2f6038c6",
+    "sha": "4e9e5262992dd1294dbd3414200be0dd91fdb4a5d82be323f59a4274755a64e7",
+    "bytes": 570324,
+    "groups": 1592,
+    "profiles": 1773,
+    "fitBase": true
+  },
+  "b_7_5": {
+    "atlasSha": "4cafdfae84640fb3cd5c965465702a4779f1da41992d6a1a1d4f21cdd454e80a",
+    "sha": "9b9b4e28c06d7a3c5c4ab6ff3818bd4c44d35662b811b573762c592e82ae244d",
+    "bytes": 663101,
+    "groups": 1958,
+    "profiles": 2010,
+    "fitBase": true
+  },
+  "b_7_6": {
+    "atlasSha": "7f9cd7bceedaafbb1056f9896a59a2d741ebf1f3ad514643806504bf3995ec64",
+    "sha": "2e9ee5458de5483a0878ca235568ae0b4db63388e28a8f9d6a7d84d44e9c2feb",
+    "bytes": 84943,
+    "groups": 223,
+    "profiles": 253,
+    "fitBase": true
   }
 };
 
