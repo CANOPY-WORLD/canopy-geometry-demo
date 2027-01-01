@@ -54,7 +54,9 @@
     "b_9_7": "cda2b2698bafa5582d42e43198776b58cc31d86695511317ab06aee067bedae3",
     "b_7_4": "d242d8518ecaf560c5dd2c6734a9d1b1e75d907f23a4307c06862a4d2f6038c6",
     "b_4_3": "23b260cbbc4792297ff4af2aea94fa5dbc267dbfa555462141b32ddc35e89f9e",
-    "b_4_4": "e3daf19a9f298c62995f3e48928e9fa20dc42572e8bc3a2f4b423b524a511320"
+    "b_4_4": "e3daf19a9f298c62995f3e48928e9fa20dc42572e8bc3a2f4b423b524a511320",
+    "b_6_3": "a29b33ce0a86bd77a090b80d21e077f9f8f866f28498c9876dcee12d96855351",
+    "b_7_5": "4cafdfae84640fb3cd5c965465702a4779f1da41992d6a1a1d4f21cdd454e80a"
   },
   "existing": [
     {"key": "westminster_cathedral", "margin": "narrow"},
@@ -1796,6 +1798,8 @@
     {"key": "wellington_equestrian_statue", "note": "Rebuilt from two Environment Agency LiDAR surveys and photographs. Details and finishes are illustrative.", "name": "Equestrian Statue of the Duke of Wellington", "tile": "b_7_3", "geometryTiles": ["b_7_3"], "worldPose": [3399.503, -384.714, 0, 0], "sha": "994f9b730823fb737c4b56267f2ba8702ead02ca7f7a555ba3ae0f181a1d9250", "bytes": 35139, "hide": []},
     {"key": "tate_modern", "margin": "clear", "name": "Tate Modern", "tile": "b_10_4", "geometryTiles": ["b_10_4", "b_11_4"], "worldPose": [6995.0, 125.0, 0, -4.8], "sha": "06b4f5c5421f38f91ed5a2e76a384935dfac03935030832d82ca78eb89042e1b", "bytes": 212698, "hide": [{"tile": "b_10_4", "group": "bld_134f8227b373443eaf7a13012f64855f", "groupSha": "56abfa497be23ad16144c960072133cb8ee887b1d9d03263f747b7752017ea8d"}], "upgradeOf": "673d1c6059617bd6395850b413816b55f742a0bcb66bb51024a57919e30e694d"},
     {"key": "selfridges", "margin": "narrow", "name": "Selfridges", "tile": "b_7_4", "geometryTiles": ["b_7_4"], "worldPose": [3302.629, 918.4975, 0, 0], "sha": "548dd490af6df6322dc6b560cff71ca12a71d22bcd6151066746ed08170b4934", "bytes": 777979, "hide": [], "upgradeOf": "80fe77b25a0249b94f0ca302b50ca3262912d2a8c82c4bb66cfcf9c4c492052d"},
-    {"key": "kensington_palace", "margin": "narrow", "note": "The south-west wing follows the 2020 survey only.", "name": "Kensington Palace", "tile": "b_4_3", "geometryTiles": ["b_4_3", "b_4_4"], "worldPose": [867.5625, -88.8095, 0, 0], "sha": "442618c3b3fb880d30cd950c35d7a1d86e8846e234492acf0f7446668621b071", "bytes": 957176, "hide": [], "upgradeOf": "51f59598fe4df259a72d32c9a5389047b54faecc066b43033b0a7cfad0d1d6a9"}
+    {"key": "kensington_palace", "margin": "narrow", "note": "The south-west wing follows the 2020 survey only.", "name": "Kensington Palace", "tile": "b_4_3", "geometryTiles": ["b_4_3", "b_4_4"], "worldPose": [867.5625, -88.8095, 0, 0], "sha": "442618c3b3fb880d30cd950c35d7a1d86e8846e234492acf0f7446668621b071", "bytes": 957176, "hide": [], "upgradeOf": "51f59598fe4df259a72d32c9a5389047b54faecc066b43033b0a7cfad0d1d6a9"},
+    {"key": "one_hyde_park", "margin": "narrow", "name": "One Hyde Park", "tile": "b_6_3", "geometryTiles": ["b_6_3"], "worldPose": [2712.5, -482.0165, 0, 0], "sha": "2f1e5418bc9d2ee4bc3b6f02b1c1ab76624c549c40d3ef3cba9656c1a0e6fb4e", "bytes": 541296, "hide": [], "upgradeOf": "5ef3f93877480199282178615338313ed401c4808b746b5c8f9da6d683e7f97e"},
+    {"key": "bbc_broadcasting_house", "margin": "narrow", "name": "BBC Broadcasting House", "tile": "b_7_5", "geometryTiles": ["b_7_5", "b_8_5"], "worldPose": [3953.3875, 1374.5085, 0, 0], "sha": "d21c8361bc15e8b4c4187137b82cdac61b27c71d9b9d55a4324db738407f8c82", "bytes": 914269, "hide": [], "upgradeOf": "ac76cf98dc1cc2e1fe7d1dd29e7708d356721270ace40a93a5dfa5b8da4728b4"}
   ]
 }
